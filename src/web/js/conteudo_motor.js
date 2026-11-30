@@ -10,6 +10,10 @@ var QUEM = [];       // {r, pistas[], arte, pg}
 var GLOSSARIO = [];  // {t, d, pg}
 var PARES = [];      // {a: arte, n: nome, pg}
 var CHAVES = [];     // palavras-chave de todas as páginas (distratores)
+var CHT = {};        // palavra-chave normalizada -> tipo (pessoa, lugar, ano...)
+var CHP = {};        // tipo -> palavras-chave desse tipo
+var SELOS = { trad: ['trad', 'segundo a tradição'], ok: ['ok', 'confirmado'], div: ['div', 'fontes divergem'] };
+var CONSULTA = 'novembro de 2026';
 var CATS = {
   historia: { n: 'História', d: 'Dos sambaquis à cidade de hoje', cor: '#b5532f', arte: 'vila' },
   natureza: { n: 'Natureza', d: 'Bichos, plantas, mata e mar', cor: '#1f7a4d', arte: 'saira' },
@@ -18,8 +22,11 @@ var CATS = {
   politica: { n: 'Cidade e política', d: 'Como o município funciona', cor: '#6b4a2b', arte: 'camara' }
 };
 
-function fmt(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/_(.+?)_/g, '<i>$1</i>'); }
-function limpo(s) { return String(s).replace(/\*\*|_/g, ''); }
+function fmt(s) {
+  return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/_(.+?)_/g, '<i>$1</i>')
+    .replace(/\[\[(trad|ok|div)\]\]/g, function (m, k) { return '<span class="selo ' + SELOS[k][0] + '">' + SELOS[k][1] + '</span>'; });
+}
+function limpo(s) { return String(s).replace(/\s*\[\[(trad|ok|div)\]\]/g, '').replace(/\*\*|_/g, ''); }
 
 function paginaConteudo(id, D) {
   D.id = id; CONTEUDOS[id] = D; ORDEM.push(id);
@@ -38,6 +45,13 @@ function paginaConteudo(id, D) {
   (D.perguntas || []).forEach(function (q) { PERGUNTAS.push({ p: q[0], r: q[1], e: q[2], pg: id, cat: D.cat }); });
   (D.vf || []).forEach(function (q) { VF.push({ f: q[0], v: q[1], x: q[2] || '', pg: id }); });
   (D.quem || []).forEach(function (q) { QUEM.push({ r: q[0], pistas: q[1], arte: q[2], pg: id }); });
+  if (D.chaves && !Array.isArray(D.chaves)) {
+    var lst = [];
+    Object.keys(D.chaves).forEach(function (t) {
+      D.chaves[t].forEach(function (c) { lst.push(c); CHT[norm(c)] = t; CHP[t] = CHP[t] || []; if (CHP[t].indexOf(c) < 0) CHP[t].push(c); });
+    });
+    D.chaves = lst;
+  }
   (D.chaves || []).forEach(function (c) { if (CHAVES.indexOf(c) < 0) CHAVES.push(c); });
   PAGINAS[id] = {
     tit: D.tit, sub: CATS[D.cat].n, cont: true,
@@ -84,16 +98,26 @@ function htmlBloco(b) {
   return '';
 }
 
+function htmlFonte(f) {
+  if (typeof f === 'string') return '<li>' + esc(f) + '</li>';
+  return '<li>' + esc(f[0]) + (f[1] ? ' — <a href="' + esc(f[1]) + '" target="_blank" rel="noopener">' + esc(f[1].replace(/^https?:\/\/(www\.)?/, '').slice(0, 60)) + '</a>' : '') + '</li>';
+}
 function htmlConteudo(D) {
   var ok = ST.pgOk[D.id];
   var h = '<div class="cont">';
   h += '<div class="cont-cab">' + arte(D.arte || CATS[D.cat].arte) + '<div><span class="chip' + (D.cat === 'natureza' ? ' verde' : '') + '">' + esc(CATS[D.cat].n) + '</span>' +
     (ok ? ' <span class="chip ouro">★ estudada</span>' : '') + '<h1 style="margin-top:6px">' + esc(D.tit) + '</h1>' + (D.sub ? '<div class="mut">' + esc(D.sub) + '</div>' : '') + '</div></div>';
+  var simples = ST.cfg.nivel === 'simples' && D.simples;
   h += '<div class="linha-btns ouvir"><button class="btn sec2" data-ouvir="1">' + ic('ouvir') + '<span>Ouvir esta página</span></button></div>';
+  if (D.simples) h += '<div class="nivel"><span class="mut">Leitura:</span><div class="seg"><button data-nivel="simples" class="' + (simples ? 'on' : '') + '">Simples</button><button data-nivel="completa" class="' + (simples ? '' : 'on') + '">Completa</button></div></div>';
   if (D.intro) h += '<p class="cont-intro">' + fmt(D.intro) + '</p>';
-  (D.blocos || []).forEach(function (b) { h += htmlBloco(b); });
+  if (simples) {
+    h += '<div class="fatos"><b>Em poucas palavras</b><ul>' + D.simples.map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul></div>';
+    (D.blocos || []).forEach(function (b) { if (b[0] === 'cards') h += htmlBloco(b); });
+    h += '<p class="mut">Quer saber mais? Toque em <b>Completa</b> lá em cima.</p>';
+  } else (D.blocos || []).forEach(function (b) { h += htmlBloco(b); });
   h += '<div class="teste" id="teste"></div>';
-  h += '<div class="nota"><b>Fontes</b><ul>' + (D.fontes || []).map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></div>';
+  h += '<div class="nota"><b>Fontes</b> <span class="mut">(consultadas em ' + CONSULTA + ')</span><ul>' + (D.fontes || []).map(htmlFonte).join('') + '</ul></div>';
   // próxima página do roteiro
   var i = ORDEM.indexOf(D.id), prox = ORDEM[i + 1];
   if (prox) h += '<button class="prox" data-go="' + prox + '">' + arte(CONTEUDOS[prox].arte || 'ilha', '').replace('class="arte ', 'style="width:48px;height:48px;border-radius:12px;flex:none" class="arte ') +
@@ -109,6 +133,7 @@ function initConteudo(pg, D) {
     if (_falando) { calar(); _falando = false; b.querySelector('span').textContent = 'Ouvir esta página'; return; }
     if (falar(D.texto)) { _falando = true; b.querySelector('span').textContent = 'Parar leitura'; }
   };
+  $$('[data-nivel]', pg).forEach(function (x) { x.onclick = function () { ST.cfg.nivel = x.getAttribute('data-nivel'); salvar('cfg'); ir(D.id, null, false); }; });
   montarTeste($('#teste', pg), D);
 }
 
@@ -121,7 +146,7 @@ function frasesDe(D) {
     if (b[0] === 'p' || b[0] === 'destaque' || b[0] === 'intro') add(b[1]);
     else if (b[0] === 'lista') b[1].forEach(add);
     else if (b[0] === 'cards') b[1].forEach(function (c) { if (c.d) add(c.d); });
-    else if (b[0] === 'linha') b[1].forEach(function (e) { fr.push('Em ' + e[0] + ': ' + limpo(e[1])); });
+    else if (b[0] === 'linha') b[1].forEach(function (e) { fr.push((/\d/.test(e[0]) ? 'Em ' + e[0] + ': ' : '') + limpo(e[1])); });
   });
   return fr;
 }
@@ -143,13 +168,18 @@ function gerarTeste(D, n, rnd) {
     var pergunta = esc(f).replace(new RegExp(_reEsc(esc(real)), 'i'), '<mark>_____</mark>');
     var erradas;
     if (tipo === 'ano') {
-      var a = +alvo, cand = embaralhar([-60, -30, -17, -12, -8, 8, 12, 19, 30, 45, 70], rnd).map(function (d) { return String(a + d); });
-      erradas = cand.slice(0, 3);
+      var a = +alvo, agora = new Date().getFullYear();
+      erradas = embaralhar([-60, -30, -17, -12, -8, -4, 4, 8, 12, 19, 30, 45, 70], rnd).map(function (d) { return a + d; })
+        .filter(function (y) { return y >= 1500 && y <= agora && y !== a; }).slice(0, 3).map(String);
     } else {
-      var pool = CHAVES.filter(function (c) { return norm(c) !== norm(alvo) && f.toLowerCase().indexOf(c.toLowerCase()) < 0; });
-      var mesma = pool.filter(function (c) { return (D.chaves || []).indexOf(c) >= 0; });
-      erradas = embaralhar(mesma, rnd).slice(0, 2);
-      embaralhar(pool, rnd).forEach(function (c) { if (erradas.length < 3 && erradas.indexOf(c) < 0) erradas.push(c); });
+      var ok = function (c) { return norm(c) !== norm(alvo) && f.toLowerCase().indexOf(c.toLowerCase()) < 0; };
+      var tipo = CHT[norm(alvo)], mesmoTipo = tipo ? (CHP[tipo] || []).filter(ok) : [];
+      var generico = tipo === 'coisa' || tipo === 'conceito';
+      var daPagina = (D.chaves || []).filter(function (c) { return ok(c) && (!generico || CHT[norm(c)] === tipo || CHT[norm(c)] === 'coisa' || CHT[norm(c)] === 'conceito'); });
+      erradas = generico ? embaralhar(daPagina, rnd).slice(0, 3) : [];
+      embaralhar(mesmoTipo, rnd).forEach(function (c) { if (erradas.length < 3 && erradas.indexOf(c) < 0) erradas.push(c); });
+      if (erradas.length < 3) embaralhar(CHAVES.filter(function (c) { return ok(c) && (!tipo || !CHT[norm(c)] || CHT[norm(c)] === tipo); }), rnd).forEach(function (c) { if (erradas.length < 3 && erradas.indexOf(c) < 0) erradas.push(c); });
+      if (erradas.length < 3) embaralhar(CHAVES.filter(ok), rnd).forEach(function (c) { if (erradas.length < 3 && erradas.indexOf(c) < 0) erradas.push(c); });
     }
     qs.push({ p: pergunta, r: real, e: erradas, pg: D.id, html: true });
   }

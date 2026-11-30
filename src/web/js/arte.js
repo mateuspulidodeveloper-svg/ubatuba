@@ -95,6 +95,8 @@ var ARTE = {
   mapa: ['mar', '<path d="M24 60q10-20 30-18t24 14q-6 14-30 14t-24-10z" fill="#2f7d4f"/><path d="M96 40q14-10 30-2t8 22q-16 6-30 0t-8-20z" fill="#2f7d4f"/><path d="M60 64q20 10 40-12" stroke="#fff" stroke-width="2" stroke-dasharray="4 4" fill="none"/><path d="M98 50l6-10 6 10z" fill="#d8402a"/>', 'Mapa'],
   quiz: ['papel', '<text x="80" y="70" text-anchor="middle" font-family="Georgia" font-weight="700" font-size="56" fill="#0b5f7a">?</text><circle cx="40" cy="30" r="8" fill="#d39b1f"/><circle cx="124" cy="72" r="6" fill="#2f7d4f"/>', 'Quiz']
 };
+/* fundos usados sozinhos como ilustração (mar, mata, fundo do mar...) */
+Object.keys(FUNDOS).forEach(function (k) { if (!ARTE[k]) ARTE[k] = [k, '', { mar: 'Mar', fundo: 'Fundo do mar', mata: 'Mata Atlântica', areia: 'Areia', papel: 'Documento', ceu: 'Céu', noite: 'Noite', mangue: 'Manguezal' }[k] || k]; });
 function arte(k, extra) {
   var a = ARTE[k]; if (!a) a = ARTE.ilha;
   var f = FUNDOS[a[0]] ? FUNDOS[a[0]]() : '';

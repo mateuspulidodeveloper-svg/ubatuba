@@ -134,9 +134,9 @@ PAGINAS.roteiro = {
 PAGINAS.creditos = {
   tit: 'Créditos e fontes', sub: 'De onde vêm as informações',
   html: function () {
-    var fontes = {}; ORDEM.forEach(function (id) { (CONTEUDOS[id].fontes || []).forEach(function (f) { fontes[f] = 1; }); });
+    var fontes = {}; ORDEM.forEach(function (id) { (CONTEUDOS[id].fontes || []).forEach(function (f) { fontes[typeof f === 'string' ? f : f[0]] = f; }); });
     return CREDITOS.map(function (c) { return '<div class="card"><h3>' + esc(c[0]) + '</h3><p class="mut" style="margin:4px 0 0">' + esc(c[1]) + '</p></div>'; }).join('') +
-      sec('Todas as fontes citadas') + '<div class="card nota" style="margin-top:0;border:0"><ul>' + Object.keys(fontes).sort().map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></div>';
+      sec('Todas as fontes citadas') + '<div class="card nota" style="margin-top:0;border:0"><div class="mut">Consultadas em ' + CONSULTA + '.</div><ul>' + Object.keys(fontes).sort().map(function (k) { return htmlFonte(fontes[k]); }).join('') + '</ul></div>';
   }
 };
 PAGINAS.config = {

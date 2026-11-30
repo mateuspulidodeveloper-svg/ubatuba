@@ -4,25 +4,25 @@ App Android de estudo sobre **Ubatuba (SP)** e o litoral norte paulista: histór
 
 ## O que o app tem
 
-- **24 páginas de conteúdo** com fontes no rodapé de cada uma:
-  - **História:** antes de 1500, Hans Staden, Confederação dos Tamoios, Paz de Iperoig, a vila de 1637, o porto do café, a decadência, o presídio da Ilha Anchieta, a Rio–Santos e os parques, e a Ubatuba de hoje.
-  - **Natureza:** Mata Atlântica, bichos da mata, bichos do mar e plantas.
-  - **Geografia:** praias, ilhas, Trópico de Capricórnio e chuva.
-  - **Cultura:** caiçaras, pesca, festas, comida, quilombos e os Guarani.
-  - **Política:** como a cidade funciona e a página "Dois lados", com debates locais.
-- **Em toda página:** botão "Ouvir esta página" e um teste "Teste o que você leu", com perguntas tiradas do próprio texto. Quem acerta 2 de 3 ganha uma ★.
-- **Mapa-jogo 2.5D** (botão dourado no centro da barra), com o Porto do Centro e 7 ilhas temáticas e 29 marcos desenhados.
-  - Você navega com o seu barco pelas rotas. No meio da viagem há uma pergunta de bordo.
-  - No estaleiro você compra barcos novos com moedas.
-  - O teste de cada ilha dá a bandeira dourada.
-  - Ondas e gaivotas são geradas pelo próprio aparelho.
-- **Torre da Memória** com 3 torres: linha do tempo, praias de norte a sul, e quilombos e aldeias.
-  - Tem níveis com checkpoint, modo Cartões, fase de desafio, coringas e patentes.
-- **Estudo:** linha do tempo, revisão espaçada (caixas de Leitner), desafio do dia com sequência de dias, e quiz nos modos clássico, contra o relógio e maratona.
-- **Minijogos:** Pares, Quem sou eu?, Antes ou depois?, Verdadeiro ou falso, Ordem cronológica e Escreva a resposta (dá para responder falando).
-- **Progresso:** painel no Início com o próximo passo, Roteiro completo com filtros, conquistas, modo escuro e busca global.
+- **38 páginas de conteúdo**, cada uma com pelo menos 8 perguntas e com as fontes no rodapé (com link e data da consulta):
+  - **História (13):** antes de 1500, Hans Staden, Confederação dos Tamoios, Paz de Iperoig, a vila de 1637, escravidão e tráfico ilegal (com as Ruínas da Lagoinha), o porto do café, a decadência e a estância balneária, o presídio da Ilha Anchieta (com os presos japoneses de 1946–48), os japoneses e o cerco flutuante, a Rio–Santos e os parques, a Ubatuba de hoje (TAMAR, Aquário, Capital do Surfe, taxa ambiental) e a ciência no mar.
+  - **Natureza (6):** Mata Atlântica, bichos da mata, bichos do mar, plantas, ameaças (coral-sol, lixo, tráfico de aves) e áreas protegidas (APA Marinha, Estação Ecológica Tupinambás).
+  - **Geografia (5):** praias de norte a sul, Ubatuba em números (IBGE), ilhas e chuva, serra e cachoeiras, e balneabilidade (CETESB).
+  - **Cultura (10):** caiçaras, fala caiçara, pesca, festas e calendário, comida e receitas, lendas, artesanato, patrimônio tombado, quilombos e Guarani.
+  - **Política (4):** prefeitos desde 1947, como a cidade funciona, o orçamento e "Dois lados", com 5 debates.
+- **Selos de confiança** no texto: "confirmado", "segundo a tradição" e "fontes divergem".
+- **Leitura Simples ou Completa** em toda página, além de "Ouvir esta página" e do teste "Teste o que você leu". As alternativas erradas são do mesmo tipo da resposta (pessoa com pessoa, lugar com lugar).
+- **Mapa-jogo 2.5D**: Porto do Centro e 7 ilhas temáticas com 29 marcos, barco, estaleiro, pergunta de bordo e bandeira dourada.
+- **Torre da Memória com 6 torres:** linha do tempo (37 blocos), praias de norte a sul (24), quilombos e aldeias, prefeitos em ordem, festas no calendário e patrimônios tombados.
+- **Estudo:** linha do tempo, revisão espaçada, desafio do dia e quiz com 311 perguntas.
+- **Minijogos:** Pares, Quem sou eu?, Antes ou depois?, Verdadeiro ou falso, Ordem cronológica e Escreva a resposta.
+- **Progresso:** painel no Início, roteiro completo, conquistas, modo escuro e busca.
 
-Todas as ilustrações são SVG desenhadas no próprio app. Esta versão **não tem fotos reais**, porque o acesso ao Wikimedia Commons não estava liberado. A **lista de prefeitos** também ficou de fora: não foi possível conferi-la com fontes oficiais.
+Todas as ilustrações são SVG desenhadas no próprio app; as fotos reais ficam para uma próxima rodada.
+
+**Limitações conhecidas:**
+- As datas dos prefeitos de 1964 a 1973 divergem entre as fontes. O mandato 2009–2012 foi conferido em documentos da Prefeitura, não no TSE.
+- A torre de bairros não foi feita: não encontrei uma lista oficial de bairros em ordem.
 
 ## Como gerar
 
