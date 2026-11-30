@@ -15,11 +15,11 @@ var CHP = {};        // tipo -> palavras-chave desse tipo
 var SELOS = { trad: ['trad', 'segundo a tradição'], ok: ['ok', 'confirmado'], div: ['div', 'fontes divergem'] };
 var CONSULTA = 'novembro de 2026';
 var CATS = {
-  historia: { n: 'História', d: 'Dos sambaquis à cidade de hoje', cor: '#b5532f', arte: 'vila' },
-  natureza: { n: 'Natureza', d: 'Bichos, plantas, mata e mar', cor: '#1f7a4d', arte: 'saira' },
-  cultura: { n: 'Cultura', d: 'Caiçaras, quilombos, guaranis e festas', cor: '#7b3fa0', arte: 'fandango' },
-  geografia: { n: 'Geografia', d: 'Praias, ilhas, serra e clima', cor: '#0b5f7a', arte: 'praia' },
-  politica: { n: 'Cidade e política', d: 'Como o município funciona', cor: '#6b4a2b', arte: 'camara' }
+  historia: { n: 'História', d: 'Dos sambaquis à cidade de hoje', cor: '#b5532f', arte: 'vila', ic: 'ampulheta' },
+  natureza: { n: 'Natureza', d: 'Bichos, plantas, mata e mar', cor: '#1f7a4d', arte: 'saira', ic: 'folha' },
+  cultura: { n: 'Cultura', d: 'Caiçaras, quilombos, guaranis e festas', cor: '#7b3fa0', arte: 'fandango', ic: 'viola' },
+  geografia: { n: 'Geografia', d: 'Praias, ilhas, serra e clima', cor: '#0b5f7a', arte: 'praia', ic: 'bussola' },
+  politica: { n: 'Cidade e política', d: 'Como o município funciona', cor: '#6b4a2b', arte: 'camara', ic: 'predio' }
 };
 
 function fmt(s) {
@@ -74,6 +74,7 @@ function htmlBloco(b) {
         return '<div class="ccard">' + (c.arte ? arte(c.arte) : '') + '<div class="ccard-c"><h3>' + (c.emoji ? c.emoji + ' ' : '') + esc(c.t) + '</h3>' +
           (c.sci ? '<div class="mut"><i>' + esc(c.sci) + '</i></div>' : '') + '<p>' + fmt(c.d || '') + '</p>' +
           (c.tags ? '<div class="ccard-tags">' + c.tags.map(function (g, i) { return '<span class="chip' + (i % 2 ? ' verde' : '') + '">' + esc(g) + '</span>'; }).join('') + '</div>' : '') +
+          (c.onde ? '<div class="onde">' + ic('alvo') + '<span><b>Onde ver:</b> ' + esc(c.onde) + '</span></div>' : '') +
           (c.link ? '<button class="ccard-link" data-go="' + c.link + '" data-push="1">Saiba mais ›</button>' : '') + '</div></div>';
       }).join('') + '</div>';
     case 'tabela':
@@ -94,6 +95,8 @@ function htmlBloco(b) {
     case 'termos':
       return '<dl class="termos">' + v.map(function (e) { return '<dt>' + esc(e[0]) + '</dt><dd>' + fmt(e[1]) + '</dd>'; }).join('') + '</dl>';
     case 'nota': return '<p class="mut">' + fmt(v) + '</p>';
+    case 'grafico': return GRAF[v.tipo] ? GRAF[v.tipo](v) : '';
+    case 'som': return '<div class="linha-btns" style="margin-bottom:12px">' + v.map(function (x) { return '<button class="btn sec2" data-som="' + x[0] + '">' + ic('som') + esc(x[1]) + '</button>'; }).join('') + '</div>';
   }
   return '';
 }
@@ -105,7 +108,7 @@ function htmlFonte(f) {
 function htmlConteudo(D) {
   var ok = ST.pgOk[D.id];
   var h = '<div class="cont">';
-  h += '<div class="cont-cab">' + arte(D.arte || CATS[D.cat].arte) + '<div><span class="chip' + (D.cat === 'natureza' ? ' verde' : '') + '">' + esc(CATS[D.cat].n) + '</span>' +
+  h += '<div class="cont-cab">' + arte(D.arte || CATS[D.cat].arte) + '<div><span class="chip chip-cat" style="background:' + CATS[D.cat].cor + '">' + ic(CATS[D.cat].ic) + esc(CATS[D.cat].n) + '</span>' +
     (ok ? ' <span class="chip ouro">★ estudada</span>' : '') + '<h1 style="margin-top:6px">' + esc(D.tit) + '</h1>' + (D.sub ? '<div class="mut">' + esc(D.sub) + '</div>' : '') + '</div></div>';
   var simples = ST.cfg.nivel === 'simples' && D.simples;
   h += '<div class="linha-btns ouvir"><button class="btn sec2" data-ouvir="1">' + ic('ouvir') + '<span>Ouvir esta página</span></button></div>';
@@ -133,6 +136,7 @@ function initConteudo(pg, D) {
     if (_falando) { calar(); _falando = false; b.querySelector('span').textContent = 'Ouvir esta página'; return; }
     if (falar(D.texto)) { _falando = true; b.querySelector('span').textContent = 'Parar leitura'; }
   };
+  $$('[data-som]', pg).forEach(function (x) { x.onclick = function () { SOM.fandango(x.getAttribute('data-som')); toast('Exemplo sintetizado, não é gravação'); }; });
   $$('[data-nivel]', pg).forEach(function (x) { x.onclick = function () { ST.cfg.nivel = x.getAttribute('data-nivel'); salvar('cfg'); ir(D.id, null, false); }; });
   montarTeste($('#teste', pg), D);
 }
@@ -222,7 +226,7 @@ function montarTeste(el, D) {
         if (acertos >= Math.min(2, qs.length)) {
           var nova = !ST.pgOk[D.id];
           ST.pgOk[D.id] = 1; salvar('pgOk');
-          if (nova) { ganharXp(20); ganharMoedas(10); SOM.moeda(); }
+          if (nova) { ganharXp(20); ganharMoedas(10); SOM.moeda(); celebrar('★', 'Página estudada!'); }
           r.innerHTML = '<div class="destaque" style="background:var(--ok-c);border-color:var(--ok)">★ Muito bem! ' + acertos + ' de ' + qs.length + '. ' + (nova ? 'Página estudada: +20 XP e +10 moedas.' : 'Você já tinha a ★ desta página.') + '</div>';
           if (window.checarConq) checarConq();
         } else {

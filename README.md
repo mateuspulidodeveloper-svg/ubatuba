@@ -4,25 +4,39 @@ App Android de estudo sobre **Ubatuba (SP)** e o litoral norte paulista: histór
 
 ## O que o app tem
 
-- **38 páginas de conteúdo**, cada uma com pelo menos 8 perguntas e com as fontes no rodapé (com link e data da consulta):
-  - **História (13):** antes de 1500, Hans Staden, Confederação dos Tamoios, Paz de Iperoig, a vila de 1637, escravidão e tráfico ilegal (com as Ruínas da Lagoinha), o porto do café, a decadência e a estância balneária, o presídio da Ilha Anchieta (com os presos japoneses de 1946–48), os japoneses e o cerco flutuante, a Rio–Santos e os parques, a Ubatuba de hoje (TAMAR, Aquário, Capital do Surfe, taxa ambiental) e a ciência no mar.
-  - **Natureza (6):** Mata Atlântica, bichos da mata, bichos do mar, plantas, ameaças (coral-sol, lixo, tráfico de aves) e áreas protegidas (APA Marinha, Estação Ecológica Tupinambás).
-  - **Geografia (5):** praias de norte a sul, Ubatuba em números (IBGE), ilhas e chuva, serra e cachoeiras, e balneabilidade (CETESB).
-  - **Cultura (10):** caiçaras, fala caiçara, pesca, festas e calendário, comida e receitas, lendas, artesanato, patrimônio tombado, quilombos e Guarani.
-  - **Política (4):** prefeitos desde 1947, como a cidade funciona, o orçamento e "Dois lados", com 5 debates.
-- **Selos de confiança** no texto: "confirmado", "segundo a tradição" e "fontes divergem".
-- **Leitura Simples ou Completa** em toda página, além de "Ouvir esta página" e do teste "Teste o que você leu". As alternativas erradas são do mesmo tipo da resposta (pessoa com pessoa, lugar com lugar).
-- **Mapa-jogo 2.5D**: Porto do Centro e 7 ilhas temáticas com 29 marcos, barco, estaleiro, pergunta de bordo e bandeira dourada.
-- **Torre da Memória com 6 torres:** linha do tempo (37 blocos), praias de norte a sul (24), quilombos e aldeias, prefeitos em ordem, festas no calendário e patrimônios tombados.
-- **Estudo:** linha do tempo, revisão espaçada, desafio do dia e quiz com 311 perguntas.
-- **Minijogos:** Pares, Quem sou eu?, Antes ou depois?, Verdadeiro ou falso, Ordem cronológica e Escreva a resposta.
-- **Progresso:** painel no Início, roteiro completo, conquistas, modo escuro e busca.
+- **45 páginas de conteúdo**, cada uma com pelo menos 8 perguntas, leitura Simples ou Completa, "Ouvir esta página", selos de confiança ("confirmado", "segundo a tradição", "fontes divergem") e fontes com link e data de consulta:
+  - **História (14):** do tempo antes de 1500 até a Ubatuba de hoje, incluindo escravidão e tráfico ilegal, os japoneses, ciência no mar e **personagens** (Cunhambebe, Staden, Anchieta, Nóbrega, Jordão Homem da Costa, Stevenné, Ciccillo Matarazzo, Flavia Pascoal, Filipe Toledo).
+  - **Natureza (8):** mata, bichos da mata e do mar, plantas, ameaças, áreas protegidas, **visitantes do mar** (pinguins e baleias, com o telefone de resgate) e **manguezal**. Os cartões dizem onde ver cada bicho.
+  - **Geografia (5):** praias, números do IBGE, ilhas e chuva, serra e cachoeiras, balneabilidade.
+  - **Cultura (12):** caiçaras, fala caiçara, pesca, festas (com exemplo sintetizado do ritmo do fandango), comida, lendas, artesanato, patrimônio, quilombos, Guarani, **surfe** e **línguas e nomes de lugares**.
+  - **Política (6):** prefeitos, como a cidade funciona, orçamento, **linha do tempo das leis**, **como participar** e "Dois lados", com 6 debates (inclui a revisão do Plano Diretor).
+- **Gráficos:**
+  - chuva mês a mês e população nos censos;
+  - mapa esquemático das 24 praias, que acendem conforme a Torre;
+  - corte "da serra ao mar";
+  - linha do tempo com faixas de épocas que funcionam como filtro.
+- **Ilustrações novas:** preguiça, jararaca, atobá, mero, coral-sol, baleia-de-bryde, pinguim, manguezal e retratos estilizados dos personagens.
+- **Mapa-jogo 2.5D:**
+  - Porto e 9 ilhas, entre elas as novas **Ilha da Conservação** e **Praça da Cidadania**;
+  - 36 marcos, incluindo as Ruínas da Lagoinha e o Paço da Nóbrega;
+  - minimapa, dia, noite e chuva;
+  - celebração ao ganhar a bandeira e ao comprar um barco.
+- **Torre da Memória com 7 torres:** linha do tempo (37 blocos), praias (24), quilombos e aldeias, prefeitos, festas, patrimônios e **"Quem veio antes?"**.
+- **Estudo:**
+  - 368 perguntas, 131 de verdadeiro ou falso e 43 de "Quem sou eu?";
+  - revisão espaçada, desafio do dia;
+  - **trilhas prontas**: "Ubatuba em 1 hora", "Para a prova de História", "Natureza para crianças" e "Cidadão de Ubatuba";
+  - **glossário com busca**.
+- **Minijogos:** Pares, Quem sou eu?, **Que bicho é este?**, Antes ou depois?, Verdadeiro ou falso, Ordem cronológica e Escreva a resposta.
+- **Acabamento:** tela de abertura, ícone novo, ícones por categoria, transições de ida e volta, celebração ao ganhar ★, contraste revisado no modo escuro e **tamanho da letra** nas Configurações.
 
-Todas as ilustrações são SVG desenhadas no próprio app; as fotos reais ficam para uma próxima rodada.
+As ilustrações são SVG desenhadas no app. **Fotos reais** dependem de liberar o acesso ao Wikimedia Commons no ambiente.
 
 **Limitações conhecidas:**
-- As datas dos prefeitos de 1964 a 1973 divergem entre as fontes. O mandato 2009–2012 foi conferido em documentos da Prefeitura, não no TSE.
-- A torre de bairros não foi feita: não encontrei uma lista oficial de bairros em ordem.
+- **Sem valor oficial publicado:** o total da LOA 2026, o percentual de esgoto coletado, a data do asfalto da SP-125 e a data da Lei Orgânica não foram encontrados nas fontes consultadas.
+- **Bairros:** não há lista oficial de bairros em ordem, por isso não existe a torre de bairros.
+- **Prefeitos:** as datas de 1964 a 1973 divergem entre as fontes. Os mandatos de 2009 a 2016 foram conferidos em documentos da Prefeitura, mas não no TSE.
+- **Depoimentos de moradores:** não incluídos, porque não há gravações autorizadas.
 
 ## Como gerar
 

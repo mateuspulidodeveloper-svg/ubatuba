@@ -23,7 +23,7 @@ PAGINAS.torre = {
     return '<div class="card prog-topo">' + anel(100 * (r.rec || 0) / total, 'var(--ouro)') + '<div><b>Recorde: ' + (r.rec || 0) + ' de ' + total + ' blocos</b><div class="mut">Patente: ' + patente(r.rec || 0) + (r.des ? ' · ★ desafio vencido' : '') + '</div><div class="mut">Níveis de 5 blocos com checkpoint. 3 vidas por nível.</div></div></div>' +
       '<div class="lst"><button class="btn bloco ouro" id="trJogar">' + ic('play') + 'Construir a torre</button>' +
       '<button class="btn bloco sec2" id="trCartoes">' + ic('cartas') + 'Modo Cartões (estudar antes)</button>' +
-      '<button class="btn bloco sec2" id="trDesafio"' + (r.rec >= total ? '' : ' disabled') + '>' + ic('raio') + 'Fase de desafio ' + (r.rec >= total ? '(8 s por bloco)' : '(complete a torre)') + '</button></div><div id="trArea" style="margin-top:14px"></div>';
+      '<button class="btn bloco sec2" id="trDesafio"' + (r.rec >= total ? '' : ' disabled') + '>' + ic('raio') + 'Fase de desafio ' + (r.rec >= total ? '(8 s por bloco)' : '(complete a torre)') + '</button></div><div id="trArea" style="margin-top:14px"></div>' + (id === 'praias' ? '<div style="margin-top:14px">' + GRAF.praias() + '</div>' : '');
   },
   init: function (pg, id) {
     var T = TORRES.filter(function (t) { return t.id === id; })[0]; if (!T) return;

@@ -202,6 +202,52 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.2;margin:0}
 .selo.div{background:var(--erro-c);color:var(--erro)}
 .nivel{display:flex;align-items:center;gap:10px;margin:-4px 0 14px}
 .nota a{color:var(--mar);word-break:break-all}
+/* gráficos */
+.graf{margin:4px 0 16px;background:var(--card);border-radius:16px;box-shadow:var(--som);padding:12px 10px 10px}
+.graf figcaption{font-weight:700;font-size:14px;margin:0 4px 6px}
+.graf svg{display:block;width:100%;height:auto}
+.graf-fonte{font-size:11.5px;color:var(--tx2);margin:6px 4px 0}
+.onde{display:flex;gap:6px;align-items:flex-start;margin-top:8px;font-size:13px;color:var(--mata);background:var(--mata-c);border-radius:10px;padding:6px 8px}
+.onde .ic{width:16px;height:16px;margin-top:2px}
+.gl-letra{font:800 22px "Playfair Display",serif;color:var(--mar);margin:16px 0 0;border-bottom:2px solid var(--linha)}
+.gl-t{font-weight:700;color:var(--tx);text-align:left;min-height:32px}
+.epocas{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;border-radius:16px;overflow:hidden}
+.epoca{color:#fff;padding:8px 4px;min-height:84px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;transition:opacity .2s}
+.epoca b{font-size:11px;line-height:1.2}
+.epoca span{font-size:10px;opacity:.9}
+.epoca i{font-style:normal;font:800 18px "Playfair Display",serif}
+.epoca.apagada{opacity:.35}
+/* acabamento */
+.splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:linear-gradient(180deg,#0b5f7a,#073f52);color:#fff;transition:opacity .45s}
+.splash.sai{opacity:0;pointer-events:none}
+.splash-c{text-align:center;animation:entra .5s ease-out}
+.splash-c svg{border-radius:28px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.splash-c h1{font-size:34px;margin:14px 0 2px}
+.splash-c p{margin:0;opacity:.85}
+.pg-in{animation:entraDir .24s ease-out}
+.pg-in.volta{animation:entraEsq .24s ease-out}
+@keyframes entraDir{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes entraEsq{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.chip-cat{color:#fff!important}
+.chip-cat .ic,.h-cat .ic{width:16px;height:16px;margin-right:2px;vertical-align:-2px}
+.h-cat{display:flex;align-items:center;gap:6px}
+.h-cat .ic{width:22px;height:22px;color:var(--c)}
+.cat-cab h2 .ic{width:22px;height:22px;vertical-align:-3px}
+.celebra{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;transition:opacity .4s}
+.celebra.sai{opacity:0}
+.celebra b{font-size:84px;line-height:1;color:var(--ouro);animation:pula .6s cubic-bezier(.2,1.6,.4,1);text-shadow:0 4px 18px rgba(0,0,0,.25)}
+.celebra span{margin-top:10px;background:rgba(13,38,44,.9);color:#fff;padding:8px 16px;border-radius:99px;font-weight:700}
+.celebra i{position:absolute;left:50%;top:45%;width:10px;height:14px;border-radius:3px;animation:confete 1.2s ease-out forwards}
+@keyframes pula{from{transform:scale(.2)}to{transform:none}}
+@keyframes confete{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--x),calc(var(--y) + 120px)) rotate(540deg);opacity:0}}
+:root[data-tema="escuro"] .tab th{background:#0d2c36;color:#e8eeee}
+@media (prefers-color-scheme:dark){:root:not([data-tema="claro"]) .tab th{background:#0d2c36;color:#e8eeee}}
+:root[data-tema="escuro"] .btn:not(.sec2):not(.ouro){color:#06222b}
+@media (prefers-color-scheme:dark){:root:not([data-tema="claro"]) .btn:not(.sec2):not(.ouro){color:#06222b}}
+:root[data-tema="escuro"] .selo.trad{color:#f2c95f}
+@media (prefers-color-scheme:dark){:root:not([data-tema="claro"]) .selo.trad{color:#f2c95f}}
+.graf-leg{columns:2;margin:8px 4px 0;padding-left:20px;font-size:12.5px}
+.graf-leg li{margin:2px 0}
 
 </style>
 <style>
@@ -265,6 +311,16 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.2;margin:0}
 .arq-info{position:absolute;left:12px;bottom:12px;right:72px;background:rgba(10,40,50,.82);color:#fff;font-size:13px;font-weight:600;border-radius:12px;padding:8px 12px;opacity:0;transition:opacity .2s;pointer-events:none}
 .arq-info.on{opacity:1}
 .hero .arq-prev{position:absolute;max-width:none;pointer-events:none}
+.arq-tempo{position:absolute;right:10px;top:234px;z-index:3}
+.arq-noite{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(10,20,60,.25),rgba(5,10,40,.55));opacity:0;transition:opacity .8s;pointer-events:none;z-index:2}
+.arq-noite.on{opacity:1}
+.arq-chuva{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .8s;z-index:2}
+.arq-chuva.on{opacity:1}
+.arq-chuva i{position:absolute;left:-10%;top:-100%;width:120%;height:200%;background:repeating-linear-gradient(100deg,transparent 0 22px,rgba(220,235,245,.35) 22px 23px,transparent 23px 44px);will-change:transform;animation:chove .6s linear infinite}
+.arq-chuva i+i{background:repeating-linear-gradient(104deg,transparent 0 37px,rgba(220,235,245,.25) 37px 38px,transparent 38px 70px);animation-duration:.9s}
+@keyframes chove{from{transform:translate3d(0,0,0)}to{transform:translate3d(-8%,50%,0)}}
+.arq-chuva.on~.arq-info{background:rgba(30,40,60,.85)}
+.arq-mini{position:absolute;left:10px;top:10px;z-index:3;border-radius:10px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.3);border:2px solid rgba(255,255,255,.9);cursor:pointer;line-height:0}
 
 </style>
 </head>
@@ -282,6 +338,7 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.2;margin:0}
 <div id="veu" class="veu"></div>
 <div id="sheet" class="sheet" role="dialog" aria-modal="true"><div class="sheet-alca"></div><div id="sheetC" class="sheet-c"></div></div>
 <div id="toast" class="toast"></div>
+<div id="splash" class="splash"><div class="splash-c"><svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true"><defs><linearGradient id="spC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd37a"/><stop offset="1" stop-color="#f7a65b"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#spC)"/><circle cx="84" cy="38" r="14" fill="#fff3b0"/><path d="M0 76L22 50l14 12 22-26 20 24 14-10 28 26V120H0z" fill="#2f7d4f"/><path d="M0 84q30-10 60 0t60 0V120H0z" fill="#1683a8"/><path d="M30 86h60l-8 8H38z" fill="#7a4a22"/></svg><h1>Ubatuba</h1><p>História, natureza e cultura</p></div></div>
 <script>
 'use strict';
 /* ===== Helpers gerais do app Ubatuba: História ===== */
@@ -371,6 +428,21 @@ function fecharSheet() {
   var f = _sheetFechar; _sheetFechar = null; if (f) f();
 }
 
+/* ---------- celebração curta (estrela, bandeira, barco novo) ---------- */
+function celebrar(simbolo, texto) {
+  try {
+    var d = document.createElement('div'), cores = ['#e7b23a', '#2fb6a3', '#d8402a', '#7b3fa0', '#4fb3d1', '#8ee05a'], h = '';
+    for (var i = 0; i < 22; i++) {
+      var a = Math.PI * 2 * i / 22, r = 110 + (i % 3) * 40;
+      h += '<i style="background:' + cores[i % cores.length] + ';--x:' + Math.round(Math.cos(a) * r) + 'px;--y:' + Math.round(Math.sin(a) * r) + 'px;animation-delay:' + (i % 4) * 30 + 'ms"></i>';
+    }
+    d.className = 'celebra'; d.innerHTML = h + '<b>' + simbolo + '</b><span>' + esc(texto || '') + '</span>';
+    document.body.appendChild(d); vibrar(30);
+    setTimeout(function () { d.classList.add('sai'); }, 1300);
+    setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 1700);
+  } catch (e) { }
+}
+
 /* ---------- ícones SVG ---------- */
 var ICONES = {
   casa: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
@@ -411,7 +483,11 @@ var ICONES = {
   cartas: '<rect x="3" y="6" width="12" height="15" rx="2"/><path d="M9 3h10a2 2 0 012 2v13"/>',
   pausa: '<path d="M8 5v14M16 5v14"/>',
   play: '<path d="M7 4l13 8-13 8z"/>',
-  loja: '<path d="M4 9l2-5h12l2 5"/><path d="M4 9h16v11H4z"/><path d="M9 20v-6h6v6"/>'
+  loja: '<path d="M4 9l2-5h12l2 5"/><path d="M4 9h16v11H4z"/><path d="M9 20v-6h6v6"/>',
+  ampulheta: '<path d="M6 3h12M6 21h12M7 3c0 5 10 7 10 9s-10 4-10 9M17 3c0 5-10 7-10 9s10 4 10 9"/>',
+  viola: '<circle cx="9" cy="15" r="5"/><circle cx="9" cy="15" r="1.5"/><path d="M12.5 11.5L20 4M18 3l3 3"/>',
+  bussola: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  letra: '<path d="M4 20L10 4h1l6 16M6.5 14h8"/><path d="M18 20v-6a2 2 0 014 0v6"/>'
 };
 function ic(n) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + (ICONES[n] || '') + '</svg>'; }
 function sec(t, link) {
@@ -570,6 +646,39 @@ var ARTE = {
   mapa: ['mar', '<path d="M24 60q10-20 30-18t24 14q-6 14-30 14t-24-10z" fill="#2f7d4f"/><path d="M96 40q14-10 30-2t8 22q-16 6-30 0t-8-20z" fill="#2f7d4f"/><path d="M60 64q20 10 40-12" stroke="#fff" stroke-width="2" stroke-dasharray="4 4" fill="none"/><path d="M98 50l6-10 6 10z" fill="#d8402a"/>', 'Mapa'],
   quiz: ['papel', '<text x="80" y="70" text-anchor="middle" font-family="Georgia" font-weight="700" font-size="56" fill="#0b5f7a">?</text><circle cx="40" cy="30" r="8" fill="#d39b1f"/><circle cx="124" cy="72" r="6" fill="#2f7d4f"/>', 'Quiz']
 };
+/* ---------- ilustrações novas (rodada 3) ---------- */
+ARTE.preguica = ['mata', '<path d="M20 30q60 10 120 0" stroke="#6b4a2b" stroke-width="5" fill="none"/><g transform="translate(80 52)"><path d="M-26-18q-4-10 0-14M26-18q4-10 0-14M-14-20v-10M14-20v-10" stroke="#5a4028" stroke-width="3" stroke-linecap="round"/><ellipse cx="0" cy="0" rx="26" ry="22" fill="#9a8466"/><circle cx="0" cy="18" r="13" fill="#b8a27e"/><ellipse cx="0" cy="18" rx="9" ry="7" fill="#e8dcc0"/><path d="M-8 15q3-3 6 0M2 15q3-3 6 0" stroke="#3a2a1a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="0" cy="21" r="1.6" fill="#3a2a1a"/><path d="M-3 25q3 2 6 0" stroke="#3a2a1a" stroke-width="1.2" fill="none"/></g>', 'Preguiça-comum'];
+ARTE.jararaca = ['mata', '<path d="M20 80q20-24 44-8t44-6 36-20" stroke="#8a6a3a" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M20 80q20-24 44-8t44-6 36-20" stroke="#5a4028" stroke-width="13" fill="none" stroke-linecap="round" stroke-dasharray="6 9"/><path d="M144 46l10-4-2 10z" fill="#8a6a3a"/><circle cx="146" cy="46" r="1.6" fill="#111"/><path d="M154 47l6 1" stroke="#c2412d" stroke-width="1.5"/>', 'Jararaca'];
+ARTE.atoba = ['mar', '<g transform="translate(78 40) rotate(28)"><path d="M-36 0q20-10 36-4l20-14 4 6-14 12q16 4 26 16-20-2-36-6-16 4-36-10z" fill="#5a4636"/><path d="M-6 6q14 6 30 10" stroke="#f4efe2" stroke-width="8" stroke-linecap="round"/><path d="M28 18l14 6-12 2z" fill="#e2c87a"/><circle cx="24" cy="14" r="1.6" fill="#111"/></g><path d="M100 72q4 6 0 12M94 74q-2 6 2 10" stroke="#fff" stroke-width="2" fill="none"/>', 'Atobá-pardo'];
+ARTE.mero = ['fundo', '<g transform="translate(78 54)"><path d="M-52 0q22-30 64-24 26 4 40 24-14 20-40 24-42 6-64-24z" fill="#7a6a48"/><path d="M-52 0l-16-16v32z" fill="#6a5a3a"/><g fill="#5a4a30" opacity=".7"><circle cx="-20" cy="-6" r="4"/><circle cx="-4" cy="6" r="4"/><circle cx="10" cy="-10" r="3"/><circle cx="20" cy="8" r="3"/></g><circle cx="38" cy="-6" r="4" fill="#fff"/><circle cx="38" cy="-6" r="2" fill="#111"/><path d="M42 8q8 2 12-4" stroke="#3a2a1a" stroke-width="2" fill="none"/></g><g transform="translate(22 30) scale(.35)"><path d="M-40 0q20-22 50-16 16 4 26 16-10 12-26 16-30 6-50-16z" fill="#f2b43a"/></g>', 'Mero'];
+ARTE.coralSol = ['fundo', '<path d="M20 92q30-20 60-14t60-6" stroke="#8a8476" stroke-width="18" fill="none"/>' + [30, 46, 62, 78, 94, 110, 126].map(function (x, i) { var y = 72 - (i % 3) * 6; return '<g transform="translate(' + x + ' ' + y + ')"><rect x="-4" y="0" width="8" height="12" fill="#e8742a"/><g fill="#f6a623">' + [0, 45, 90, 135, 180, 225, 270, 315].map(function (a) { return '<ellipse cx="0" cy="-5" rx="2" ry="6" transform="rotate(' + a + ')"/>'; }).join('') + '</g><circle r="3" fill="#ffd166"/></g>'; }).join(''), 'Coral-sol'];
+ARTE.bryde = ['mar', '<path d="M14 62q12-22 56-22 34 0 56 12l18-10-4 14 8 14-20-8q-22 14-62 12-36-2-52-12z" fill="#41505c"/><path d="M50 46l4-10 6 10" fill="#41505c"/><path d="M24 64q40 8 92 0" stroke="#cfd8de" stroke-width="4" fill="none" opacity=".7"/><circle cx="32" cy="54" r="1.8" fill="#fff"/><path d="M22 52h18M22 56h18" stroke="#2c3a44" stroke-width="1"/>', 'Baleia-de-bryde'];
+ARTE.pinguim = ['ceu', '<path d="M0 84q40-6 80 0t80 0V100H0z" fill="#e8cf98"/><g transform="translate(80 56)"><ellipse cx="0" cy="6" rx="16" ry="24" fill="#1d2329"/><ellipse cx="0" cy="10" rx="10" ry="18" fill="#f6f6f2"/><circle cx="0" cy="-18" r="10" fill="#1d2329"/><path d="M-8-22q8-6 16 0" stroke="#fff" stroke-width="2" fill="none"/><path d="M-12-8q12 6 24 0" stroke="#1d2329" stroke-width="3" fill="none"/><circle cx="-3" cy="-19" r="1.5" fill="#fff"/><path d="M4-17l10 2-10 2z" fill="#333"/><path d="M-6 30l-6 4h8M6 30l6 4h-8" fill="#e8a23a"/></g>', 'Pinguim-de-magalhães'];
+ARTE.manguezal = ['mangue', '<g stroke="#5e4630" stroke-width="2.5" fill="none">' + [40, 80, 120].map(function (x) { return '<path d="M' + x + ' 46v20M' + x + ' 60q-10 4-14 14M' + x + ' 60q-3 7-4 14M' + x + ' 60q3 7 4 14M' + x + ' 60q10 4 14 14"/>'; }).join('') + '</g><g fill="#2f7d4f">' + [40, 80, 120].map(function (x) { return '<ellipse cx="' + x + '" cy="40" rx="20" ry="12"/>'; }).join('') + '</g><g transform="translate(70 84)"><ellipse rx="8" ry="5" fill="#3b6fa8"/><path d="M-6 0l-6 4M6 0l6 4" stroke="#3b6fa8" stroke-width="2"/></g>', 'Manguezal'];
+ARTE.surfeOnda = ['mar', '<path d="M0 70q30-60 90-50 40 8 70 40V100H0z" fill="#1b8bb0"/><path d="M90 20q40 8 70 40-30-20-60-22z" fill="#e9f6f8"/><path d="M40 78q30-10 70-34" stroke="#f2c230" stroke-width="7" stroke-linecap="round"/><g transform="translate(76 50)"><circle cx="0" cy="-16" r="5" fill="#7a4a2a"/><path d="M0-10l-2 14-8 10M-2 4l8 10M0-6l-10 4M0-6l12-6" stroke="#1b1b1b" stroke-width="3.5" stroke-linecap="round" fill="none"/></g><path d="M118 24l6-6 6 6-6 6z" fill="#f2c230"/>', 'Surfe em Ubatuba'];
+ARTE.trofeu = ['ceu', '<g transform="translate(80 54)"><path d="M-22-30h44v14a22 22 0 01-44 0z" fill="#e7b23a"/><path d="M-22-24h-10a10 10 0 0010 16M22-24h10a10 10 0 01-10 16" stroke="#e7b23a" stroke-width="4" fill="none"/><rect x="-4" y="4" width="8" height="12" fill="#c9952a"/><rect x="-16" y="16" width="32" height="8" rx="2" fill="#8a6440"/></g><g fill="#fff"><path d="M30 26l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z"/><path d="M124 30l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z"/></g>', 'Campeão'];
+ARTE.leis = ['papel', '<g transform="translate(80 52)"><rect x="-28" y="-34" width="56" height="70" rx="4" fill="#fbf4e2" stroke="#8a6a3a"/><g stroke="#b9a47a" stroke-width="2"><path d="M-18-20h36M-18-10h36M-18 0h30M-18 10h36M-18 20h20"/></g><circle cx="16" cy="22" r="9" fill="#d8402a"/><path d="M12 30l-3 10 7-4 7 4-3-10" fill="#d8402a"/></g>', 'Leis'];
+ARTE.participar = ['ceu', '<path d="M0 84h160v16H0z" fill="#9bbf7a"/><rect x="40" y="30" width="80" height="36" rx="6" fill="#f6efe0" stroke="#0b5f7a" stroke-width="2"/><path d="M54 66l-6 12 16-12" fill="#f6efe0" stroke="#0b5f7a" stroke-width="2"/><g fill="#0b5f7a"><circle cx="62" cy="48" r="4"/><circle cx="80" cy="48" r="4"/><circle cx="98" cy="48" r="4"/></g>' + [30, 130].map(function (x, i) { return '<g transform="translate(' + x + ' 70)"><circle cx="0" cy="-10" r="6" fill="' + ['#a5703a', '#e2b78f'][i] + '"/><path d="M-9 14q0-20 9-20t9 20z" fill="' + ['#2a7ac0', '#d8402a'][i] + '"/></g>'; }).join(''), 'Participação'];
+ARTE.glossario = ['papel', '<g transform="translate(80 52)"><rect x="-32" y="-34" width="64" height="70" rx="4" fill="#0b5f7a"/><rect x="-26" y="-28" width="52" height="58" rx="2" fill="#fbf4e2"/><text x="0" y="0" text-anchor="middle" font-family="Georgia" font-weight="700" font-size="26" fill="#0b5f7a">Aa</text><path d="M-16 14h32M-16 22h22" stroke="#b9a47a" stroke-width="2"/></g>', 'Glossário'];
+ARTE.trilha = ['mata', '<path d="M20 96q30-30 60-30t40-26 30-30" stroke="#e8d6a6" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="2 12"/><g fill="#d8402a"><path d="M128 14v18M128 14l14 5-14 5z"/></g>' + _arv(40, 50, 1.2) + _arv(110, 80, 1.1), 'Trilha de estudo'];
+ARTE.linguas = ['papel', '<g font-family="Georgia" font-weight="700" fill="#6b4a2b"><text x="30" y="40" font-size="18">ubá</text><text x="80" y="60" font-size="16">ita</text><text x="40" y="78" font-size="15">opy</text><text x="104" y="34" font-size="14">tekoa</text><text x="100" y="84" font-size="13">iperu</text></g>', 'Línguas'];
+
+/* retratos estilizados de personagens */
+function retrato(pele, cabelo, roupa, extra, fundo) {
+  return [fundo || 'areia', '<g transform="translate(80 58)"><path d="M-30 44q2-36 30-40 28 4 30 40z" fill="' + roupa + '"/><rect x="-5" y="-4" width="10" height="10" fill="' + pele + '"/><circle cx="0" cy="-18" r="15" fill="' + pele + '"/>' + (cabelo ? '<path d="M-15-20q2-16 15-16t15 16q-6-8-15-8t-15 8z" fill="' + cabelo + '"/>' : '') + '<circle cx="-5" cy="-18" r="1.6" fill="#222"/><circle cx="5" cy="-18" r="1.6" fill="#222"/><path d="M-4-11q4 3 8 0" stroke="#7a3a2a" stroke-width="1.4" fill="none"/>' + (extra || '') + '</g>'];
+}
+ARTE.rStaden = retrato('#e8c4a0', '#7a5a2a', '#5a6a3a', '<path d="M-12-6q12 14 24 0q-4 10-12 12-8-2-12-12z" fill="#8a6a3a"/>', 'papel');
+ARTE.rAnchieta = retrato('#e2b78f', '#3a2a1a', '#1d1d1d', '<path d="M-6 4l6 8 6-8" fill="#fff"/>', 'areia');
+ARTE.rNobrega = retrato('#e2b78f', null, '#2b2b2b', '<path d="M-15-24q15-12 30 0" stroke="#bbb" stroke-width="4" fill="none"/><path d="M-6 4l6 8 6-8" fill="#fff"/>', 'areia');
+ARTE.rCunhambebe = retrato('#b07a4a', '#1b1b1b', '#b07a4a', '<g fill="#d8402a"><path d="M-12-30l-4-14 7 10z"/><path d="M0-34v-14l3 13z" fill="#f2c230"/><path d="M12-30l4-14-7 10z" fill="#2fb6a3"/></g><path d="M-10 14h20" stroke="#1b1b1b" stroke-width="2"/>', 'mata');
+ARTE.rJordao = retrato('#e8c4a0', '#5a3a1a', '#6b2a2a', '<path d="M-20-30h40l-6-8h-28z" fill="#2b2b2b"/><path d="M-8 6h16l-8 6z" fill="#f6efe0"/>', 'areia');
+ARTE.rStevenne = retrato('#e8c4a0', '#9a8a7a', '#2c3e50', '<rect x="-11" y="-48" width="22" height="16" fill="#1b1b1b"/><rect x="-16" y="-33" width="32" height="4" fill="#1b1b1b"/><path d="M-6 6h12v3h-12z" fill="#d8402a"/>', 'papel');
+ARTE.rCiccillo = retrato('#e8c4a0', '#3a3a3a', '#2c3e50', '<path d="M-3 4l3 18 3-18z" fill="#c2412d"/><path d="M-10 4l10 6 10-6" stroke="#f6efe0" stroke-width="3" fill="none"/>', 'ceu');
+ARTE.rFilipe = retrato('#c98a5a', '#2b1a0a', '#0b5f7a', '<path d="M30 40l18-80" stroke="#f2c230" stroke-width="8" stroke-linecap="round"/>', 'mar');
+ARTE.rFlavia = retrato('#e8c4a0', '#6b3a1a', '#7b3fa0', '<path d="M-16-20q-4 24 6 30M16-20q4 24-6 30" stroke="#6b3a1a" stroke-width="5" fill="none"/><path d="M-26 30l52-22" stroke="#2fb6a3" stroke-width="5"/>', 'ceu');
+ARTE.rJoseAlberto = retrato('#e8c4a0', '#3a3a3a', '#4a4a4a', '<path d="M-3 4l3 16 3-16z" fill="#2a7ac0"/>', 'ceu');
+ARTE.rHugo = retrato('#e8c4a0', '#8a8a8a', '#2f7d4f', '<rect x="-10" y="16" width="20" height="10" rx="2" fill="#fff"/><path d="M-6 21h12" stroke="#2f7d4f" stroke-width="2"/>', 'mar');
+
 /* fundos usados sozinhos como ilustração (mar, mata, fundo do mar...) */
 Object.keys(FUNDOS).forEach(function (k) { if (!ARTE[k]) ARTE[k] = [k, '', { mar: 'Mar', fundo: 'Fundo do mar', mata: 'Mata Atlântica', areia: 'Areia', papel: 'Documento', ceu: 'Céu', noite: 'Noite', mangue: 'Manguezal' }[k] || k]; });
 function arte(k, extra) {
@@ -598,11 +707,11 @@ var CHP = {};        // tipo -> palavras-chave desse tipo
 var SELOS = { trad: ['trad', 'segundo a tradição'], ok: ['ok', 'confirmado'], div: ['div', 'fontes divergem'] };
 var CONSULTA = 'novembro de 2026';
 var CATS = {
-  historia: { n: 'História', d: 'Dos sambaquis à cidade de hoje', cor: '#b5532f', arte: 'vila' },
-  natureza: { n: 'Natureza', d: 'Bichos, plantas, mata e mar', cor: '#1f7a4d', arte: 'saira' },
-  cultura: { n: 'Cultura', d: 'Caiçaras, quilombos, guaranis e festas', cor: '#7b3fa0', arte: 'fandango' },
-  geografia: { n: 'Geografia', d: 'Praias, ilhas, serra e clima', cor: '#0b5f7a', arte: 'praia' },
-  politica: { n: 'Cidade e política', d: 'Como o município funciona', cor: '#6b4a2b', arte: 'camara' }
+  historia: { n: 'História', d: 'Dos sambaquis à cidade de hoje', cor: '#b5532f', arte: 'vila', ic: 'ampulheta' },
+  natureza: { n: 'Natureza', d: 'Bichos, plantas, mata e mar', cor: '#1f7a4d', arte: 'saira', ic: 'folha' },
+  cultura: { n: 'Cultura', d: 'Caiçaras, quilombos, guaranis e festas', cor: '#7b3fa0', arte: 'fandango', ic: 'viola' },
+  geografia: { n: 'Geografia', d: 'Praias, ilhas, serra e clima', cor: '#0b5f7a', arte: 'praia', ic: 'bussola' },
+  politica: { n: 'Cidade e política', d: 'Como o município funciona', cor: '#6b4a2b', arte: 'camara', ic: 'predio' }
 };
 
 function fmt(s) {
@@ -657,6 +766,7 @@ function htmlBloco(b) {
         return '<div class="ccard">' + (c.arte ? arte(c.arte) : '') + '<div class="ccard-c"><h3>' + (c.emoji ? c.emoji + ' ' : '') + esc(c.t) + '</h3>' +
           (c.sci ? '<div class="mut"><i>' + esc(c.sci) + '</i></div>' : '') + '<p>' + fmt(c.d || '') + '</p>' +
           (c.tags ? '<div class="ccard-tags">' + c.tags.map(function (g, i) { return '<span class="chip' + (i % 2 ? ' verde' : '') + '">' + esc(g) + '</span>'; }).join('') + '</div>' : '') +
+          (c.onde ? '<div class="onde">' + ic('alvo') + '<span><b>Onde ver:</b> ' + esc(c.onde) + '</span></div>' : '') +
           (c.link ? '<button class="ccard-link" data-go="' + c.link + '" data-push="1">Saiba mais ›</button>' : '') + '</div></div>';
       }).join('') + '</div>';
     case 'tabela':
@@ -677,6 +787,8 @@ function htmlBloco(b) {
     case 'termos':
       return '<dl class="termos">' + v.map(function (e) { return '<dt>' + esc(e[0]) + '</dt><dd>' + fmt(e[1]) + '</dd>'; }).join('') + '</dl>';
     case 'nota': return '<p class="mut">' + fmt(v) + '</p>';
+    case 'grafico': return GRAF[v.tipo] ? GRAF[v.tipo](v) : '';
+    case 'som': return '<div class="linha-btns" style="margin-bottom:12px">' + v.map(function (x) { return '<button class="btn sec2" data-som="' + x[0] + '">' + ic('som') + esc(x[1]) + '</button>'; }).join('') + '</div>';
   }
   return '';
 }
@@ -688,7 +800,7 @@ function htmlFonte(f) {
 function htmlConteudo(D) {
   var ok = ST.pgOk[D.id];
   var h = '<div class="cont">';
-  h += '<div class="cont-cab">' + arte(D.arte || CATS[D.cat].arte) + '<div><span class="chip' + (D.cat === 'natureza' ? ' verde' : '') + '">' + esc(CATS[D.cat].n) + '</span>' +
+  h += '<div class="cont-cab">' + arte(D.arte || CATS[D.cat].arte) + '<div><span class="chip chip-cat" style="background:' + CATS[D.cat].cor + '">' + ic(CATS[D.cat].ic) + esc(CATS[D.cat].n) + '</span>' +
     (ok ? ' <span class="chip ouro">★ estudada</span>' : '') + '<h1 style="margin-top:6px">' + esc(D.tit) + '</h1>' + (D.sub ? '<div class="mut">' + esc(D.sub) + '</div>' : '') + '</div></div>';
   var simples = ST.cfg.nivel === 'simples' && D.simples;
   h += '<div class="linha-btns ouvir"><button class="btn sec2" data-ouvir="1">' + ic('ouvir') + '<span>Ouvir esta página</span></button></div>';
@@ -716,6 +828,7 @@ function initConteudo(pg, D) {
     if (_falando) { calar(); _falando = false; b.querySelector('span').textContent = 'Ouvir esta página'; return; }
     if (falar(D.texto)) { _falando = true; b.querySelector('span').textContent = 'Parar leitura'; }
   };
+  $$('[data-som]', pg).forEach(function (x) { x.onclick = function () { SOM.fandango(x.getAttribute('data-som')); toast('Exemplo sintetizado, não é gravação'); }; });
   $$('[data-nivel]', pg).forEach(function (x) { x.onclick = function () { ST.cfg.nivel = x.getAttribute('data-nivel'); salvar('cfg'); ir(D.id, null, false); }; });
   montarTeste($('#teste', pg), D);
 }
@@ -805,7 +918,7 @@ function montarTeste(el, D) {
         if (acertos >= Math.min(2, qs.length)) {
           var nova = !ST.pgOk[D.id];
           ST.pgOk[D.id] = 1; salvar('pgOk');
-          if (nova) { ganharXp(20); ganharMoedas(10); SOM.moeda(); }
+          if (nova) { ganharXp(20); ganharMoedas(10); SOM.moeda(); celebrar('★', 'Página estudada!'); }
           r.innerHTML = '<div class="destaque" style="background:var(--ok-c);border-color:var(--ok)">★ Muito bem! ' + acertos + ' de ' + qs.length + '. ' + (nova ? 'Página estudada: +20 XP e +10 moedas.' : 'Você já tinha a ★ desta página.') + '</div>';
           if (window.checarConq) checarConq();
         } else {
@@ -1212,7 +1325,7 @@ paginaConteudo('h_ciencia', {
       { t: 'IO-USP', arte: 'mar', d: 'Base Clarimundo de Jesus: pesquisa e aulas de oceanografia.', tags: ['USP'] },
       { t: 'Projeto TAMAR', arte: 'tamar', d: 'Monitoramento de tartarugas e acompanhamento da pesca de cerco desde 1991.', tags: ['tartarugas'], link: 'h_hoje' },
       { t: 'Aquário de Ubatuba', arte: 'aquario', d: 'Fundado em 1996; educação ambiental e exposição da vida marinha.', tags: ['educação'] },
-      { t: 'Coral-sol', arte: 'fundo', d: 'Espécie invasora estudada pelos cientistas da região.', tags: ['invasora'], link: 'n_ameacas' }
+      { t: 'Coral-sol', arte: 'coralSol', d: 'Espécie invasora estudada pelos cientistas da região.', tags: ['invasora'], link: 'n_ameacas' }
     ]],
     ['termos', [['Oceanografia', 'Ciência que estuda os mares e oceanos.'], ['Plâncton', 'Seres muito pequenos que vivem levados pela água; base da cadeia alimentar marinha.']]]
   ],
@@ -1246,6 +1359,7 @@ paginaConteudo('n_mata', {
     ['p', 'A **Mata Atlântica** já cobriu boa parte do litoral brasileiro. Hoje restam poucos pedaços dela — e um dos maiores e mais bem conservados está justamente na **Serra do Mar**, entre São Paulo e Rio de Janeiro.'],
     ['p', 'A maior parte do território de Ubatuba está dentro do **Parque Estadual da Serra do Mar**. Na cidade fica o **Núcleo Picinguaba**, o único trecho do parque que vai do alto da serra até o mar.'],
     ['sec', 'Os ambientes, da serra ao mar'],
+    ['grafico', { tipo: 'serraMar' }],
     ['cards', [
       { t: 'Floresta da encosta', arte: 'mata', d: 'Árvores altas, cipós, bromélias e orquídeas. Muita chuva e neblina o ano todo.', tags: ['serra'] },
       { t: 'Restinga', arte: 'praia', d: 'Vegetação que cresce na areia, atrás das praias: arbustos, pitangueiras, araçás, bromélias de chão. Os caiçaras chamam a vegetação baixa da praia de **jundu**.', tags: ['planície'] },
@@ -1275,14 +1389,14 @@ paginaConteudo('n_bichos_mata', {
   simples: ['A **saíra-sete-cores** é uma ave pequena e muito colorida.', 'A **araponga** tem um canto que parece martelo.', 'O **bugio-ruivo** é um macaco que ronca alto.', 'Não alimente bichos silvestres e não prenda pássaros.'],
   blocos: [
     ['cards', [
-      { t: 'Saíra-sete-cores', sci: 'Tangara seledon', arte: 'saira', d: 'Pequena ave de muitas cores: cabeça verde, nuca laranja, barriga azul-turquesa. Vive em bandos e come frutinhas. É endêmica da Mata Atlântica.', tags: ['ave', 'endêmica'] },
+      { t: 'Saíra-sete-cores', sci: 'Tangara seledon', arte: 'saira', onde: 'Bordas de mata e árvores com frutinhas, como no Núcleo Picinguaba.', d: 'Pequena ave de muitas cores: cabeça verde, nuca laranja, barriga azul-turquesa. Vive em bandos e come frutinhas. É endêmica da Mata Atlântica.', tags: ['ave', 'endêmica'] },
       { t: 'Tucano-de-bico-verde', sci: 'Ramphastos dicolorus', arte: 'tucano', d: 'Tucano da Mata Atlântica, de peito amarelo e vermelho e bico verde-claro. Come frutas, como as da palmeira juçara, e espalha sementes.', tags: ['ave'] },
       { t: 'Araponga', sci: 'Procnias nudicollis', arte: 'araponga', d: 'O macho é todo branco e tem um canto metálico, como martelo batendo em bigorna — por isso também é chamada de "ferreiro". Ameaçada pela captura ilegal.', tags: ['ave', 'ameaçada'] },
       { t: 'Bugio-ruivo', sci: 'Alouatta guariba clamitans', arte: 'bugio', d: 'Macaco de pelo avermelhado famoso pelo ronco forte, ouvido de longe na mata. É muito sensível à febre amarela.', tags: ['mamífero', 'ameaçado'] },
       { t: 'Quati', sci: 'Nasua nasua', arte: 'quati', d: 'Focinho comprido e cauda listrada. Anda em grupos e come frutas, insetos e pequenos animais.', tags: ['mamífero'] },
       { t: 'Jaguatirica', sci: 'Leopardus pardalis', arte: 'jaguatirica', d: 'Felino de pintas escuras, caçador noturno. Precisa de mata contínua para sobreviver.', tags: ['mamífero', 'felino'] },
-      { t: 'Preguiça-comum', sci: 'Bradypus variegatus', arte: 'embauba', d: 'Vive no alto das árvores e come folhas, como as da embaúba. Desce ao chão mais ou menos uma vez por semana.', tags: ['mamífero'] },
-      { t: 'Jararaca', sci: 'Bothrops jararaca', arte: 'mata', d: 'Cobra peçonhenta comum na Mata Atlântica. Em caso de picada, procure atendimento: existe soro antiveneno.', tags: ['réptil', 'peçonhenta'] },
+      { t: 'Preguiça-comum', sci: 'Bradypus variegatus', arte: 'preguica', onde: 'Copas de embaúbas nas bordas da mata; olhe para o alto em trilhas.', d: 'Vive no alto das árvores e come folhas, como as da embaúba. Desce ao chão mais ou menos uma vez por semana.', tags: ['mamífero'] },
+      { t: 'Jararaca', sci: 'Bothrops jararaca', arte: 'jararaca', onde: 'Chão da mata e trilhas: use calçado fechado e olhe onde pisa.', d: 'Cobra peçonhenta comum na Mata Atlântica. Em caso de picada, procure atendimento: existe soro antiveneno.', tags: ['réptil', 'peçonhenta'] },
       { t: 'Sapinhos-pingo-de-ouro', sci: 'Brachycephalus', arte: 'sapo', d: 'Sapinhos alaranjados com cerca de 1 cm que vivem no chão úmido da mata da Serra do Mar.', tags: ['anfíbio'] }
     ]],
     ['destaque', 'Nunca dê comida a animais silvestres, como os quatis: isso faz mal a eles e os torna agressivos. E pássaro bonito é pássaro livre — capturar aves é crime pela Lei de Crimes Ambientais (Lei nº 9.605/1998).'],
@@ -1311,16 +1425,17 @@ paginaConteudo('n_bichos_mar', {
   simples: ['A **tartaruga-verde** vem a Ubatuba para comer algas.', 'O **boto-cinza** é um golfinho que vive perto da costa.', 'A **tainha** chega em cardumes no inverno.', 'O **mero**, um peixe gigante, é protegido por lei.'],
   blocos: [
     ['cards', [
-      { t: 'Tartaruga-verde', sci: 'Chelonia mydas', arte: 'tartaruga', d: 'A tartaruga mais vista em Ubatuba. Os jovens vêm comer algas nos costões e crescer — por isso o TAMAR tem base aqui.', tags: ['réptil', 'TAMAR'], link: 'h_hoje' },
+      { t: 'Tartaruga-verde', sci: 'Chelonia mydas', arte: 'tartaruga', onde: 'Costões rochosos e o centro de visitantes do TAMAR, no Itaguá.', d: 'A tartaruga mais vista em Ubatuba. Os jovens vêm comer algas nos costões e crescer — por isso o TAMAR tem base aqui.', tags: ['réptil', 'TAMAR'], link: 'h_hoje' },
       { t: 'Boto-cinza', sci: 'Sotalia guianensis', arte: 'boto', d: 'Golfinho pequeno e cinzento que vive perto da costa. Estudos do litoral norte registram a espécie de Ilhabela até Ubatuba.', tags: ['mamífero'] },
-      { t: 'Baleias', sci: 'Megaptera novaeangliae e outras', arte: 'baleia', d: 'A baleia-jubarte passa pelo litoral paulista em suas viagens. A baleia-de-bryde também aparece com frequência na costa de São Paulo.', tags: ['mamífero', 'migração'] },
+      { t: 'Baleia-jubarte', sci: 'Megaptera novaeangliae', arte: 'baleia', d: 'Passa pelo litoral paulista em suas viagens de migração, no inverno e na primavera.', tags: ['mamífero', 'migração'], link: 'n_aves_migracao' },
+      { t: 'Baleia-de-bryde', sci: 'Balaenoptera brydei', arte: 'bryde', d: 'Aparece com frequência na costa de São Paulo. Tem três cristas na cabeça.', tags: ['mamífero'] },
       { t: 'Gaivotão', sci: 'Larus dominicanus', arte: 'gaivota', d: 'A gaivota grande de costas escuras que acompanha os barcos de pesca.', tags: ['ave'] },
       { t: 'Fragata', sci: 'Fregata magnificens', arte: 'fragata', d: 'Ave de asas enormes e cauda em tesoura, por isso chamada de tesourão. Plana sem bater as asas.', tags: ['ave'] },
-      { t: 'Atobá-pardo', sci: 'Sula leucogaster', arte: 'gaivota', d: 'Ave marinha que mergulha de cabeça no mar para pegar peixes.', tags: ['ave'] },
+      { t: 'Atobá-pardo', sci: 'Sula leucogaster', arte: 'atoba', onde: 'Mergulhando perto de costões e ilhas.', d: 'Ave marinha que mergulha de cabeça no mar para pegar peixes.', tags: ['ave'] },
       { t: 'Tainha', sci: 'Mugil liza', arte: 'peixe', d: 'No outono e inverno, cardumes de tainha sobem a costa vindos do sul. É a estrela da Festa de São Pedro.', tags: ['peixe', 'pesca'], link: 'c_festas' },
-      { t: 'Mero', sci: 'Epinephelus itajara', arte: 'peixe', d: 'Um dos maiores peixes da costa brasileira: pode passar de 2 metros. Sua pesca é proibida no Brasil para evitar a extinção.', tags: ['peixe', 'ameaçado'] },
+      { t: 'Mero', sci: 'Epinephelus itajara', arte: 'mero', onde: 'Em mergulhos em parcéis e naufrágios; nunca pesque.', d: 'Um dos maiores peixes da costa brasileira: pode passar de 2 metros. Sua pesca é proibida no Brasil para evitar a extinção.', tags: ['peixe', 'ameaçado'] },
       { t: 'Camarão-sete-barbas', sci: 'Xiphopenaeus kroyeri', arte: 'camarao', d: 'Um dos principais alvos da pesca em Ubatuba. Tem época de defeso, quando a pesca é proibida para ele se reproduzir.', tags: ['crustáceo', 'pesca'] },
-      { t: 'Cavalo-marinho', sci: 'Hippocampus reidi', arte: 'cavalo', d: 'Peixe que nada em pé. Quem carrega os filhotes é o macho. Está ameaçado.', tags: ['peixe', 'ameaçado'] },
+      { t: 'Cavalo-marinho', sci: 'Hippocampus reidi', arte: 'cavalo', onde: 'No Aquário de Ubatuba; na natureza, em águas calmas e estuários.', d: 'Peixe que nada em pé. Quem carrega os filhotes é o macho. Está ameaçado.', tags: ['peixe', 'ameaçado'] },
       { t: 'Guaiamum', sci: 'Cardisoma guanhumi', arte: 'caranguejo', d: 'Caranguejo azulado do mangue e da restinga. Está ameaçado de extinção.', tags: ['crustáceo', 'ameaçado'] }
     ]],
     ['termos', [['Defeso', 'Período em que a pesca de uma espécie é proibida para ela se reproduzir.'], ['Estuário', 'Lugar onde o rio encontra o mar.'], ['Área de alimentação', 'Lugar onde os animais vêm comer e crescer, mas não se reproduzem.']]]
@@ -1378,11 +1493,12 @@ paginaConteudo('n_plantas', {
 });
 
 paginaConteudo('n_ameacas', {
-  cat: 'natureza', tit: 'Ameaças à natureza', sub: 'Coral-sol, lixo no mar, tráfico de aves e palmito ilegal', arte: 'fundo',
+  cat: 'natureza', tit: 'Ameaças à natureza', sub: 'Coral-sol, lixo no mar, tráfico de aves e palmito ilegal', arte: 'coralSol',
   intro: 'A natureza de Ubatuba é rica, mas sofre ameaças. Conhecê-las é o primeiro passo para proteger a mata e o mar.',
   simples: ['O **coral-sol** é um coral invasor que toma o lugar das espécies daqui.', 'O **lixo plástico** machuca tartarugas e aves.', 'Prender **pássaros** silvestres é crime.', 'Cortar **palmito-juçara** ilegal mata a palmeira.'],
   blocos: [
     ['sec', 'Coral-sol: o invasor'],
+    ['cards', [{ t: 'Coral-sol', sci: 'Tubastraea spp.', arte: 'coralSol', d: 'Pólipos laranja-vivos que formam tapetes sobre as pedras.', tags: ['invasor'] }]],
     ['p', 'O **coral-sol** (gênero _Tubastraea_) é um coral de cor laranja-viva originário do **Oceano Indo-Pacífico**. No Brasil há duas espécies invasoras, que chegaram presas em plataformas e navios. Já foram registradas em mais de **3 mil km** da costa, de Santa Catarina ao Ceará.'],
     ['p', 'Ele cresce rápido e ocupa o espaço de corais, algas e esponjas nativos. Pesquisadores consideram a **erradicação impossível** no litoral norte paulista: o caminho é o **manejo contínuo**, com remoção manual usando marreta e talhadeira e testes com novos métodos.'],
     ['sec', 'Outras ameaças'],
@@ -1474,6 +1590,7 @@ paginaConteudo('g_praias', {
   blocos: [
     ['p', 'A costa de Ubatuba é cheia de **enseadas**, pontas e costões. Por isso há tantas praias: algumas enormes, outras escondidas, que só se alcançam por trilha ou de barco.'],
     ['p', 'A Prefeitura e o Projeto TAMAR citam **102 praias**. Reportagens falam em 80 a 106 km de litoral, conforme o jeito de medir [[div]]. Guias turísticos chegam a listar 92 praias com nome.'],
+    ['grafico', { tipo: 'praias' }],
     ['sec', 'Principais praias, de norte a sul'],
     ['tabela', { cab: ['Praia', 'Região', 'Destaque'], lin: PRAIAS_NS }],
     ['destaque', 'Entre essas praias existem dezenas de outras. A ordem segue guias de praias "em ordem geográfica". Atenção: a **Tabatinga** é dividida com **Caraguatatuba** — a última praia inteiramente de Ubatuba no sul é a **Galhetas**.'],
@@ -1508,6 +1625,8 @@ paginaConteudo('g_numeros', {
       ['PIB per capita', 'R$ 37.716,51', '2023'],
       ['Gentílico', 'ubatubano(a)', '—']
     ] }],
+    ['grafico', { tipo: 'linha', titulo: 'População de Ubatuba nos censos', marco: [1972, 'Rio–Santos'], fonte: 'IBGE (2010 e 2022); CityPopulation e World Population Review, com base no IBGE (1970, 1991 e 2000). O Censo de 1980 não foi localizado.', dados: [[1970, 15203, '15 mil'], [1991, 47398, '47 mil'], [2000, 66861, '67 mil'], [2010, 78801, '79 mil'], [2022, 92981, '93 mil']] }],
+    ['p', 'Em 52 anos, a população ficou cerca de **seis vezes maior** — o crescimento acelerou depois da abertura da Rio–Santos.'],
     ['p', 'O **IDHM** (Índice de Desenvolvimento Humano Municipal) junta renda, educação e saúde num número de 0 a 1. O último cálculo para os municípios usa o Censo de **2010**, por isso pode estar desatualizado.'],
     ['p', 'A economia de Ubatuba depende muito do **turismo** e dos serviços. A maior fonte de receita própria da Prefeitura é o **IPTU**, o imposto sobre casas e terrenos — reflexo das muitas casas de veraneio.'],
     ['destaque', 'Na temporada de verão, a população flutuante (turistas e donos de casas de veraneio) faz a cidade ficar muitas vezes maior, o que pressiona água, esgoto, lixo e trânsito.'],
@@ -1543,10 +1662,11 @@ paginaConteudo('g_ilhas_clima', {
     ['p', 'A linha imaginária do **Trópico de Capricórnio**, a cerca de **23° 26′ de latitude sul**, passa por Ubatuba. No solstício de verão, perto de 21 de dezembro, o Sol do meio-dia fica exatamente a pino sobre essa linha.'],
     ['sec', '"Ubachuva"'],
     ['p', 'O apelido **"Ubachuva"** é brincadeira com a quantidade de chuva. O ar quente e úmido do oceano bate na **Serra do Mar**, sobe, esfria e forma nuvens — é a chamada **chuva orográfica**.'],
+    ['grafico', { tipo: 'barras', titulo: 'Chuva média por mês em Ubatuba (mm)', unidade: 'mm', destaque: 0, fonte: 'Climatempo — climatologia de 30 anos; total ≈ 1.811 mm. Climate-data.org traz valores quase iguais.', dados: [['jan', 208], ['fev', 143], ['mar', 194], ['abr', 143], ['mai', 132], ['jun', 104], ['jul', 120], ['ago', 100], ['set', 155], ['out', 169], ['nov', 179], ['dez', 164]] }],
     ['tabela', { cab: ['Dado de chuva', 'Valor', 'Fonte'], lin: [
       ['Média anual', '1.818 mm', 'Plano de Adaptação da Prefeitura'],
       ['Época mais chuvosa', 'verão (dezembro a março)', 'Prefeitura e guias de clima'],
-      ['Chuva média em junho', 'cerca de 104 mm', 'Climatempo (reanálise ERA5)'],
+      ['Mês mais chuvoso / mais seco', 'janeiro (208 mm) / agosto (100 mm)', 'Climatempo'],
       ['Tipo de clima', 'tropical, sem estação seca', 'Cepagri/Unicamp']
     ] }],
     ['p', 'Algumas reportagens dizem que chove mais de 2.500 mm por ano em Ubatuba [[div]], mas esse número não aparece em fonte oficial. O app usa a média da Prefeitura.'],
@@ -2388,10 +2508,12 @@ PAGINAS.estudar = {
       '<button class="card" style="text-align:left;margin:0" data-go="roteiro" data-push="1">' + ic('lista') + '<h3 style="margin-top:6px">Roteiro completo</h3><div class="mut">Tudo em ordem</div></button>' +
       '<button class="card" style="text-align:left;margin:0" data-go="linha" data-push="1">' + ic('calendario') + '<h3 style="margin-top:6px">Linha do tempo</h3><div class="mut">1554 → hoje</div></button>' +
       '<button class="card" style="text-align:left;margin:0" data-go="revisao" data-push="1">' + ic('repetir') + '<h3 style="margin-top:6px">Revisão</h3><div class="mut">' + (dev ? dev + ' para hoje' : 'Nada pendente') + '</div></button>' +
-      '<button class="card" style="text-align:left;margin:0" data-go="desafio" data-push="1">' + ic('fogo') + '<h3 style="margin-top:6px">Desafio do dia</h3><div class="mut">' + (dd ? 'Feito! ' : '5 perguntas · ') + ST.desafio.seq + ' dia(s)</div></button></div>';
+      '<button class="card" style="text-align:left;margin:0" data-go="desafio" data-push="1">' + ic('fogo') + '<h3 style="margin-top:6px">Desafio do dia</h3><div class="mut">' + (dd ? 'Feito! ' : '5 perguntas · ') + ST.desafio.seq + ' dia(s)</div></button>' +
+      '<button class="card" style="text-align:left;margin:0" data-go="trilhas" data-push="1">' + ic('bandeira') + '<h3 style="margin-top:6px">Trilhas prontas</h3><div class="mut">Roteiros de estudo</div></button>' +
+      '<button class="card" style="text-align:left;margin:0" data-go="glossario" data-push="1">' + ic('livro') + '<h3 style="margin-top:6px">Glossário</h3><div class="mut">Todos os termos</div></button></div>';
     Object.keys(CATS).forEach(function (c) {
       var ids = ORDEM.filter(function (id) { return CONTEUDOS[id].cat === c; });
-      h += sec(CATS[c].n, ['categoria:' + c, Math.round(progressoCat(c)) + '%']) + '<div class="lst">' + ids.map(itemPagina).join('') + '</div>';
+      h += sec(CATS[c].n, ['categoria:' + c, Math.round(progressoCat(c)) + '%']).replace('<h2>', '<h2 class="h-cat" style="--c:' + CATS[c].cor + '">' + ic(CATS[c].ic)) + '<div class="lst">' + ids.map(itemPagina).join('') + '</div>';
     });
     return h;
   }
@@ -2401,18 +2523,32 @@ PAGINAS.categoria = {
   html: function (c) {
     var C = CATS[c]; if (!C) return '<div class="vazio">Categoria não encontrada.</div>';
     var ids = ORDEM.filter(function (id) { return CONTEUDOS[id].cat === c; });
-    return '<div class="cat-cab" style="background:' + C.cor + '">' + arte(C.arte) + '<div><h2>' + esc(C.n) + '</h2><div style="opacity:.9;font-size:14px">' + esc(C.d) + '</div><div style="margin-top:8px">' + barra(progressoCat(c)) + '</div></div></div>' +
+    return '<div class="cat-cab" style="background:' + C.cor + '">' + arte(C.arte) + '<div><h2>' + ic(C.ic) + ' ' + esc(C.n) + '</h2><div style="opacity:.9;font-size:14px">' + esc(C.d) + '</div><div style="margin-top:8px">' + barra(progressoCat(c)) + '</div></div></div>' +
       '<div class="lst">' + ids.map(itemPagina).join('') + '</div>';
   }
 };
 PAGINAS.linha = {
   tit: 'Linha do tempo', sub: 'Toque num momento para abrir a página',
   html: function () {
-    var it = TORRES[0].itens;
+    var it = TORRES[0].itens, cont = EPOCAS.map(function () { return 0; });
+    it.forEach(function (e) { cont[epocaDe(e.k)]++; });
     return '<div class="linha-btns" style="margin-bottom:14px"><button class="btn ouro" data-go="torre:linha" data-push="1">' + ic('torre') + 'Torre da linha do tempo</button></div>' +
+      '<div class="epocas">' + EPOCAS.map(function (E, i) { return '<button class="epoca" data-ep="' + i + '" style="background:' + E.cor + '"><b>' + esc(E.n) + '</b><span>' + E.de + (E.ate < 2100 ? '–' + E.ate : '–hoje') + '</span><i>' + cont[i] + '</i></button>'; }).join('') + '</div>' +
+      '<div class="filtros" style="margin-top:8px"><button class="filtro on" data-ep="-1">Todas as épocas</button></div>' +
       '<div class="tl">' + it.map(function (e) {
-        return '<button class="tl-i" data-go="' + e.pg + '" data-push="1"><div class="tl-a">' + esc(e.k) + '</div><b>' + esc(e.n) + '</b><p class="mut">' + esc(e.d) + '</p></button>';
+        var ep = epocaDe(e.k);
+        return '<button class="tl-i" data-epi="' + ep + '" data-go="' + e.pg + '" data-push="1" style="border-left:5px solid ' + EPOCAS[ep].cor + '"><div class="tl-a">' + esc(e.k) + '</div><b>' + esc(e.n) + '</b><p class="mut">' + esc(e.d) + '</p></button>';
       }).join('') + '</div>';
+  },
+  init: function (pg) {
+    $$('[data-ep]', pg).forEach(function (b) {
+      b.onclick = function () {
+        var ep = b.getAttribute('data-ep');
+        $$('.epoca', pg).forEach(function (x) { x.classList.toggle('apagada', ep !== '-1' && x.getAttribute('data-ep') !== ep); });
+        $('.filtro', pg).classList.toggle('on', ep === '-1');
+        $$('.tl-i', pg).forEach(function (x) { x.style.display = ep === '-1' || x.getAttribute('data-epi') === ep ? '' : 'none'; });
+      };
+    });
   }
 };
 PAGINAS.revisao = {
@@ -2694,6 +2830,513 @@ function jogo_escreva(el) {
 </script>
 <script>
 'use strict';
+/* ===== Gráficos e diagramas em SVG (cores do tema, funcionam no modo escuro) ===== */
+var GRAF = {};
+
+/* barras verticais: {titulo, dados:[[rótulo, valor]], unidade, fonte, destaque:índice} */
+GRAF.barras = function (o) {
+  var W = 360, H = 230, ml = 34, mb = 30, mt = 18, n = o.dados.length, mx = Math.max.apply(null, o.dados.map(function (d) { return d[1]; }));
+  var topo = Math.ceil(mx / 50) * 50, bw = (W - ml - 8) / n, h = '';
+  for (var t = 0; t <= 4; t++) {
+    var v = topo * t / 4, y = H - mb - (H - mb - mt) * t / 4;
+    h += '<line x1="' + ml + '" x2="' + (W - 4) + '" y1="' + y + '" y2="' + y + '" stroke="var(--linha)" stroke-width="1"/><text x="' + (ml - 4) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="var(--tx2)">' + Math.round(v) + '</text>';
+  }
+  o.dados.forEach(function (d, i) {
+    var bh = (H - mb - mt) * d[1] / topo, x = ml + i * bw + bw * .15, y = H - mb - bh, cor = i === o.destaque ? 'var(--ouro)' : 'var(--mar)';
+    h += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + (bw * .7).toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="3" fill="' + cor + '"><title>' + esc(d[0] + ': ' + d[1] + ' ' + (o.unidade || '')) + '</title></rect>' +
+      '<text x="' + (x + bw * .35).toFixed(1) + '" y="' + (y - 3).toFixed(1) + '" text-anchor="middle" font-size="9" fill="var(--tx2)">' + d[1] + '</text>' +
+      '<text x="' + (x + bw * .35).toFixed(1) + '" y="' + (H - mb + 14) + '" text-anchor="middle" font-size="10" fill="var(--tx)">' + esc(d[0]) + '</text>';
+  });
+  return '<figure class="graf"><figcaption>' + esc(o.titulo) + '</figcaption><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(o.titulo) + '">' + h + '</svg>' +
+    (o.fonte ? '<div class="graf-fonte">' + esc(o.fonte) + '</div>' : '') + '</figure>';
+};
+
+/* linha com anos proporcionais: {titulo, dados:[[ano, valor, rótulo]], fonte} */
+GRAF.linha = function (o) {
+  var W = 360, H = 220, ml = 46, mr = 16, mt = 22, mb = 28, d = o.dados;
+  var x0 = d[0][0], x1 = d[d.length - 1][0], mx = Math.max.apply(null, d.map(function (p) { return p[1]; })), topo = Math.ceil(mx / 20000) * 20000;
+  function X(a) { return ml + (W - ml - mr) * (a - x0) / (x1 - x0); }
+  function Y(v) { return H - mb - (H - mb - mt) * v / topo; }
+  var h = '';
+  for (var t = 0; t <= 4; t++) { var v = topo * t / 4; h += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--linha)"/><text x="' + (ml - 4) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="10" fill="var(--tx2)">' + (v / 1000) + ' mil</text>'; }
+  h += '<path d="M' + d.map(function (p) { return X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1); }).join('L') + '" fill="none" stroke="var(--mata)" stroke-width="3" stroke-linejoin="round"/>';
+  h += '<path d="M' + X(x0) + ' ' + Y(0) + 'L' + d.map(function (p) { return X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1); }).join('L') + 'L' + X(x1) + ' ' + Y(0) + 'Z" fill="var(--mata)" opacity=".12"/>';
+  d.forEach(function (p, i) {
+    h += '<circle cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '" r="5" fill="var(--card)" stroke="var(--mata)" stroke-width="3"/>' +
+      '<text x="' + X(p[0]) + '" y="' + (Y(p[1]) - 10) + '" text-anchor="' + (i === d.length - 1 ? 'end' : i === 0 ? 'start' : 'middle') + '" font-size="10" font-weight="700" fill="var(--tx)">' + esc(p[2] || p[1].toLocaleString('pt-BR')) + '</text>' +
+      '<text x="' + X(p[0]) + '" y="' + (H - mb + 15) + '" text-anchor="middle" font-size="10" fill="var(--tx2)">' + p[0] + '</text>';
+  });
+  if (o.marco) h += '<line x1="' + X(o.marco[0]) + '" x2="' + X(o.marco[0]) + '" y1="' + mt + '" y2="' + (H - mb) + '" stroke="var(--ouro)" stroke-dasharray="4 4"/><text x="' + (X(o.marco[0]) + 4) + '" y="' + (mt + 8) + '" font-size="9" fill="var(--ouro2)">' + esc(o.marco[1]) + '</text>';
+  return '<figure class="graf"><figcaption>' + esc(o.titulo) + '</figcaption><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(o.titulo) + '">' + h + '</svg>' + (o.fonte ? '<div class="graf-fonte">' + esc(o.fonte) + '</div>' : '') + '</figure>';
+};
+
+/* mapa esquemático das praias, de norte (topo) a sul; acende conforme a torre das praias */
+GRAF.praias = function () {
+  var P = PRAIAS_NS, n = P.length, rec = (ST.torres.praias && ST.torres.praias.rec) || 0, W = 360, passo = 27, H = 60 + n * passo;
+  var pts = P.map(function (p, i) { var y = 40 + i * passo; return [150 + 46 * Math.sin(i / 2.3) + (i < 10 ? 20 : i > 15 ? -10 : 0), y]; });
+  var costa = 'M0 0H' + pts[0][0] + pts.map(function (q, i) { return (i ? 'L' : 'L') + q[0].toFixed(0) + ' ' + q[1]; }).join('') + 'L' + pts[n - 1][0] + ' ' + H + 'H0Z';
+  var h = '<rect width="' + W + '" height="' + H + '" fill="var(--mar-c)"/><path d="' + costa + '" fill="var(--mata)" opacity=".85"/>' +
+    '<path d="M' + pts.map(function (q) { return q[0].toFixed(0) + ' ' + q[1]; }).join('L') + '" fill="none" stroke="var(--areia2)" stroke-width="6" stroke-linejoin="round"/>' +
+    '<text x="12" y="24" font-size="11" font-weight="700" fill="#fff">PARATY (RJ) ↑</text><text x="12" y="' + (H - 10) + '" font-size="11" font-weight="700" fill="#fff">↓ CARAGUATATUBA</text>' +
+    '<text x="30" y="' + (H / 2) + '" font-size="13" font-weight="800" fill="#fff" opacity=".8" transform="rotate(-90 30 ' + (H / 2) + ')">SERRA DO MAR</text>';
+  pts.forEach(function (q, i) {
+    var aceso = i < rec, reg = P[i][1];
+    h += '<circle cx="' + q[0].toFixed(0) + '" cy="' + q[1] + '" r="' + (aceso ? 7 : 5) + '" fill="' + (aceso ? 'var(--ouro)' : 'var(--card)') + '" stroke="var(--mar2)" stroke-width="2"/>' +
+      '<text x="' + (q[0] + 14).toFixed(0) + '" y="' + (q[1] + 4) + '" font-size="12" font-weight="' + (aceso ? 800 : 600) + '" fill="var(--tx)">' + esc(P[i][0]) + '</text>' +
+      (i === 0 || P[i - 1][1] !== reg ? '<text x="' + (W - 10) + '" y="' + (q[1] + 4) + '" text-anchor="end" font-size="10" font-weight="700" fill="var(--mar2)">' + reg.toUpperCase() + '</text>' : '');
+  });
+  return '<figure class="graf"><figcaption>Mapa esquemático das praias (fora de escala) · ' + rec + ' de ' + n + ' acesas na Torre</figcaption><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Mapa das praias de Ubatuba">' + h + '</svg>' +
+    '<div class="graf-fonte">As praias acendem conforme você avança na Torre "Praias de norte a sul".</div></figure>';
+};
+
+/* corte da serra ao mar */
+GRAF.serraMar = function () {
+  var h = '<defs><linearGradient id="gCorteMar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2aa7c4"/><stop offset="1" stop-color="#0a5a78"/></linearGradient></defs>' +
+    '<rect width="360" height="210" fill="var(--mar-c)"/>' +
+    '<path d="M0 150L0 30Q30 18 55 40T110 80Q140 100 170 122L205 140L240 146L270 150L360 150V210H0Z" fill="#2f7d4f"/>' +
+    '<path d="M0 150L0 60Q40 50 80 76T150 118L205 140L240 146L270 150V210H0Z" fill="#256b42"/>' +
+    '<path d="M205 140L240 146L270 150L272 156L200 156Z" fill="#9fb7a6"/>' +
+    '<path d="M240 146Q262 148 284 152L300 156L240 156Z" fill="#e8cf98"/>' +
+    '<path d="M270 150L360 150V210H230Z" fill="url(#gCorteMar)"/>' +
+    '<path d="M300 150q6-14 16-12 8 6 6 12z" fill="#8a8476"/><path d="M332 150q6-20 18-18 8 8 4 18z" fill="#4f9a62"/>' +
+    '<path d="M110 82Q150 112 205 142" fill="none" stroke="#6cc6de" stroke-width="3"/>';
+  var R = _R('corte'); for (var i = 0; i < 26; i++) { var x = 8 + i * 7.5, y = 34 + i * 4.3 + (i > 10 ? 6 : 0); if (x > 200) break; h += '<circle cx="' + x.toFixed(0) + '" cy="' + (y - 6 - R() * 6).toFixed(0) + '" r="' + (5 + R() * 3).toFixed(1) + '" fill="#3f9a5a"/>'; }
+  var et = [[40, 22, 'Floresta da encosta'], [138, 84, 'Rio'], [222, 147, 'Manguezal (foz do rio)'], [258, 144, 'Restinga e jundu'], [288, 152, 'Praia'], [312, 144, 'Costão'], [342, 133, 'Ilha'], [320, 190, 'Mar']];
+  et.forEach(function (e, i) { h += '<circle cx="' + e[0] + '" cy="' + e[1] + '" r="7" fill="var(--ouro)" stroke="#fff" stroke-width="1.5"/><text x="' + e[0] + '" y="' + (e[1] + 3.5) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#2e1d00">' + (i + 1) + '</text>'; });
+  var leg = '<ol class="graf-leg">' + et.map(function (e) { return '<li>' + esc(e[2]) + '</li>'; }).join('') + '</ol>';
+  return '<figure class="graf"><figcaption>Da serra ao mar: corte simplificado (fora de escala)</figcaption><svg viewBox="0 0 360 210" role="img" aria-label="Corte da serra ao mar">' + h + '</svg>' + leg + '</figure>';
+};
+
+/* faixas de épocas para a linha do tempo */
+var EPOCAS = [
+  { n: 'Indígenas e jesuítas', de: 1500, ate: 1600, cor: '#4f9a62' },
+  { n: 'Vila colonial', de: 1600, ate: 1800, cor: '#b5532f' },
+  { n: 'Café e escravidão', de: 1800, ate: 1880, cor: '#8a6440' },
+  { n: 'Isolamento', de: 1880, ate: 1970, cor: '#6e7f8a' },
+  { n: 'Estrada e turismo', de: 1970, ate: 2100, cor: '#0b5f7a' }
+];
+function epocaDe(k) { var a = anoNum(k); for (var i = 0; i < EPOCAS.length; i++) if (a >= EPOCAS[i].de && a < EPOCAS[i].ate) return i; return EPOCAS.length - 1; }
+
+/* som de exemplo do fandango (sintetizado: tamancos e cordas dedilhadas) */
+SOM.dedilhar = function (f, quando, vol) {
+  try {
+    var c = this.c(), sr = c.sampleRate, n = Math.floor(sr * 1.2), buf = c.createBuffer(1, n, sr), d = buf.getChannelData(0), per = Math.floor(sr / f), ring = new Float32Array(per);
+    for (var i = 0; i < per; i++) ring[i] = Math.random() * 2 - 1;
+    for (i = 0; i < n; i++) { var j = i % per, a = ring[j], b = ring[(j + 1) % per]; d[i] = a; ring[j] = (a + b) * .497; }
+    var s = c.createBufferSource(), g = c.createGain(); s.buffer = buf; g.gain.value = vol || .25; s.connect(g); g.connect(c.destination); s.start(quando);
+  } catch (e) { }
+};
+SOM.batida = function (quando, forte) {
+  try {
+    var c = this.c(), n = Math.floor(c.sampleRate * .09), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+    var s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); f.type = 'lowpass'; f.frequency.value = 900; g.gain.value = forte ? .9 : .5;
+    s.buffer = buf; s.connect(f); f.connect(g); g.connect(c.destination); s.start(quando);
+  } catch (e) { }
+};
+SOM.fandango = function (tipo) {
+  if (!(window.AudioContext || window.webkitAudioContext)) { toast('Som indisponível neste aparelho'); return; }
+  var c = this.c(), t0 = c.currentTime + .1, notas = [196, 247, 294, 247, 220, 262, 330, 262];
+  if (tipo === 'batido') {
+    for (var k = 0; k < 4; k++) { for (var b = 0; b < 6; b++) { var t = t0 + k * 1.05 + b * .175; if (b === 0 || b === 3) this.batida(t, b === 0); if (b === 1 || b === 4 || b === 5) this.batida(t, false); } this.dedilhar(notas[k * 2], t0 + k * 1.05, .22); this.dedilhar(notas[k * 2 + 1], t0 + k * 1.05 + .525, .18); }
+  } else {
+    for (var m = 0; m < 6; m++) { var tt = t0 + m * .9; this.dedilhar(notas[m % notas.length] / 2, tt, .26); this.dedilhar(notas[(m + 2) % notas.length], tt + .3, .16); this.dedilhar(notas[(m + 4) % notas.length], tt + .6, .16); }
+  }
+};
+
+</script>
+<script>
+'use strict';
+/* ===== Conteúdo da rodada 3: personagens, aves e migração, manguezal, surfe, línguas, leis e participação ===== */
+
+paginaConteudo('h_personagens', {
+  cat: 'historia', tit: 'Personagens de Ubatuba', sub: 'Pessoas que marcaram a história da cidade', arte: 'rAnchieta',
+  intro: 'Da aldeia de Iperoig às ondas da Itamambuca, algumas pessoas deixaram sua marca em Ubatuba.',
+  simples: ['**Cunhambebe** foi um chefe tupinambá famoso.', '**Hans Staden** foi prisioneiro aqui e escreveu um livro.', '**Anchieta** ficou como refém em 1563.', '**Filipe Toledo**, de Ubatuba, foi campeão mundial de surfe.'],
+  blocos: [
+    ['cards', [
+      { t: 'Cunhambebe', arte: 'rCunhambebe', d: 'Chefe tupinambá muito temido no século XVI. Aparece no livro de Hans Staden.', tags: ['século XVI'], link: 'h_staden' },
+      { t: 'Hans Staden', arte: 'rStaden', d: 'Artilheiro alemão, prisioneiro dos Tupinambá em 1554; publicou seu relato em 1557.', tags: ['1554'], link: 'h_staden' },
+      { t: 'José de Anchieta', arte: 'rAnchieta', d: 'Jesuíta das Ilhas Canárias, refém em Iperoig em 1563; santo desde 2014.', tags: ['1563'], link: 'h_iperoig' },
+      { t: 'Manuel da Nóbrega', arte: 'rNobrega', d: 'Chefe dos jesuítas no Brasil; liderou a negociação da Paz de Iperoig.', tags: ['1563'], link: 'h_iperoig' },
+      { t: 'Jordão Homem da Costa', arte: 'rJordao', d: 'Capitão e ouvidor apontado pelo IBGE como fundador da localidade, que virou vila em 1637.', tags: ['1637'], link: 'h_fundacao' },
+      { t: 'João Agostinho Stevenné', arte: 'rStevenne', d: 'Engenheiro francês que, segundo a Fundart, fundou a Fazenda Bom Retiro, na Lagoinha, em 1828.', tags: ['1828'], link: 'h_escravidao' },
+      { t: 'José Alberto dos Santos', arte: 'rJoseAlberto', d: 'Primeiro prefeito eleito pelo voto direto, para 1948–1951.', tags: ['1948'], link: 'p_prefeitos' },
+      { t: 'Ciccillo Matarazzo', arte: 'rCiccillo', d: 'Francisco Matarazzo Sobrinho, criador da Bienal de São Paulo, foi prefeito de Ubatuba nos anos 1960.', tags: ['1964'], link: 'p_prefeitos' },
+      { t: 'Flavia Pascoal', arte: 'rFlavia', d: 'Eleita prefeita em 2020 e reeleita em 2024: a primeira prefeita reeleita da cidade.', tags: ['2021'], link: 'p_prefeitos' },
+      { t: 'Filipe Toledo', arte: 'rFilipe', d: 'Surfista nascido em Ubatuba, campeão mundial em 2022 e 2023 — o primeiro brasileiro bicampeão em anos seguidos.', tags: ['2022'], link: 'c_surfe' }
+    ]],
+    ['destaque', 'Faltam aqui os muitos mestres de fandango, canoeiros, pescadores e lideranças quilombolas e guarani que mantêm a cultura viva. O app só cita nomes com fontes públicas.']
+  ],
+  chaves: { pessoa: ['Cunhambebe', 'Hans Staden', 'José de Anchieta', 'Manuel da Nóbrega', 'Jordão Homem da Costa', 'João Agostinho Stevenné', 'Ciccillo Matarazzo', 'Flavia Pascoal', 'Filipe Toledo'] },
+  perguntas: [
+    ['Qual destes personagens foi campeão mundial de surfe?', 'Filipe Toledo', ['Hans Staden', 'Manuel da Nóbrega', 'Jordão Homem da Costa']],
+    ['Qual personagem criou a Bienal de São Paulo e foi prefeito de Ubatuba?', 'Ciccillo Matarazzo', ['Flavia Pascoal', 'José Alberto dos Santos', 'Filipe Toledo']],
+    ['Quem foi o engenheiro francês ligado à Fazenda Bom Retiro?', 'João Agostinho Stevenné', ['Hans Staden', 'Villegaignon', 'Anchieta']],
+    ['Qual personagem era chefe tupinambá?', 'Cunhambebe', ['Nóbrega', 'Stevenné', 'Jordão Homem da Costa']],
+    ['Quem foi a primeira prefeita reeleita de Ubatuba?', 'Flavia Pascoal', ['Maria Bonita', 'Chiquinha Gonzaga', 'Anita Garibaldi']],
+    ['Em que anos Filipe Toledo foi campeão mundial?', '2022 e 2023', ['1995 e 1996', '2007 e 2008', '2014 e 2015']],
+    ['Quem liderou a negociação da Paz de Iperoig?', 'Manuel da Nóbrega', ['Hans Staden', 'Cunhambebe', 'Ciccillo Matarazzo']],
+    ['Quem foi o primeiro prefeito eleito pelo voto direto?', 'José Alberto dos Santos', ['Flavia Pascoal', 'Délcio Sato', 'Filipe Toledo']]
+  ],
+  vf: [['Filipe Toledo nasceu em Ubatuba.', true], ['Cunhambebe foi um padre jesuíta.', false, 'Foi um chefe tupinambá.']],
+  quem: [['Filipe Toledo', ['Nasci em Ubatuba.', 'Sou surfista.', 'Fui campeão mundial em 2022 e 2023.'], 'rFilipe'], ['Ciccillo Matarazzo', ['Fui empresário em São Paulo.', 'Criei a Bienal de São Paulo.', 'Fui prefeito de Ubatuba nos anos 1960.'], 'rCiccillo'], ['João Agostinho Stevenné', ['Fui engenheiro e vim da França.', 'Fundei uma fazenda na Lagoinha.', 'Dela restam as ruínas de um engenho.'], 'rStevenne'], ['Flavia Pascoal', ['Fui eleita em 2020.', 'Fui reeleita em 2024.', 'Sou a primeira prefeita reeleita de Ubatuba.'], 'rFlavia'], ['Jordão Homem da Costa', ['Fui capitão e ouvidor.', 'O IBGE me aponta como fundador.', 'A vila nasceu em 1637.'], 'rJordao']],
+  fontes: [['Gazeta SP — "Ubatuba em festa: Filipe Toledo é campeão mundial"', 'https://www.gazetasp.com.br/cotidiano/ubatuba-em-festa-filipe-toledo-e-campeao-mundial-de-surfe/1114574'], ['Correio Braziliense — título mundial de 2022', 'https://www.correiobraziliense.com.br/esportes/2022/09/5035511-filipe-toledo-conquista-titulo-do-circuito-mundial-de-surfe.html'], F_IBGE, ['O Guaruçá (UbaWeb) — prefeitos de Ubatuba', 'http://www.ubaweb.com/revista/g_mascara.php?grc=11153']]
+});
+
+paginaConteudo('n_aves_migracao', {
+  cat: 'natureza', tit: 'Visitantes do mar', sub: 'Pinguins, baleias e aves que chegam e partem', arte: 'pinguim',
+  intro: 'Todo ano, animais que viajam milhares de quilômetros passam pelo mar de Ubatuba. Alguns chegam cansados e precisam de ajuda.',
+  simples: ['Entre **junho e setembro**, pinguins-de-magalhães chegam ao litoral norte.', 'Muitos chegam **fracos e com fome**.', 'Se achar um pinguim, **não toque e não devolva ao mar**: ligue para o resgate.', 'Baleias-jubarte passam no inverno e na primavera.'],
+  blocos: [
+    ['cards', [
+      { t: 'Pinguim-de-magalhães', sci: 'Spheniscus magellanicus', arte: 'pinguim', d: 'Vive no sul da América do Sul. Entre **junho e setembro**, jovens seguem correntes frias e chegam ao litoral norte paulista. Muitos chegam exaustos e desnutridos.', tags: ['inverno', 'migração'], onde: 'Praias no inverno — em 2026, um foi resgatado na Praia das Toninhas.' },
+      { t: 'Baleia-jubarte', sci: 'Megaptera novaeangliae', arte: 'baleia', d: 'Viaja da Antártida para áreas de reprodução mais ao norte e passa pela costa paulista.', tags: ['inverno', 'migração'] },
+      { t: 'Fragata', sci: 'Fregata magnificens', arte: 'fragata', d: 'Plana por horas sem bater as asas; faz ninhos em ilhas do litoral norte, como Alcatrazes.', tags: ['ave marinha'] },
+      { t: 'Atobá-pardo', sci: 'Sula leucogaster', arte: 'atoba', d: 'Mergulha de cabeça para pescar.', tags: ['ave marinha'] },
+      { t: 'Trinta-réis', arte: 'gaivota', d: 'Aves parecidas com pequenas gaivotas, de bico fino; algumas espécies migram de outros continentes.', tags: ['ave marinha', 'migração'] },
+      { t: 'Tartaruga-verde', sci: 'Chelonia mydas', arte: 'tartaruga', d: 'Jovens chegam para comer algas e crescer; adultas migram para desovar em ilhas oceânicas.', tags: ['migração'], link: 'h_hoje' }
+    ]],
+    ['sec', 'Achou um animal marinho na praia?'],
+    ['lista', ['**Não toque** e não deixe cães chegarem perto.', '**Não devolva ao mar** e não dê comida nem água.', 'Faça sombra, se possível, e mantenha as pessoas afastadas.', 'Ligue para o resgate do Instituto Argonauta / PMP-BS: **0800 642 3341**.']],
+    ['p', 'O **Instituto Argonauta**, de Ubatuba, faz o resgate e a reabilitação de animais marinhos no litoral norte. Em 2026, até o fim de junho, o instituto já tinha registrado **128 ocorrências** de pinguins na região, **28** deles vivos.'],
+    ['termos', [['Migração', 'Viagem regular de animais entre lugares diferentes, conforme a estação do ano.'], ['Reabilitação', 'Cuidado de um animal ferido ou fraco até ele poder voltar à natureza.']]]
+  ],
+  chaves: { bicho: ['Pinguim-de-magalhães', 'Baleia-jubarte', 'Fragata', 'Atobá-pardo', 'Trinta-réis', 'Tartaruga-verde'], instituicao: ['Instituto Argonauta'], lugar: ['Alcatrazes', 'Praia das Toninhas', 'Antártida'], conceito: ['migração', 'reabilitação'] },
+  perguntas: [
+    ['Em que época os pinguins-de-magalhães chegam ao litoral norte paulista?', 'Entre junho e setembro', ['Entre dezembro e fevereiro', 'Só no Carnaval', 'Nunca chegam']],
+    ['O que fazer ao encontrar um pinguim na praia?', 'Não tocar e ligar para o resgate', ['Devolver logo ao mar', 'Dar sardinha e água', 'Levar para casa']],
+    ['Qual instituição de Ubatuba resgata animais marinhos?', 'Instituto Argonauta', ['Condephaat', 'Fundart', 'Câmara Municipal']],
+    ['Qual é o telefone de resgate de animais marinhos citado no app?', '0800 642 3341', ['190', '0800 000 0000', '193']],
+    ['Em qual praia de Ubatuba um pinguim foi resgatado em junho de 2026?', 'Toninhas', ['Itamambuca', 'Camburi', 'Lagoinha']],
+    ['O que é migração?', 'Viagem regular de animais conforme a estação do ano', ['Mudança de cor das penas', 'Tipo de rede de pesca', 'Festa caiçara']],
+    ['Em qual ilha do litoral norte as fragatas fazem ninhos?', 'Alcatrazes', ['Ilha das Couves', 'Ilha do Prumirim', 'Ilha Comprida']],
+    ['Por que muitos pinguins chegam fracos ao litoral paulista?', 'Chegam exaustos e desnutridos após a viagem', ['Porque comem demais', 'Porque o mar é doce', 'Porque são muito velhos']]
+  ],
+  vf: [['Devolver o pinguim ao mar é a melhor ajuda.', false, 'Não se deve devolver: ligue para o resgate.'], ['A chegada de pinguins ao litoral norte é um fenômeno anual.', true]],
+  quem: [['Pinguim-de-magalhães', ['Vivo no sul da América do Sul.', 'Chego ao litoral paulista no inverno.', 'Se me achar, ligue para o resgate.'], 'pinguim']],
+  fontes: [['Band Vale — pinguim resgatado na Praia das Toninhas (2026)', 'https://www.band.com.br/band-vale/noticias/pinguim-de-magalhaes-e-resgatado-na-praia-das-toninhas-em-ubatuba-202606301523'], ['Gazeta SP — pinguins no litoral de SP exigem cuidado', 'https://www.gazetasp.com.br/cotidiano/pinguins-surgem-litoral-sp-exigem-cuidado-especial/'], ['APA Marinha do Litoral Norte — GT Cetáceos', 'https://sigam.ambiente.sp.gov.br/sigam3/Repositorio/511/Documentos/APAM_LN/GTCetaceos_out2019_Sugestoes_justificativas_para_o_zoneamento_e_programas_de_gestao_do_plano_de_manejo_APAMLN.pdf']]
+});
+
+paginaConteudo('n_manguezal', {
+  cat: 'natureza', tit: 'Manguezal', sub: 'O berçário do mar na foz dos rios', arte: 'manguezal',
+  intro: 'Onde os rios de Ubatuba encontram o mar, cresce o manguezal: uma floresta de água salobra cheia de vida.',
+  simples: ['O **manguezal** cresce onde o rio encontra o mar.', 'É o **berçário** de peixes, camarões e caranguejos.', 'Ubatuba tem mangues em vários rios, como o **Itamambuca** e o **Puruba**.', 'Os manguezais da cidade são protegidos pela **APA Marinha**.'],
+  blocos: [
+    ['p', 'No manguezal, a água é **salobra** (meio doce, meio salgada) e o chão é de lama, que fica coberta ou descoberta com a maré. Poucas árvores aguentam isso: as **árvores de mangue**.'],
+    ['cards', [
+      { t: 'Mangue-vermelho', sci: 'Rhizophora mangle', arte: 'mangue', d: 'Raízes em arco, como pernas, que seguram a árvore na lama.', tags: ['árvore'] },
+      { t: 'Caranguejo-uçá', sci: 'Ucides cordatus', arte: 'caranguejo', d: 'Vive em tocas na lama do mangue e come folhas caídas.', tags: ['crustáceo'] },
+      { t: 'Guaiamum', sci: 'Cardisoma guanhumi', arte: 'caranguejo', d: 'Caranguejo azulado, ameaçado de extinção.', tags: ['ameaçado'] }
+    ]],
+    ['sec', 'Os manguezais de Ubatuba'],
+    ['p', 'O plano da **APA Marinha do Litoral Norte** inclui os manguezais dos rios **Indaiá, Grande, Tavares, Acaraú, Maranduba, Ubatumirim, Onça, Puruba, Prumirim, Itamambuca, Comprido e Escuro** [[ok]], por seu papel de berçário e na cadeia alimentar marinha.'],
+    ['p', 'No Núcleo Picinguaba, estudos descrevem os manguezais dos rios **Picinguaba** e da **Fazenda** como de solo arenoso, com pouca lama. Pesquisadores já registraram **77 espécies de briófitas** (musgos e hepáticas) em manguezais de Ubatuba.'],
+    ['destaque', 'Cerca de três em cada quatro espécies de peixes de interesse para a pesca passam parte da vida em estuários e mangues. Proteger o mangue é proteger a pesca.'],
+    ['termos', [['Salobra', 'Água com um pouco de sal, mistura de rio e mar.'], ['Maré', 'Subida e descida do nível do mar ao longo do dia.'], ['Briófitas', 'Plantas pequenas sem flores, como musgos e hepáticas.']]]
+  ],
+  chaves: { rio: ['Indaiá', 'Itamambuca', 'Puruba', 'Escuro', 'Maranduba', 'Picinguaba'], bicho: ['Caranguejo-uçá', 'Guaiamum'], planta: ['Mangue-vermelho', 'briófitas'], conceito: ['salobra', 'berçário', 'maré'], instituicao: ['APA Marinha do Litoral Norte'] },
+  perguntas: [
+    ['Como é a água do manguezal?', 'Salobra, mistura de rio e mar', ['Totalmente doce', 'Mais salgada que o mar', 'Gelada como neve']],
+    ['Por que o manguezal é chamado de berçário?', 'Muitos peixes, camarões e caranguejos nascem e crescem ali', ['Porque tem muitos ninhos de aves', 'Porque é onde nascem as árvores da serra', 'Porque tem hospital']],
+    ['Qual destes rios de Ubatuba tem manguezal protegido pela APA Marinha?', 'Itamambuca', ['Tietê', 'Paraíba do Sul', 'Amazonas']],
+    ['Que caranguejo vive em tocas na lama e come folhas?', 'Caranguejo-uçá', ['Siri-azul', 'Ermitão', 'Caranguejo-de-coco']],
+    ['Quantas espécies de briófitas foram registradas em manguezais de Ubatuba?', '77', ['7', '770', '1']],
+    ['Como é o solo dos manguezais da Picinguaba e da Fazenda?', 'Arenoso, com pouca lama', ['Rochoso', 'De gelo', 'De asfalto']],
+    ['O que é a maré?', 'Subida e descida do nível do mar ao longo do dia', ['Um tipo de onda gigante', 'Uma corrente de rio', 'Um vento forte']],
+    ['Qual árvore do mangue tem raízes em arco?', 'Mangue-vermelho', ['Guapuruvu', 'Quaresmeira', 'Juçara']]
+  ],
+  vf: [['O manguezal é importante para a pesca.', true], ['Manguezais de Ubatuba estão fora de qualquer área protegida.', false, 'Vários estão incluídos na APA Marinha do Litoral Norte.']],
+  fontes: [['APA Marinha do Litoral Norte — manguezais', 'https://sigam.ambiente.sp.gov.br/sigam3/Repositorio/511/Documentos/APAM_LN/APAMLN_Manguezal_final.pdf'], ['Rodriguésia (2007) — macroalgas de manguezais do Núcleo Picinguaba', 'https://archive.org/download/biostor-184105/biostor-184105.pdf'], ['Fundação Florestal — "Quem protege os manguezais"', 'https://smastr16.blob.core.windows.net/fundacaoflorestal/2024/08/Quem-protege-os-manguezais-1.pdf']]
+});
+
+paginaConteudo('c_surfe', {
+  cat: 'cultura', tit: 'Surfe', sub: 'A Capital do Surfe e seus campeões', arte: 'surfeOnda',
+  intro: 'Ubatuba é oficialmente a Capital do Surfe de São Paulo — e é a cidade de um bicampeão mundial.',
+  simples: ['Ubatuba é a **Capital do Surfe** por lei estadual de **2007**.', '**Itamambuca** é a praia dos grandes campeonatos.', '**Filipe Toledo**, nascido em Ubatuba, foi campeão mundial em **2022 e 2023**.', 'A cidade tem escolinhas de surfe.'],
+  blocos: [
+    ['p', 'O título de **Capital do Surfe** foi dado primeiro pelo município, em **1995**, e depois pela **Lei estadual nº 12.718, de 2007**.'],
+    ['p', 'As ondas de praias do norte, como **Itamambuca** e **Vermelha do Norte**, recebem campeonatos. Segundo a Assembleia Legislativa, a cidade tem escolinhas de surfe e é o berço de um campeão mundial.'],
+    ['sec', 'Filipinho, bicampeão'],
+    ['cards', [
+      { t: 'Filipe Toledo', arte: 'rFilipe', d: 'Nascido em Ubatuba. Em **8 de setembro de 2022**, venceu Italo Ferreira na final do WSL Finals, em Trestles (EUA). Em **2023**, venceu o australiano Ethan Ewing e virou o primeiro brasileiro **bicampeão em anos seguidos**.', tags: ['2022', '2023'] },
+      { t: 'Itamambuca', arte: 'surfeOnda', d: 'Praia do norte famosa pelos campeonatos.', tags: ['norte'], link: 'g_praias' }
+    ]],
+    ['destaque', 'Surfar também é cuidar do mar: respeite a vez dos outros na onda, leve seu lixo embora e evite surfar perto de rios depois de chuva forte.'],
+    ['termos', [['WSL', 'World Surf League, a liga que organiza o circuito mundial de surfe.'], ['Prioridade', 'Regra do surfe que diz quem tem a vez de pegar a onda.']]]
+  ],
+  chaves: { pessoa: ['Filipe Toledo', 'Italo Ferreira', 'Ethan Ewing'], praia: ['Itamambuca', 'Vermelha do Norte'], lugar: ['Trestles'], coisa: ['Capital do Surfe', 'WSL', 'escolinhas de surfe'], lei: ['Lei estadual nº 12.718'] },
+  perguntas: [
+    ['Desde quando Ubatuba é Capital do Surfe por lei estadual?', '2007', ['1995', '2022', '1977']],
+    ['Quem Filipe Toledo venceu na final de 2022?', 'Italo Ferreira', ['Gabriel Medina', 'Kelly Slater', 'Ethan Ewing']],
+    ['Quem Filipe Toledo venceu na final de 2023?', 'Ethan Ewing', ['Italo Ferreira', 'Gabriel Medina', 'John John Florence']],
+    ['Onde foi a final do título de 2022?', 'Trestles, nos EUA', ['Itamambuca', 'Saquarema', 'Havaí']],
+    ['O que significa WSL?', 'World Surf League, a liga mundial de surfe', ['Uma marca de prancha', 'Uma praia do Havaí', 'Uma lei do surfe']],
+    ['Qual praia do norte é famosa pelos campeonatos?', 'Itamambuca', ['Lagoinha', 'Enseada', 'Domingas Dias']],
+    ['O que Filipe Toledo foi o primeiro brasileiro a conseguir?', 'Bicampeonato mundial em anos seguidos', ['Surfar no Rio Tietê', 'Atravessar o Atlântico de prancha', 'Ganhar uma Copa do Mundo de futebol']],
+    ['Em que ano o município deu a Ubatuba o título de Capital do Surfe?', '1995', ['2007', '1948', '2023']]
+  ],
+  vf: [['Filipe Toledo foi campeão mundial em 2022 e 2023.', true], ['A Capital do Surfe de SP é Santos.', false, 'É Ubatuba, pela Lei estadual nº 12.718/2007.']],
+  fontes: [['Lei estadual nº 12.718/2007', 'https://www.al.sp.gov.br/repositorio/legislacao/lei/2007/lei-12718-05.10.2007.html'], ['Alesp — "Ubatuba é declarada Capital do Surfe"', 'https://www.al.sp.gov.br/noticia/?id=286753'], ['Alesp — escolinhas e o berço do campeão mundial', 'https://www.al.sp.gov.br/noticia/?id=455746'], ['Gazeta SP — bicampeonato de Filipe Toledo', 'https://www.gazetasp.com.br/mundo/filipe-toledo-fatura-o-bicampeonato-mundial-de-surfe/']]
+});
+
+paginaConteudo('c_linguas', {
+  cat: 'cultura', tit: 'Línguas e nomes de lugares', sub: 'Tupi, guarani mbya e português', arte: 'linguas',
+  intro: 'Muitos nomes de lugares de Ubatuba vêm do tupi, a língua dos Tupinambá. Hoje, nas aldeias, também se fala o guarani mbya.',
+  simples: ['Muitos nomes daqui vêm do **tupi**.', '**Ubatuba** quer dizer "muitas canoas", segundo a tradição.', '**Itamambuca** seria "pedra furada".', 'Nas aldeias se fala **guarani mbya**.'],
+  blocos: [
+    ['p', 'Os significados de nomes antigos nem sempre são certos: estudiosos propõem leituras diferentes. As propostas abaixo vêm de dicionários de tupi e do antropólogo Benedito Prezia, citado em fontes locais [[div]].'],
+    ['tabela', { cab: ['Nome', 'Possível significado', 'Observação'], lin: [
+      ['Ubatuba', '"muitas canoas" ou "muita cana-de-flecha"', 'ubá = canoa; u\'ubá = cana-do-rio'],
+      ['Iperoig', '"rio dos tubarões"', 'segundo a tradição'],
+      ['Itamambuca', '"pedra furada"', 'ita = pedra'],
+      ['Itaguá', '"buraco de pedra"', 'outra leitura: "comedouro de pedra"'],
+      ['Puruba', '"rosto do tubarão"', 'iperu = tubarão'],
+      ['Maranduba', '"notícia", "narrativa"', 'outra leitura: "notícia de guerra"']
+    ] }],
+    ['p', 'Para **Picinguaba**, **Ubatumirim** e **Perequê** não encontramos significados confiáveis — por isso ficam de fora.'],
+    ['sec', 'Palavras guarani mbya'],
+    ['termos', [['Opy', 'Casa de reza.'], ['Tekoa', 'Aldeia, o lugar onde se vive o modo de ser guarani.'], ['Mbya', 'Nome de um dos povos guarani.']]],
+    ['p', 'Palavras do tupi também estão no português do dia a dia: **mandioca**, **tipiti**, **pirão**, **jundu** e **sambaqui**.']
+  ],
+  chaves: { lugar: ['Ubatuba', 'Iperoig', 'Itamambuca', 'Itaguá', 'Puruba', 'Maranduba'], lingua: ['tupi', 'guarani mbya'], palavra: ['opy', 'tekoa', 'mandioca', 'tipiti'], pessoa: ['Benedito Prezia'] },
+  perguntas: [
+    ['Qual possível significado de "Itamambuca"?', 'Pedra furada', ['Muitas canoas', 'Rio dos tubarões', 'Notícia de guerra']],
+    ['Qual possível significado de "Puruba"?', 'Rosto do tubarão', ['Pedra furada', 'Buraco de pedra', 'Muitas canoas']],
+    ['O que quer dizer "ita" em tupi?', 'Pedra', ['Água', 'Peixe', 'Céu']],
+    ['Qual nome pode significar "notícia" ou "narrativa"?', 'Maranduba', ['Itaguá', 'Iperoig', 'Puruba']],
+    ['Que língua se fala nas aldeias guarani de Ubatuba?', 'Guarani mbya', ['Tupi antigo', 'Quíchua', 'Japonês']],
+    ['Qual destas palavras do português vem do tupi?', 'Mandioca', ['Janela', 'Cadeira', 'Escola']],
+    ['O que é "opy" em guarani mbya?', 'Casa de reza', ['Canoa', 'Peixe', 'Festa']],
+    ['Para qual destes nomes o app não encontrou significado confiável?', 'Picinguaba', ['Itamambuca', 'Ubatuba', 'Iperoig']]
+  ],
+  vf: [['Os significados de nomes tupis às vezes têm mais de uma leitura.', true], ['"Ubá" quer dizer pedra.', false, '"Ubá" é canoa; "ita" é pedra.']],
+  fontes: [['Maranduba.com.br — a presença da língua tupi em Ubatuba (cita Benedito Prezia)', 'http://maranduba.com.br/linguatupi.htm'], ['Léxico Tupi-Português — Maranduba', 'https://lexicotupiportugues.com.br/significado/maranduba/'], ['Dicionário Ilustrado Tupi Guarani — Ubatuba', 'https://www.dicionariotupiguarani.com.br/dicionario/ubatuba/']]
+});
+
+paginaConteudo('p_leis', {
+  cat: 'politica', tit: 'Linha do tempo das leis', sub: 'Do documento de 1637 à taxa ambiental', arte: 'leis',
+  intro: 'Leis e decretos mudaram a vida de Ubatuba: criaram a vila, os parques, as áreas protegidas e as regras da cidade.',
+  simples: ['**1637**: Ubatuba vira vila.', '**1977**: são criados os parques estaduais.', '**1988**: a nova Constituição garante direitos a quilombolas e indígenas.', '**2017**: lei cria a taxa ambiental, cobrada desde 2023.'],
+  blocos: [
+    ['linha', [
+      ['1637', 'Provisão eleva o povoado a **vila**.'],
+      ['1831', '**Lei Feijó** proíbe o tráfico de africanos (não cumprida por décadas).'],
+      ['1888', '**Lei Áurea** abole a escravidão.'],
+      ['1948', '**Lei estadual nº 163** torna Ubatuba estância balneária.'],
+      ['1977', 'Decretos **9.629** (Parque Estadual da Ilha Anchieta) e **10.251** (Parque Estadual da Serra do Mar).'],
+      ['1987', 'Decreto **94.220** homologa a área indígena Boa Vista; Decreto **94.656** cria a Estação Ecológica Tupinambás.'],
+      ['1988', '**Constituição Federal**: direitos dos quilombolas às terras e dos povos indígenas; município ganha Lei Orgânica própria.'],
+      ['1998', '**Lei de Crimes Ambientais** (9.605).'],
+      ['2006', '**Plano Diretor** (Lei Complementar 2.892).'],
+      ['2007', '**Lei estadual 12.718**: Capital do Surfe.'],
+      ['2008', 'Decreto **53.525** cria a APA Marinha do Litoral Norte.'],
+      ['2017', '**Lei municipal 4.049** cria a Taxa de Preservação Ambiental.'],
+      ['2020', '**Marco Legal do Saneamento** (Lei 14.026).'],
+      ['2022', 'Decreto **66.823** aprova o plano de manejo da APA Marinha.'],
+      ['2025', 'Leis **4.722** (PPA 2026–2029) e **4.725** (LDO 2026).']
+    ]],
+    ['p', 'A data exata de promulgação da **Lei Orgânica de Ubatuba** não foi confirmada nas fontes consultadas. Muitas cidades paulistas promulgaram as suas em **5 de abril de 1990** [[div]].']
+  ],
+  chaves: { lei: ['Lei Feijó', 'Lei Áurea', 'Plano Diretor', 'Constituição Federal', 'Lei de Crimes Ambientais', 'Marco Legal do Saneamento', 'Lei Orgânica'], coisa: ['vila', 'estância balneária', 'Capital do Surfe'] },
+  perguntas: [
+    ['Que lei de 1998 trata dos crimes ambientais?', 'Lei nº 9.605', ['Lei nº 163', 'Lei Áurea', 'Lei nº 4.049']],
+    ['Em que ano foi aprovado o Plano Diretor atual de Ubatuba?', '2006', ['1637', '1988', '2022']],
+    ['Qual lei municipal criou a Taxa de Preservação Ambiental?', 'Lei nº 4.049, de 2017', ['Lei nº 163, de 1948', 'Lei nº 9.605, de 1998', 'Lei Áurea']],
+    ['Que decreto de 2022 aprovou o plano de manejo da APA Marinha?', 'Decreto nº 66.823', ['Decreto nº 10.251', 'Decreto nº 94.220', 'Lei nº 14.026']],
+    ['Em que ano a Constituição Federal atual foi promulgada?', '1988', ['1637', '1948', '2006']],
+    ['Qual lei de 2020 trata do saneamento?', 'Marco Legal do Saneamento (Lei 14.026)', ['Lei Feijó', 'Lei Orgânica', 'Lei de Crimes Ambientais']],
+    ['Qual destes decretos criou a Estação Ecológica Tupinambás?', 'Decreto nº 94.656, de 1987', ['Decreto nº 9.629, de 1977', 'Decreto nº 53.525, de 2008', 'Lei nº 12.718, de 2007']],
+    ['O que a Lei nº 163, de 1948, fez por Ubatuba?', 'Tornou a cidade estância balneária', ['Criou o Parque da Serra do Mar', 'Aboliu a escravidão', 'Criou a TPA']]
+  ],
+  vf: [['A Lei Feijó foi cumprida imediatamente em 1831.', false, 'Não foi cumprida por décadas.'], ['A Constituição de 1988 garantiu direitos territoriais aos quilombolas.', true]],
+  fontes: [['Alesp — repositório de legislação estadual', 'https://www.al.sp.gov.br/repositorio/legislacao/'], ['Planalto — Lei nº 9.605/1998', 'https://www.planalto.gov.br/ccivil_03/leis/l9605.htm'], ['Plano Diretor de Ubatuba', 'https://planodiretor.ubatuba.sp.gov.br/legislacao/politica-municipal-de-desenvolvimento-sustentavel-e-plano-diretor'], ['Diário Oficial de Ubatuba', 'https://www.ubatuba.sp.gov.br/diariooficial/lei_2017_4049']]
+});
+
+paginaConteudo('p_participar', {
+  cat: 'politica', tit: 'Como participar', sub: 'Audiências, conselhos, Câmara e informação pública', arte: 'participar',
+  intro: 'A cidade não é só do prefeito e dos vereadores: qualquer pessoa pode acompanhar, opinar e fiscalizar.',
+  simples: ['As **sessões da Câmara** são abertas ao público.', 'Nas **audiências públicas**, todos podem falar.', 'Pela **Lei de Acesso à Informação**, você pode pedir dados à Prefeitura.', 'Os **conselhos** reúnem governo e moradores.'],
+  blocos: [
+    ['cards', [
+      { t: 'Sessões da Câmara', arte: 'camara', d: 'São públicas: dá para assistir e ver como cada vereador vota.', tags: ['Legislativo'] },
+      { t: 'Audiências públicas', arte: 'participar', d: 'Reuniões abertas sobre orçamento, Plano Diretor e obras. Qualquer pessoa pode se inscrever para falar.', tags: ['orçamento', 'Plano Diretor'] },
+      { t: 'Conselhos municipais', arte: 'pessoas', d: 'Como o Conselho da Cidade e o Conselho dos Povos e Comunidades Tradicionais: metade governo, metade sociedade, em muitos casos.', tags: ['participação'] },
+      { t: 'Pedir informação', arte: 'leis', d: 'A Lei de Acesso à Informação (Lei 12.527/2011) garante o direito de pedir dados públicos, sem precisar explicar o motivo.', tags: ['transparência'] },
+      { t: 'Portal da Transparência', arte: 'glossario', d: 'Mostra receitas, despesas, contratos e salários da Prefeitura.', tags: ['fiscalização'] },
+      { t: 'Projeto de lei popular', arte: 'leis', d: 'A Constituição permite que cidadãos proponham projetos de lei municipais com a assinatura de 5% do eleitorado.', tags: ['iniciativa popular'] }
+    ]],
+    ['sec', 'Como falar com um vereador'],
+    ['lista', ['Procure o contato do gabinete no site da Câmara Municipal.', 'Vá a uma sessão e converse depois dela.', 'Escreva de forma clara: qual é o problema, onde fica e o que você propõe.', 'Guarde o número do protocolo e acompanhe a resposta.']],
+    ['termos', [['Iniciativa popular', 'Projeto de lei proposto pelos próprios cidadãos.'], ['Transparência', 'Dever do governo de mostrar como usa o dinheiro público.']]]
+  ],
+  chaves: { coisa: ['sessões da Câmara', 'audiências públicas', 'Portal da Transparência', 'iniciativa popular', 'conselhos'], lei: ['Lei de Acesso à Informação'], numero: ['5% do eleitorado'] },
+  perguntas: [
+    ['Qual lei garante o direito de pedir dados públicos?', 'Lei de Acesso à Informação (12.527/2011)', ['Lei Áurea', 'Lei Orgânica', 'Lei nº 163']],
+    ['As sessões da Câmara são:', 'Públicas, qualquer pessoa pode assistir', ['Secretas', 'Só para vereadores', 'Só pela TV a cabo']],
+    ['Quantas assinaturas, em proporção do eleitorado, são precisas para um projeto de lei popular municipal?', '5% do eleitorado', ['50%', '1 pessoa', '100%']],
+    ['Onde ver os gastos e contratos da Prefeitura?', 'No Portal da Transparência', ['No boletim da CETESB', 'Na Festa de São Pedro', 'No Aquário']],
+    ['O que é uma audiência pública?', 'Reunião aberta em que qualquer pessoa pode opinar', ['Uma prova', 'Um julgamento', 'Um show']],
+    ['É preciso explicar o motivo para pedir uma informação pública?', 'Não', ['Sim, sempre por escrito com advogado', 'Só se for vereador', 'Só no Natal']],
+    ['O que guardar depois de fazer um pedido à Prefeitura?', 'O número do protocolo', ['Uma foto do prefeito', 'Um recibo de loja', 'Nada']],
+    ['O que é iniciativa popular?', 'Projeto de lei proposto pelos cidadãos', ['Festa popular', 'Pesquisa eleitoral', 'Mutirão de limpeza']]
+  ],
+  vf: [['Qualquer pessoa pode assistir às sessões da Câmara.', true], ['Só jornalistas podem pedir informação pública.', false, 'Qualquer pessoa pode, pela Lei de Acesso à Informação.']],
+  fontes: [['Lei nº 12.527/2011 — Acesso à Informação', 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'], ['Constituição Federal, art. 29, XIII — iniciativa popular municipal', 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm'], ['Prefeitura — Relatório do Conselho de Povos e Comunidades Tradicionais', 'https://www.ubatuba.sp.gov.br/wp-content/uploads/sites/2/2023/01/Relatorio.pdf']]
+});
+
+/* ---------- ajustes em páginas existentes ---------- */
+(function () {
+  var F = CONTEUDOS.c_festas, i;
+  for (i = 0; i < F.blocos.length; i++) if (F.blocos[i][0] === 'cards' && F.blocos[i][1][0].t === 'Fandango caiçara') {
+    F.blocos.splice(i + 1, 0, ['p', 'Ouça um **exemplo sintetizado** de como soa o ritmo: o "batido" tem a batida dos tamancos; o "valsado" é dançado em pares, sem batida. Não é gravação de um grupo real.'], ['som', [['batido', 'Ritmo batido'], ['valsado', 'Valsado']]]);
+    break;
+  }
+  var D = CONTEUDOS.p_debates;
+  D.blocos.push(['dois', {
+    tema: 'Revisão do Plano Diretor', fatos: ['O Plano Diretor em vigor é de 2006 (Lei Complementar 2.892).', 'Desde 2022, um grupo de trabalho prepara a revisão, com o Conselho da Cidade.'],
+    a: { t: 'Mais flexibilidade para construir', itens: ['Permitiria novas moradias e empregos.', 'Atualizaria regras antigas, de antes do crescimento recente.', 'Poderia regularizar bairros que já existem.'] },
+    b: { t: 'Mais restrição para proteger', itens: ['Evitaria ocupar encostas de risco e mata.', 'Água, esgoto e estradas já estão no limite no verão.', 'Protegeria territórios de comunidades tradicionais.'] }
+  }]);
+  D.texto += '. Revisão do Plano Diretor: flexibilidade para construir ou restrição para proteger.';
+  PERGUNTAS.push({ p: 'De que ano é o Plano Diretor cuja revisão está em debate?', r: '2006', e: ['1988', '2022', '1637'], pg: 'p_debates', cat: 'politica' });
+})();
+
+/* ---------- mais "Quem sou eu?" e "Verdadeiro ou falso" ---------- */
+[
+  ['Projeto TAMAR', ['Trabalho em Ubatuba desde 1991.', 'Minha base fica no Itaguá.', 'Cuido de tartarugas marinhas.'], 'tamar', 'h_hoje'],
+  ['Coral-sol', ['Sou laranja-vivo.', 'Vim do Indo-Pacífico em navios e plataformas.', 'Sou uma espécie invasora.'], 'coralSol', 'n_ameacas'],
+  ['Sobradão do Porto', ['Fui erguido em 1846.', 'Fico perto do antigo porto do café.', 'Hoje sou sede da Fundart.'], 'sobrado', 'h_cafe'],
+  ['Atobá-pardo', ['Sou uma ave marinha.', 'Mergulho de cabeça para pescar.', 'Tenho a barriga clara e as costas escuras.'], 'atoba', 'n_bichos_mar'],
+  ['Jararaca', ['Sou uma cobra da Mata Atlântica.', 'Tenho veneno.', 'Existe soro contra a minha picada.'], 'jararaca', 'n_bichos_mata'],
+  ['Manguezal', ['Cresço onde o rio encontra o mar.', 'Sou berçário de peixes e caranguejos.', 'Minha água é salobra.'], 'manguezal', 'n_manguezal'],
+  ['Ruínas da Lagoinha', ['Fui um engenho do século XIX.', 'Fico no sul de Ubatuba.', 'Fui tombada pelo Condephaat em 1985.'], 'farinha', 'h_escravidao'],
+  ['Gruta que Chora', ['Fico na Praia da Sununga.', 'Pinga água do meu teto o tempo todo.', 'Inspirei um livro infantil.'], 'praia', 'c_lendas'],
+  ['Pico do Corcovado', ['Tenho mais de mil metros.', 'Fico na Serra do Mar de Ubatuba.', 'A Aldeia Renascer fica ao meu pé.'], 'serra', 'g_serra_rios'],
+  ['CETESB', ['Testo a água das praias toda semana.', 'Digo se a praia está própria ou imprópria.', 'Sou um órgão ambiental do Estado.'], 'mar', 'g_balneabilidade'],
+  ['Capital do Surfe', ['Sou um título de Ubatuba.', 'Fui dado pelo município em 1995.', 'Virei lei estadual em 2007.'], 'surfeOnda', 'c_surfe'],
+  ['Festa do Divino', ['Sou uma festa religiosa de julho.', 'Tenho congada e folia.', 'Cheguei à 160ª edição em 2026.'], 'congada', 'c_festas'],
+  ['Tarrafa', ['Sou uma rede redonda.', 'Sou jogada com as mãos.', 'Pesco perto da praia e nos rios.'], 'cerco', 'c_pesca'],
+  ['Estação Ecológica Tupinambás', ['Fui criada em 1987.', 'Protejo ilhas para a ciência.', 'Incluo o arquipélago da Ilha Anchieta.'], 'ilha', 'n_mar_protegido'],
+  ['Pinguim-de-magalhães', ['Chego ao litoral no inverno.', 'Muitas vezes chego fraco.', 'Se me achar, chame o resgate.'], 'pinguim', 'n_aves_migracao']
+].forEach(function (q) { QUEM.push({ r: q[0], pistas: q[1], arte: q[2], pg: q[3] }); });
+[
+  ['O Paço da Nóbrega foi Câmara Municipal a partir de 1864.', true, '', 'h_cafe'],
+  ['O cerco flutuante chegou a Ubatuba em 1942, segundo registro do TAMAR.', true, '', 'h_japoneses'],
+  ['A Ilha das Couves fica no sul de Ubatuba.', false, 'Fica no norte, perto de Picinguaba.', 'g_ilhas_clima'],
+  ['A população de Ubatuba ficou cerca de seis vezes maior entre 1970 e 2022.', true, '', 'g_numeros'],
+  ['Janeiro é, em média, o mês mais chuvoso de Ubatuba.', true, '', 'g_ilhas_clima'],
+  ['Agosto é, em média, o mês mais chuvoso de Ubatuba.', false, 'Agosto é o mais seco; janeiro é o mais chuvoso.', 'g_ilhas_clima'],
+  ['A Aldeia Renascer foi fundada em 1999.', true, '', 'c_guarani'],
+  ['O Condephaat é um órgão federal.', false, 'É estadual; o IPHAN é o federal.', 'c_patrimonio'],
+  ['A Câmara de Ubatuba tem 10 vereadores na legislatura 2025–2028.', true, '', 'p_municipio'],
+  ['Ciccillo Matarazzo foi prefeito de Ubatuba.', true, '', 'p_prefeitos'],
+  ['O Fandango Caiçara é Patrimônio Cultural do Brasil desde 2012.', true, '', 'c_festas'],
+  ['O coral-sol ajuda os corais nativos a crescer.', false, 'Ele ocupa o espaço das espécies nativas.', 'n_ameacas'],
+  ['O mero pode ser pescado livremente.', false, 'Sua pesca é proibida.', 'n_bichos_mar'],
+  ['A APA Marinha do Litoral Norte abrange quatro cidades.', true, '', 'n_mar_protegido'],
+  ['A Fazenda Bom Retiro produzia açúcar, cachaça e café.', true, '', 'h_escravidao'],
+  ['Os Guarani da Boa Vista vivem no sul da cidade.', false, 'Vivem no norte, no Prumirim.', 'c_guarani'],
+  ['A Rodovia Oswaldo Cruz liga Ubatuba a Taubaté.', true, '', 'h_isolamento'],
+  ['O manguezal tem água totalmente doce.', false, 'A água é salobra.', 'n_manguezal'],
+  ['Filipe Toledo venceu o título de 2022 contra Italo Ferreira.', true, '', 'c_surfe'],
+  ['Para pedir informação pública é preciso explicar o motivo.', false, 'Não é preciso, pela Lei de Acesso à Informação.', 'p_participar'],
+  ['O Aquário de Ubatuba foi fundado em 1996.', true, '', 'h_hoje'],
+  ['A Gruta que Chora fica na Ilha Anchieta.', false, 'Fica na Praia da Sununga.', 'c_lendas'],
+  ['A TPA é cobrada de carros que ficam mais de 4 horas na cidade.', true, '', 'p_orcamento'],
+  ['O Pico do Corcovado de Ubatuba tem cerca de 300 metros.', false, 'Tem cerca de 1.168 metros.', 'g_serra_rios'],
+  ['Pinguins-de-magalhães chegam ao litoral norte entre junho e setembro.', true, '', 'n_aves_migracao']
+].forEach(function (q) { VF.push({ f: q[0], v: q[1], x: q[2], pg: q[3] }); });
+
+/* ---------- torre "Quem veio antes?" ---------- */
+TORRES.push({
+  id: 'pessoas', tit: 'Quem veio antes?', d: 'Personagens na ordem em que entram na história', arte: 'rAnchieta',
+  perg: 'Quem entra na história de Ubatuba logo depois?',
+  itens: [
+    { k: '1554', n: 'Hans Staden', d: 'Prisioneiro dos Tupinambá.', a: 'rStaden', pg: 'h_personagens' },
+    { k: '1563', n: 'José de Anchieta', d: 'Refém em Iperoig.', a: 'rAnchieta', pg: 'h_personagens' },
+    { k: '1637', n: 'Jordão Homem da Costa', d: 'Fundador da vila, segundo o IBGE.', a: 'rJordao', pg: 'h_personagens' },
+    { k: '1828', n: 'João Agostinho Stevenné', d: 'Fazenda Bom Retiro, na Lagoinha.', a: 'rStevenne', pg: 'h_personagens' },
+    { k: '1948', n: 'José Alberto dos Santos', d: 'Primeiro prefeito eleito.', a: 'rJoseAlberto', pg: 'h_personagens' },
+    { k: '1964', n: 'Ciccillo Matarazzo', d: 'Prefeito e criador da Bienal.', a: 'rCiccillo', pg: 'h_personagens' },
+    { k: '2021', n: 'Flavia Pascoal', d: 'Primeira prefeita reeleita.', a: 'rFlavia', pg: 'h_personagens' },
+    { k: '2022', n: 'Filipe Toledo', d: 'Campeão mundial de surfe.', a: 'rFilipe', pg: 'h_personagens' }
+  ]
+});
+
+/* ---------- trilhas de estudo prontas ---------- */
+var TRILHAS = [
+  { id: 'rapida', n: 'Ubatuba em 1 hora', d: 'O essencial, em ordem', a: 'trilha', pgs: ['h_origens', 'h_iperoig', 'h_fundacao', 'h_cafe', 'h_ilha_anchieta', 'h_estradas', 'n_mata', 'c_caicara', 'g_praias', 'p_municipio'] },
+  { id: 'prova', n: 'Para a prova de História', d: 'Todas as páginas de História', a: 'livro', pgs: null, cat: 'historia' },
+  { id: 'criancas', n: 'Natureza para crianças', d: 'Bichos e plantas, em leitura simples', a: 'saira', pgs: ['n_bichos_mata', 'n_bichos_mar', 'n_plantas', 'n_aves_migracao', 'n_manguezal', 'n_ameacas'], simples: true },
+  { id: 'cidadao', n: 'Cidadão de Ubatuba', d: 'Política, leis e participação', a: 'participar', pgs: null, cat: 'politica' }
+];
+function paginasTrilha(T) { return T.pgs || ORDEM.filter(function (id) { return CONTEUDOS[id].cat === T.cat; }); }
+PAGINAS.trilhas = {
+  tit: function (t) { var T = TRILHAS.filter(function (x) { return x.id === t; })[0]; return T ? T.n : 'Trilhas de estudo'; },
+  sub: function (t) { var T = TRILHAS.filter(function (x) { return x.id === t; })[0]; return T ? T.d : 'Roteiros prontos para estudar'; },
+  html: function (t) {
+    var T = TRILHAS.filter(function (x) { return x.id === t; })[0];
+    if (!T) return '<div class="lst">' + TRILHAS.map(function (x) {
+      var ps = paginasTrilha(x), f = ps.filter(function (id) { return ST.pgOk[id]; }).length;
+      return '<button class="item" data-go="trilhas:' + x.id + '" data-push="1">' + arte(x.a) + '<div class="item-t"><b>' + esc(x.n) + '</b><span>' + esc(x.d) + ' · ' + f + '/' + ps.length + ' ★</span>' + barra(100 * f / ps.length) + '</div>' + ic('seta') + '</button>';
+    }).join('') + '</div>';
+    var ps = paginasTrilha(T);
+    return (T.simples ? '<div class="destaque">Esta trilha abre as páginas em <b>leitura simples</b>.</div>' : '') +
+      '<div class="lst">' + ps.map(function (id, i) {
+        var D = CONTEUDOS[id], ok = ST.pgOk[id], vis = ST.visitas[id];
+        return '<button class="item" data-trilha="' + id + '"><span class="od-n" style="width:40px">' + (i + 1) + '</span><div class="item-t"><b>' + esc(D.tit) + '</b><span>' + esc(D.sub || '') + '</span></div><span class="fim">' + (ok ? '<span class="estrela">' + ic('estrela') + '</span>' : vis ? '<span class="ok-marca">' + ic('check') + '</span>' : '') + '</span></button>';
+      }).join('') + '</div>';
+  },
+  init: function (pg, t) {
+    var T = TRILHAS.filter(function (x) { return x.id === t; })[0];
+    $$('[data-trilha]', pg).forEach(function (b) { b.onclick = function () { if (T && T.simples) { ST.cfg.nivel = 'simples'; salvar('cfg'); } ir(b.getAttribute('data-trilha'), null, true); }; });
+  }
+};
+
+/* ---------- glossário geral com busca ---------- */
+PAGINAS.glossario = {
+  tit: 'Glossário', sub: 'Todos os termos do app',
+  html: function () { return '<input class="busca-in" id="glQ" placeholder="Filtrar termos" autocomplete="off"><div id="glL" style="margin-top:12px"></div>'; },
+  init: function (pg) {
+    var vistos = {}, lista = GLOSSARIO.filter(function (g) { var k = norm(g.t); if (vistos[k]) return false; vistos[k] = 1; return true; })
+      .sort(function (a, b) { return norm(a.t) < norm(b.t) ? -1 : 1; });
+    function mostra(q) {
+      q = norm(q || '');
+      var X = lista.filter(function (g) { return !q || norm(g.t + ' ' + g.d).indexOf(q) >= 0; }), letra = '';
+      $('#glL', pg).innerHTML = X.length ? '<dl class="termos">' + X.map(function (g) {
+        var l = norm(g.t).charAt(0).toUpperCase(), cab = l !== letra ? '<div class="gl-letra">' + l + '</div>' : ''; letra = l;
+        return cab + '<dt><button class="gl-t" data-go="' + g.pg + '" data-push="1">' + esc(g.t) + '</button></dt><dd>' + fmt(g.d) + '</dd>';
+      }).join('') + '</dl><p class="mut">' + X.length + ' termos</p>' : '<div class="vazio">Nenhum termo encontrado.</div>';
+    }
+    $('#glQ', pg).oninput = function (e) { mostra(e.target.value); };
+    mostra('');
+  }
+};
+
+/* ---------- minijogo: Que bicho (ou planta) é este? ---------- */
+JOGOS.bicho = { n: 'Que bicho é este?', d: 'Olhe o desenho e acerte o nome', a: 'tartaruga' };
+function jogo_bicho(el) {
+  var pool = [], vis = {};
+  ORDEM.forEach(function (id) { if (CONTEUDOS[id].cat !== 'natureza') return; CONTEUDOS[id].blocos.forEach(function (b) { if (b[0] === 'cards') b[1].forEach(function (c) { if (c.arte && !vis[c.arte] && ARTE[c.arte] && ARTE[c.arte][1]) { vis[c.arte] = 1; pool.push({ n: c.t, a: c.arte, sci: c.sci, pg: id }); } }); }); });
+  var qs = embaralhar(pool).slice(0, 8), r = 0, pts = 0;
+  function rodada() {
+    if (r >= qs.length) return fimJogo(el, 'bicho', pts, qs.length);
+    var q = qs[r], ops = embaralhar([q.n].concat(embaralhar(pool.filter(function (x) { return x.n !== q.n; })).slice(0, 3).map(function (x) { return x.n; })));
+    el.innerHTML = '<div class="qz-cab"><span class="chip">' + (r + 1) + ' de ' + qs.length + '</span><span class="chip ouro">' + pts + ' pts</span></div><div class="card"><div style="max-width:280px;margin:0 auto 12px">' + arte(q.a) + '</div><div class="tq-f"><b>Que bicho ou planta é este?</b></div><div class="ops">' +
+      ops.map(function (o) { return '<button class="op" data-op="' + esc(o) + '">' + esc(o) + '</button>'; }).join('') + '</div><div id="bcX"></div></div>';
+    ligarPergunta(el, { p: 'Que bicho ou planta é este? (desenho de ' + q.n + ')', r: q.n, e: ops.filter(function (o) { return o !== q.n; }), pg: q.pg }, function (ok) {
+      if (ok) pts++;
+      $('#bcX', el).innerHTML = (q.sci ? '<p class="mut" style="margin-top:10px">Nome científico: <i>' + esc(q.sci) + '</i></p>' : '') + '<button class="btn bloco" id="bcP" style="margin-top:10px">Próxima ' + ic('seta') + '</button>';
+      $('#bcP', el).onclick = function () { r++; rodada(); };
+    });
+  }
+  rodada();
+}
+
+</script>
+<script>
+'use strict';
 /* ===== Torre da Memória: cada item certo vira um bloco da torre ===== */
 var CORES_BLOCO = ['#b5532f', '#d39b1f', '#2f7d4f', '#0b5f7a', '#7b3fa0', '#c2577a', '#3b6fa8', '#8a6440'];
 function cenaTorre(T, n) {
@@ -2718,7 +3361,7 @@ PAGINAS.torre = {
     return '<div class="card prog-topo">' + anel(100 * (r.rec || 0) / total, 'var(--ouro)') + '<div><b>Recorde: ' + (r.rec || 0) + ' de ' + total + ' blocos</b><div class="mut">Patente: ' + patente(r.rec || 0) + (r.des ? ' · ★ desafio vencido' : '') + '</div><div class="mut">Níveis de 5 blocos com checkpoint. 3 vidas por nível.</div></div></div>' +
       '<div class="lst"><button class="btn bloco ouro" id="trJogar">' + ic('play') + 'Construir a torre</button>' +
       '<button class="btn bloco sec2" id="trCartoes">' + ic('cartas') + 'Modo Cartões (estudar antes)</button>' +
-      '<button class="btn bloco sec2" id="trDesafio"' + (r.rec >= total ? '' : ' disabled') + '>' + ic('raio') + 'Fase de desafio ' + (r.rec >= total ? '(8 s por bloco)' : '(complete a torre)') + '</button></div><div id="trArea" style="margin-top:14px"></div>';
+      '<button class="btn bloco sec2" id="trDesafio"' + (r.rec >= total ? '' : ' disabled') + '>' + ic('raio') + 'Fase de desafio ' + (r.rec >= total ? '(8 s por bloco)' : '(complete a torre)') + '</button></div><div id="trArea" style="margin-top:14px"></div>' + (id === 'praias' ? '<div style="margin-top:14px">' + GRAF.praias() + '</div>' : '');
   },
   init: function (pg, id) {
     var T = TORRES.filter(function (t) { return t.id === id; })[0]; if (!T) return;
@@ -2831,14 +3474,18 @@ var ILHAS = [
     pr: [['oca', 'Oca tupinambá', 'h_origens', 'Casas coletivas dos Tupinambá descritas no séc. XVI'], ['cruz', 'Cruz de Iperoig', 'h_iperoig', 'Paz de Iperoig (1563) e a praia do Cruzeiro'], ['estela', 'Marco de Hans Staden', 'h_staden', 'Relato de Hans Staden (Marburg, 1557)'], ['maloca', 'Grande casa tamoia', 'h_tamoios', 'Aldeias da Confederação dos Tamoios']] },
   { id: 'desafios', n: 'Ilha dos Desafios', tema: 'Torre da Memória, quiz e jogos', x: 2750, y: 2050, r: 400, cor: '#9cc77a',
     pr: [['torreJ', 'Torre da Memória', 'torre', 'Jogo de memorizar sequências'], ['arena', 'Arena do Quiz', 'quiz', 'Quiz com três modos'], ['coreto', 'Coreto dos Dois Lados', 'p_debates', 'Coretos das praças, lugar de conversa e debate']] },
-  { id: 'cafe', n: 'Baía do Café', tema: 'O porto, as tropas e o trem', x: 4350, y: 1950, r: 520, cor: '#a3c16a',
-    pr: [['armazem', 'Armazém do porto', 'h_cafe', 'Armazéns do porto do café (séc. XIX)'], ['estacao', 'Estação de trem', 'h_isolamento', 'Ferrovias Santos–Jundiaí (1867) e Dom Pedro II (1875)'], ['placa', 'Marco da Rio–Santos', 'h_estradas', 'Rodovia BR-101, aberta nos anos 1970']] },
+  { id: 'cafe', n: 'Baía do Café', tema: 'O porto, as tropas e o trem', x: 4300, y: 2000, r: 590, cor: '#a3c16a',
+    pr: [['ruinaEngenho', 'Ruínas da Lagoinha', 'h_escravidao', 'Engenho da Fazenda Bom Retiro, na Praia da Lagoinha (tombado em 1985)'], ['armazem', 'Armazém do porto', 'h_cafe', 'Armazéns do porto do café (séc. XIX)'], ['estacao', 'Estação de trem', 'h_isolamento', 'Ferrovias Santos–Jundiaí (1867) e Dom Pedro II (1875)'], ['placa', 'Marco da Rio–Santos', 'h_estradas', 'Rodovia BR-101, aberta nos anos 1970']] },
   { id: 'anchieta', n: 'Ilha Anchieta', tema: 'Presídio, parque e clima', x: 2350, y: 3250, r: 560, cor: '#6fae5f',
     pr: [['ruina', 'Ruínas do presídio', 'h_ilha_anchieta', 'Instituto Correcional da Ilha Anchieta (rebelião de 1952)'], ['tempo', 'Estação do tempo', 'g_ilhas_clima', 'Trópico de Capricórnio e as chuvas da serra'], ['quiosque', 'Quiosque das praias', 'g_praias', 'As 102 praias de Ubatuba']] },
   { id: 'verde', n: 'Ilha Verde', tema: 'Mata Atlântica, bichos e TAMAR', x: 850, y: 3450, r: 540, cor: '#5fa36a',
     pr: [['tamar', 'Base do TAMAR', 'h_hoje', 'Base do Projeto TAMAR em Ubatuba (desde 1991)'], ['aquario', 'Aquário', 'n_bichos_mar', 'Aquário de Ubatuba'], ['centroVis', 'Centro de visitantes', 'n_mata', 'Núcleo Picinguaba do Parque Estadual da Serra do Mar'], ['viveiro', 'Viveiro de mudas', 'n_plantas', 'Viveiros de mudas nativas da Mata Atlântica'], ['mirante', 'Mirante das aves', 'n_bichos_mata', 'Observação de aves na Serra do Mar']] },
   { id: 'cultura', n: 'Ilha da Cultura', tema: 'Festas, fandango e os Guarani', x: 3900, y: 3600, r: 500, cor: '#94c26f',
     pr: [['palco', 'Palco do fandango', 'c_festas', 'Bailes de fandango e ciranda caiçara'], ['opy', 'Opy guarani', 'c_guarani', 'Casa de reza da TI Boa Vista do Sertão do Promirim'], ['capela', 'Capela de São Pedro', 'c_festas', 'Festa de São Pedro Pescador (29 de junho)']] },
+  { id: 'conservacao', n: 'Ilha da Conservação', tema: 'Ciência, resgate, manguezal e áreas protegidas', x: 5330, y: 1180, r: 410, cor: '#6fb07a',
+    pr: [['ioUsp', 'Base de pesquisa', 'h_ciencia', 'Base Clarimundo de Jesus, do Instituto Oceanográfico da USP'], ['resgate', 'Centro de resgate', 'n_aves_migracao', 'Resgate e reabilitação de animais marinhos (Instituto Argonauta)'], ['passarela', 'Passarela do mangue', 'n_manguezal', 'Manguezais dos rios de Ubatuba protegidos pela APA Marinha'], ['postoApa', 'Posto da APA Marinha', 'n_mar_protegido', 'Conselho Gestor da APA Marinha do Litoral Norte']] },
+  { id: 'cidadania', n: 'Praça da Cidadania', tema: 'Leis, participação e memória política', x: 600, y: 1180, r: 390, cor: '#a6c47a',
+    pr: [['paco', 'Paço da Nóbrega', 'p_leis', 'Paço da Nóbrega, antiga Câmara Municipal (a partir de 1864)'], ['auditorio', 'Auditório público', 'p_participar', 'Audiências públicas e conselhos municipais'], ['biblioteca', 'Biblioteca', 'glossario', 'Bibliotecas e o glossário do app']] },
   { id: 'picinguaba', n: 'Picinguaba', tema: 'Caiçaras e quilombos', x: 5300, y: 2950, r: 490, cor: '#7db766',
     pr: [['casaCaicara', 'Casa caiçara', 'c_caicara', 'Vila caiçara da Picinguaba'], ['casaFarinha', 'Casa de farinha', 'c_culinaria', 'Casas de farinha das comunidades tradicionais'], ['quilomboC', 'Casa quilombola', 'c_quilombos', 'Quilombos da Fazenda e do Cambury'], ['rancho', 'Rancho de canoas', 'c_pesca', 'Ranchos de canoa da pesca artesanal']] }
 ];
@@ -2884,6 +3531,14 @@ var PREDIOS = {
   casaCaicara: function () { return _bx(0, 0, 96, 48, 36, '#f6f2ea', '#dcd6c8') + _tel(0, -48, 96, 36, 30, '#b5532f', '#8e3f23') + '<rect x="-34" y="-36" width="18" height="36" fill="#2a7ac0"/>' + _jan(4, -36, 18, 16, '#2a7ac0') + _barcoCanoa(-10, 14, 1.3); },
   casaFarinha: function () { return '<path d="M-80 0v-56M80 0v-56M0 0v-56" stroke="#6b4a2b" stroke-width="6"/><path d="M-94-54L0-96L94-54z" fill="#c9a45a"/><path d="M0-96L94-54l26-13L26-109z" fill="#a8843f"/><ellipse cx="-30" cy="-14" rx="34" ry="12" fill="#5a4028"/><ellipse cx="-30" cy="-17" rx="28" ry="8" fill="#efe6cc"/><circle cx="46" cy="-24" r="22" fill="none" stroke="#7a5a3a" stroke-width="5"/><path d="M46-46v44M24-24h44" stroke="#7a5a3a" stroke-width="3"/>'; },
   quilomboC: function () { return _bx(0, 0, 100, 50, 38, '#b88a5a', '#9a7046') + '<g stroke="#8a6a3a" stroke-width="2"><path d="M-50-16h100M-50-32h100M-26-50v50M0-50v50M26-50v50"/></g><path d="M-62-50L0-98L62-50z" fill="#c9a45a"/><path d="M0-98L62-50l38-19L38-117z" fill="#a8843f"/><rect x="-12" y="-34" width="22" height="34" fill="#4a3420"/>'; },
+  ruinaEngenho: function () { return '<path d="M-90 0v-46l12-6 6 10 10-18 12 8v-10h30l8 12 10-16 14 8v-8h28l8 10v56z" fill="#c9bfa8"/><path d="M90 0l34-17v-34l-10 4-8-10-16 6v51z" fill="#aaa08a"/>' + [-70, -36, 0, 36].map(function (x) { return '<path d="M' + x + ' 0v-26a10 10 0 0120 0v26z" fill="#5a5040"/>'; }).join('') + '<rect x="96" y="-84" width="16" height="70" fill="#b8ae98"/><g fill="#4f9a62"><circle cx="-84" cy="-50" r="8"/><circle cx="60" cy="-44" r="7"/><circle cx="104" cy="-86" r="6"/></g>'; },
+  paco: function () { var h = _bx(0, 0, 150, 84, 46, '#f4ead2', '#d9cba8') + _tel(0, -84, 150, 46, 26, '#a85a3a', '#86452c'); for (var i = 0; i < 4; i++) h += _jan(-62 + i * 34, -76, 16, 24, '#2c6e86') + _jan(-62 + i * 34, -36, 16, 36, '#6b4a2b'); return h + '<path d="M-70-46h140" stroke="#6b4a2b" stroke-width="3"/><path d="M-68-46v8M-34-46v8M0-46v8M34-46v8M68-46v8" stroke="#6b4a2b" stroke-width="2"/>'; },
+  ioUsp: function () { return _bx(0, 0, 140, 54, 44, '#eef2f4', '#cfd8dc') + '<path d="M-70-54h140l44-22H-26z" fill="#9fb3c2"/>' + _jan(-56, -42, 22, 18, '#4fb3d1') + _jan(-20, -42, 22, 18, '#4fb3d1') + _jan(16, -42, 22, 18, '#4fb3d1') + '<path d="M40-54v-50" stroke="#777" stroke-width="3"/><path d="M28-104a12 12 0 0024 0z" fill="#d8402a"/><ellipse cx="-90" cy="-6" rx="26" ry="10" fill="#4fb3d1" stroke="#d8ccb2" stroke-width="3"/>'; },
+  resgate: function () { return _bx(0, 0, 130, 54, 40, '#ffffff', '#dfe5e8') + _tel(0, -54, 130, 40, 24, '#2f7d4f', '#1f5a39') + '<rect x="-14" y="-46" width="28" height="28" rx="4" fill="#d8402a"/><path d="M0-42v20M-10-32h20" stroke="#fff" stroke-width="5"/><g transform="translate(-86 -6)"><ellipse cx="0" cy="0" rx="10" ry="14" fill="#1d2329"/><ellipse cx="0" cy="3" rx="6" ry="9" fill="#f6f6f2"/><circle cx="0" cy="-14" r="6" fill="#1d2329"/></g>'; },
+  postoApa: function () { return _bx(0, 0, 90, 48, 34, '#f6efe0', '#dcd2bb') + _tel(0, -48, 90, 34, 22, '#0b5f7a', '#084659') + '<path d="M60 0v-110" stroke="#777" stroke-width="3"/><path d="M60-110h34l-8 9 8 9H60z" fill="#2fb6a3"/>' + _jan(-30, -38, 18, 16, '#4fb3d1') + '<rect x="6" y="-34" width="16" height="34" fill="#6b4a2b"/>'; },
+  passarela: function () { var h = '<path d="M-110 0h220" stroke="#8a6a4a" stroke-width="14"/><path d="M-110 -10h220" stroke="#6b4a2b" stroke-width="3"/>'; for (var i = 0; i < 6; i++) { var x = -100 + i * 40; h += '<path d="M' + x + ' 6v18" stroke="#5a4028" stroke-width="5"/>'; } for (var j = 0; j < 3; j++) { var c = -70 + j * 70; h += '<g stroke="#5e4630" stroke-width="3" fill="none"><path d="M' + c + ' -16v-14M' + c + ' -16q-10 4-14 14M' + c + ' -16q10 4 14 14"/></g><ellipse cx="' + c + '" cy="-40" rx="24" ry="14" fill="#2f7d4f"/>'; } return h; },
+  auditorio: function () { return _bx(0, 0, 150, 60, 44, '#efe3c8', '#d5c6a6') + '<path d="M-82-60q82-50 164 0z" fill="#b5532f"/><path d="M82-60l44-22q-30-24-62-28z" fill="#8e3f23"/>' + [-50, -16, 18, 52].map(function (x) { return '<rect x="' + (x - 4) + '" y="-56" width="8" height="56" fill="#f7f1e2"/>'; }).join('') + '<rect x="-14" y="-30" width="28" height="30" fill="#6b4a2b"/>'; },
+  biblioteca: function () { return _bx(0, 0, 120, 64, 40, '#f2ece0', '#d8ccb2') + '<path d="M-66-64L0-96L66-64z" fill="#7b3fa0"/><path d="M0-96L66-64l40-20L40-116z" fill="#5c2f78"/>' + [-40, -12, 16, 44].map(function (x, i) { return '<rect x="' + (x - 8) + '" y="-50" width="16" height="22" fill="' + ['#d8402a', '#2a7ac0', '#f2c230', '#2f7d4f'][i] + '"/>'; }).join('') + '<rect x="-12" y="-24" width="24" height="24" fill="#6b4a2b"/>'; },
   rancho: function () { return '<path d="M-90 0v-44M90 0v-44M-30 0v-44M30 0v-44" stroke="#6b4a2b" stroke-width="5"/><path d="M-104-42L0-80L104-42z" fill="#c9a45a"/><path d="M0-80L104-42l28-14L28-94z" fill="#a8843f"/>' + _barcoCanoa(-40, -6, 1.5) + _barcoCanoa(40, -6, 1.5, '#8a5a2a'); }
 };
 
@@ -3205,6 +3860,9 @@ PAGINAS.mapa = {
   html: function () {
     return '<div class="arq-vp" id="arqVp"><div class="arq-cam" id="arqCam"></div>' +
       '<div class="arq-hud"><button class="arq-b" id="arqSom" aria-label="Som">' + ic(ST.cfg.som ? 'som' : 'mudo') + '</button><button class="arq-b" id="arqMais" aria-label="Aproximar">' + ic('mais') + '</button><button class="arq-b" id="arqMenos" aria-label="Afastar">' + ic('menos') + '</button><button class="arq-b" id="arqEu" aria-label="Meu barco">' + ic('barco') + '</button></div>' +
+      '<button class="arq-b arq-tempo" id="arqTempo" aria-label="Tempo">' + ic('relogio') + '</button>' +
+      '<div class="arq-noite" id="arqNoite"></div><div class="arq-chuva" id="arqChuva"><i></i><i></i></div>' +
+      '<div class="arq-mini" id="arqMini"></div>' +
       '<div class="arq-info" id="arqInfo"></div></div>';
   },
   init: function (pg) { iniciarMapa(pg); }
@@ -3231,6 +3889,35 @@ function iniciarMapa(pg) {
   function centrar(x, y) { C.x = vw / 2 - x * C.s; C.y = vh / 2 - y * C.s; limites(); C.sujo = true; }
   function zoomEm(px, py, f) { var wx = (px - C.x) / C.s, wy = (py - C.y) / C.s; C.s *= f; limites(); C.x = px - wx * C.s; C.y = py - wy * C.s; limites(); C.sujo = true; }
   limites(); centrar(nosso.x, nosso.y - 200);
+
+  /* minimapa: ilhas, nosso barco e a área visível */
+  var MS = 120 / ARQ_W, mini = $('#arqMini', pg);
+  mini.innerHTML = '<svg width="120" height="' + Math.round(ARQ_H * MS) + '" viewBox="0 0 ' + ARQ_W + ' ' + ARQ_H + '"><rect width="' + ARQ_W + '" height="' + ARQ_H + '" fill="#1683a8"/><path d="M0 0H' + ARQ_W + 'V700H0Z" fill="#3f8a55"/>' +
+    mundo.ilhas.map(function (il) { return '<ellipse cx="' + il.I.x + '" cy="' + il.I.y + '" rx="' + il.I.r + '" ry="' + (il.I.r * .72) + '" fill="' + (ST.mapa.band[il.I.id] ? '#e7b23a' : ST.mapa.visit[il.I.id] ? '#9cc77a' : '#6fae5f') + '"/>'; }).join('') +
+    '<rect id="miniVis" fill="none" stroke="#fff" stroke-width="60"/><circle id="miniEu" r="120" fill="#d8402a" stroke="#fff" stroke-width="40"/></svg>';
+  var miniVis = $('#miniVis', mini), miniEu = $('#miniEu', mini), miniT = 0;
+  function atualizarMini() {
+    miniVis.setAttribute('x', (-C.x / C.s).toFixed(0)); miniVis.setAttribute('y', (-C.y / C.s).toFixed(0));
+    miniVis.setAttribute('width', (vw / C.s).toFixed(0)); miniVis.setAttribute('height', (vh / C.s).toFixed(0));
+    miniEu.setAttribute('cx', nosso.x.toFixed(0)); miniEu.setAttribute('cy', nosso.y.toFixed(0));
+  }
+  mini.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+  mini.addEventListener('click', function (e) { var r = mini.getBoundingClientRect(); seguir = false; centrar((e.clientX - r.left) / MS, (e.clientY - r.top) / MS); });
+
+  /* dia, noite e chuva (camadas leves por cima do mapa) */
+  var modos = ['auto', 'dia', 'noite', 'chuva'], modo = ST.cfg.tempoMapa || 'auto';
+  if (modo === 'auto' && Math.random() < .2) modo = 'chuva-auto';
+  function aplicarTempo() {
+    var hr = new Date().getHours(), noite = modo === 'noite' || ((modo === 'auto' || modo === 'chuva-auto') && (hr >= 18 || hr < 6));
+    $('#arqNoite', pg).classList.toggle('on', noite);
+    $('#arqChuva', pg).classList.toggle('on', modo === 'chuva' || modo === 'chuva-auto');
+  }
+  $('#arqTempo', pg).onclick = function () {
+    var i = modos.indexOf(modo === 'chuva-auto' ? 'auto' : modo); modo = modos[(i + 1) % modos.length];
+    ST.cfg.tempoMapa = modo; salvar('cfg'); aplicarTempo();
+    toast({ auto: 'Tempo: automático (pelo relógio)', dia: 'Tempo: dia', noite: 'Tempo: noite', chuva: 'Tempo: chuva ("Ubachuva")' }[modo]);
+  };
+  aplicarTempo();
 
   /* toque, arrasto e pinça */
   var ptrs = {}, arrastou = false, ini = null, pinca = null, seguir = true;
@@ -3331,7 +4018,7 @@ function iniciarMapa(pg) {
     var D = CONTEUDOS[p.pg], dest = p.pg;
     var h = '<div style="background:var(--mar-c);border-radius:16px;display:grid;place-items:center;height:170px;margin-bottom:10px"><svg viewBox="' + M2(p.t) + '" height="160" width="220">' + PREDIOS[p.t]() + '</svg></div>' +
       '<h2>' + esc(p.n) + '</h2><p class="mut"><b>Inspirado em:</b> ' + esc(p.insp) + '</p>' +
-      (D ? '<p>' + esc(D.intro || '') + '</p>' : '<p>' + (p.pg === 'torre' ? 'Construa torres de memória com datas, praias e comunidades.' : p.pg === 'quiz' ? 'Teste seus conhecimentos em três modos de quiz.' : '') + '</p>') +
+      (D ? '<p>' + esc(D.intro || '') + '</p>' : '<p>' + (p.pg === 'torre' ? 'Construa torres de memória com datas, praias e comunidades.' : p.pg === 'quiz' ? 'Teste seus conhecimentos em três modos de quiz.' : p.pg === 'glossario' ? 'Todos os termos do app, com busca.' : '') + '</p>') +
       (ST.mapa.ilha === id ? '<button class="btn bloco" id="prAbrir">' + ic('livro') + (D ? 'Abrir a página' : 'Jogar') + '</button>' : '<div class="destaque">Navegue até ' + esc(il.I.n) + ' para entrar neste lugar.</div><button class="btn bloco ouro" id="prNav">' + ic('barco') + 'Navegar até lá</button>');
     abrirSheet(h);
     var a = $('#prAbrir'); if (a) a.onclick = function () { ST.vistos['pr:' + id + ':' + k] = 1; salvar('vistos'); fecharSheet(); ir(dest, null, true); };
@@ -3344,7 +4031,7 @@ function iniciarMapa(pg) {
     var c = abrirSheet('<h2>' + ic('bandeira') + ' Teste da ilha</h2><p class="mut">Acerte 2 de 3 para hastear a bandeira dourada em ' + esc(il.I.n) + '.</p><div id="tiQ"></div>');
     rodarQuiz($('#tiQ', c), {
       qs: qs, modo: 'ilha', fim: function (a) {
-        if (a >= 2) { var nova = !ST.mapa.band[id]; ST.mapa.band[id] = 1; salvar('mapa'); if (nova) ganharMoedas(15); $('.arq-sobre', cam).outerHTML = desenharSobre(mundo); return '🚩 Bandeira dourada conquistada!' + (nova ? ' +15 moedas.' : ''); }
+        if (a >= 2) { var nova = !ST.mapa.band[id]; ST.mapa.band[id] = 1; salvar('mapa'); if (nova) { ganharMoedas(15); setTimeout(function () { celebrar('🚩', 'Bandeira dourada!'); }, 300); } $('.arq-sobre', cam).outerHTML = desenharSobre(mundo); return '🚩 Bandeira dourada conquistada!' + (nova ? ' +15 moedas.' : ''); }
         return 'Quase! Estude os lugares desta ilha e tente de novo.';
       }
     });
@@ -3357,7 +4044,7 @@ function iniciarMapa(pg) {
           (usa ? '<span class="chip verde">em uso</span>' : tem ? '<button class="btn sec2" data-usar="' + k + '" style="min-height:44px;padding:0 12px">Usar</button>' : '<button class="btn ouro" data-comprar="' + k + '" style="min-height:44px;padding:0 12px"' + (ST.moedas < B.preco ? ' disabled' : '') + '><span class="moeda"></span>' + B.preco + '</button>') + '</div>';
       }).join('') + '</div>';
     abrirSheet(h);
-    $$('[data-comprar]').forEach(function (b) { b.onclick = function () { var k = b.getAttribute('data-comprar'); if (ST.moedas < BARCOS[k].preco) return; ganharMoedas(-BARCOS[k].preco); ST.mapa.barcos[k] = 1; ST.mapa.barco = k; salvar('mapa'); trocarBarco(); SOM.moeda(); checarConq(); estaleiro(); }; });
+    $$('[data-comprar]').forEach(function (b) { b.onclick = function () { var k = b.getAttribute('data-comprar'); if (ST.moedas < BARCOS[k].preco) return; ganharMoedas(-BARCOS[k].preco); ST.mapa.barcos[k] = 1; ST.mapa.barco = k; salvar('mapa'); trocarBarco(); SOM.moeda(); checarConq(); estaleiro(); celebrar('⛵', 'Novo barco: ' + BARCOS[k].n); }; });
     $$('[data-usar]').forEach(function (b) { b.onclick = function () { ST.mapa.barco = b.getAttribute('data-usar'); salvar('mapa'); trocarBarco(); estaleiro(); }; });
   }
   function trocarBarco() { nosso.el.querySelector('svg').innerHTML = '<g transform="scale(3)">' + BARCOS[ST.mapa.barco].s + '</g><path d="M-80 30q40 10 80 0t80 0" stroke="#fff" stroke-width="5" fill="none" opacity=".6"/>'; }
@@ -3379,7 +4066,8 @@ function iniciarMapa(pg) {
       if (seguir) { centrar(nosso.x, nosso.y); }
     }
     mostrar(nosso, nosso.x, nosso.y + Math.sin(s * 2.2) * 5, ' scaleX(' + nosso.vx + ')');
-    if (C.sujo) { cam.style.transform = 'translate3d(' + C.x.toFixed(1) + 'px,' + C.y.toFixed(1) + 'px,0) scale(' + C.s.toFixed(4) + ')'; C.sujo = false; }
+    if (C.sujo) { cam.style.transform = 'translate3d(' + C.x.toFixed(1) + 'px,' + C.y.toFixed(1) + 'px,0) scale(' + C.s.toFixed(4) + ')'; C.sujo = false; atualizarMini(); }
+    else if (viagem && t - miniT > 250) { miniT = t; atualizarMini(); }
     requestAnimationFrame(quadro);
   }
   requestAnimationFrame(quadro);
@@ -3402,7 +4090,7 @@ function previaMapa() {
 var PILHA = [];
 var PAG_ATUAL = ['inicio', null];
 var ABAS = [['inicio', 'Início', 'casa'], ['estudar', 'Estudar', 'livro'], ['mapa', 'Mapa', 'ancora'], ['jogos', 'Jogos', 'jogo'], ['progresso', 'Progresso', 'grafico']];
-var ABA_DE = { inicio: 'inicio', estudar: 'estudar', categoria: 'estudar', linha: 'estudar', revisao: 'estudar', desafio: 'jogos', roteiro: 'estudar', mapa: 'mapa', jogos: 'jogos', quiz: 'jogos', jogo: 'jogos', torre: 'jogos', progresso: 'progresso', creditos: 'progresso', config: 'progresso' };
+var ABA_DE = { inicio: 'inicio', estudar: 'estudar', trilhas: 'estudar', glossario: 'estudar', categoria: 'estudar', linha: 'estudar', revisao: 'estudar', desafio: 'jogos', roteiro: 'estudar', mapa: 'mapa', jogos: 'jogos', quiz: 'jogos', jogo: 'jogos', torre: 'jogos', progresso: 'progresso', creditos: 'progresso', config: 'progresso' };
 
 function valor(v, arg) { return typeof v === 'function' ? v(arg) : (v || ''); }
 function ir(id, arg, empilhar) {
@@ -3416,7 +4104,8 @@ function ir(id, arg, empilhar) {
   if (arg != null) { ST.vistos[id + ':' + arg] = 1; salvar('vistos'); }
   var pg = $('#pg');
   pg.className = 'pg' + (P.cheio ? ' cheio' : '');
-  pg.innerHTML = '<div class="pg-in">' + P.html(arg) + '</div>';
+  pg.style.zoom = P.cheio ? 1 : (ST.cfg.fonte || 1);
+  pg.innerHTML = '<div class="pg-in' + (VOLTANDO ? ' volta' : '') + '">' + P.html(arg) + '</div>'; VOLTANDO = false;
   pg.scrollTop = 0;
   $('#tTit').textContent = valor(P.tit, arg); $('#tSub').textContent = valor(P.sub, arg);
   $('#bVoltar').classList.toggle('oculto', PILHA.length <= 1);
@@ -3438,12 +4127,12 @@ function ligarEventos(root) {
     ir(go, null, b.getAttribute('data-push') === '1');
   });
 }
-var _sairT = 0;
+var _sairT = 0, VOLTANDO = false;
 var App = {
   ir: ir,
   voltar: function () {
     if (sheetAberta()) { fecharSheet(); return; }
-    if (PILHA.length > 1) { PILHA.pop(); var t = PILHA[PILHA.length - 1]; ir(t[0], t[1], false); return; }
+    if (PILHA.length > 1) { PILHA.pop(); var t = PILHA[PILHA.length - 1]; VOLTANDO = true; ir(t[0], t[1], false); return; }
     if (PAG_ATUAL[0] !== 'inicio') { irAba('inicio'); return; }
     var p = ponte();
     if (p) { if (Date.now() - _sairT < 2000) p.sair(); else { _sairT = Date.now(); toast('Toque de novo em Voltar para sair'); } }
@@ -3545,7 +4234,8 @@ PAGINAS.config = {
     function seg(k, ops) { return '<div class="seg" data-k="' + k + '">' + ops.map(function (o) { return '<button data-v="' + o[0] + '" class="' + (String(c[k]) === String(o[0]) ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') + '</div>'; }
     return '<div class="card"><div class="cfg-l"><b>Tema</b>' + seg('tema', [['auto', 'Auto'], ['claro', 'Claro'], ['escuro', 'Escuro']]) + '</div>' +
       '<div class="cfg-l"><b>Velocidade da voz</b>' + seg('voz', [[0.8, 'Lenta'], [1, 'Normal'], [1.25, 'Rápida']]) + '</div>' +
-      '<div class="cfg-l" style="border:0"><b>Sons</b>' + seg('som', [[1, 'Ligado'], [0, 'Desligado']]) + '</div></div>' +
+      '<div class="cfg-l"><b>Sons</b>' + seg('som', [[1, 'Ligado'], [0, 'Desligado']]) + '</div>' +
+      '<div class="cfg-l" style="border:0"><b>Tamanho da letra</b>' + seg('fonte', [[0.9, 'A-'], [1, 'A'], [1.15, 'A+'], [1.3, 'A++']]) + '</div></div>' +
       '<button class="btn sec2 bloco" id="cfTeste">' + ic('ouvir') + 'Testar a voz</button><div style="height:24px"></div>' +
       '<button class="btn bloco" style="background:var(--erro)" id="cfApagar">' + ic('x') + 'Apagar todo o progresso</button>';
   },
@@ -3555,6 +4245,7 @@ PAGINAS.config = {
         b.onclick = function () {
           var k = s.getAttribute('data-k'), v = b.getAttribute('data-v'); ST.cfg[k] = k === 'tema' ? v : +v; salvar('cfg');
           $$('button', s).forEach(function (x) { x.classList.toggle('on', x === b); }); aplicarTema();
+          if (k === 'fonte') $('#pg').style.zoom = ST.cfg.fonte;
         };
       });
     });
@@ -3620,6 +4311,7 @@ function boasVindas() {
   $('#sheet').addEventListener('touchend', function (e) { if (sy != null && e.changedTouches[0].clientY - sy > 90) fecharSheet(); sy = null; }, { passive: true });
   ir('inicio', null, false);
   boasVindas();
+  setTimeout(function () { var s = $('#splash'); if (s) { s.classList.add('sai'); setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 500); } }, lsGet('semSplash', 0) ? 0 : 650);
 })();
 
 </script>

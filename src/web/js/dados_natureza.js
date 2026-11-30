@@ -12,6 +12,7 @@ paginaConteudo('n_mata', {
     ['p', 'A **Mata Atlântica** já cobriu boa parte do litoral brasileiro. Hoje restam poucos pedaços dela — e um dos maiores e mais bem conservados está justamente na **Serra do Mar**, entre São Paulo e Rio de Janeiro.'],
     ['p', 'A maior parte do território de Ubatuba está dentro do **Parque Estadual da Serra do Mar**. Na cidade fica o **Núcleo Picinguaba**, o único trecho do parque que vai do alto da serra até o mar.'],
     ['sec', 'Os ambientes, da serra ao mar'],
+    ['grafico', { tipo: 'serraMar' }],
     ['cards', [
       { t: 'Floresta da encosta', arte: 'mata', d: 'Árvores altas, cipós, bromélias e orquídeas. Muita chuva e neblina o ano todo.', tags: ['serra'] },
       { t: 'Restinga', arte: 'praia', d: 'Vegetação que cresce na areia, atrás das praias: arbustos, pitangueiras, araçás, bromélias de chão. Os caiçaras chamam a vegetação baixa da praia de **jundu**.', tags: ['planície'] },
@@ -41,14 +42,14 @@ paginaConteudo('n_bichos_mata', {
   simples: ['A **saíra-sete-cores** é uma ave pequena e muito colorida.', 'A **araponga** tem um canto que parece martelo.', 'O **bugio-ruivo** é um macaco que ronca alto.', 'Não alimente bichos silvestres e não prenda pássaros.'],
   blocos: [
     ['cards', [
-      { t: 'Saíra-sete-cores', sci: 'Tangara seledon', arte: 'saira', d: 'Pequena ave de muitas cores: cabeça verde, nuca laranja, barriga azul-turquesa. Vive em bandos e come frutinhas. É endêmica da Mata Atlântica.', tags: ['ave', 'endêmica'] },
+      { t: 'Saíra-sete-cores', sci: 'Tangara seledon', arte: 'saira', onde: 'Bordas de mata e árvores com frutinhas, como no Núcleo Picinguaba.', d: 'Pequena ave de muitas cores: cabeça verde, nuca laranja, barriga azul-turquesa. Vive em bandos e come frutinhas. É endêmica da Mata Atlântica.', tags: ['ave', 'endêmica'] },
       { t: 'Tucano-de-bico-verde', sci: 'Ramphastos dicolorus', arte: 'tucano', d: 'Tucano da Mata Atlântica, de peito amarelo e vermelho e bico verde-claro. Come frutas, como as da palmeira juçara, e espalha sementes.', tags: ['ave'] },
       { t: 'Araponga', sci: 'Procnias nudicollis', arte: 'araponga', d: 'O macho é todo branco e tem um canto metálico, como martelo batendo em bigorna — por isso também é chamada de "ferreiro". Ameaçada pela captura ilegal.', tags: ['ave', 'ameaçada'] },
       { t: 'Bugio-ruivo', sci: 'Alouatta guariba clamitans', arte: 'bugio', d: 'Macaco de pelo avermelhado famoso pelo ronco forte, ouvido de longe na mata. É muito sensível à febre amarela.', tags: ['mamífero', 'ameaçado'] },
       { t: 'Quati', sci: 'Nasua nasua', arte: 'quati', d: 'Focinho comprido e cauda listrada. Anda em grupos e come frutas, insetos e pequenos animais.', tags: ['mamífero'] },
       { t: 'Jaguatirica', sci: 'Leopardus pardalis', arte: 'jaguatirica', d: 'Felino de pintas escuras, caçador noturno. Precisa de mata contínua para sobreviver.', tags: ['mamífero', 'felino'] },
-      { t: 'Preguiça-comum', sci: 'Bradypus variegatus', arte: 'embauba', d: 'Vive no alto das árvores e come folhas, como as da embaúba. Desce ao chão mais ou menos uma vez por semana.', tags: ['mamífero'] },
-      { t: 'Jararaca', sci: 'Bothrops jararaca', arte: 'mata', d: 'Cobra peçonhenta comum na Mata Atlântica. Em caso de picada, procure atendimento: existe soro antiveneno.', tags: ['réptil', 'peçonhenta'] },
+      { t: 'Preguiça-comum', sci: 'Bradypus variegatus', arte: 'preguica', onde: 'Copas de embaúbas nas bordas da mata; olhe para o alto em trilhas.', d: 'Vive no alto das árvores e come folhas, como as da embaúba. Desce ao chão mais ou menos uma vez por semana.', tags: ['mamífero'] },
+      { t: 'Jararaca', sci: 'Bothrops jararaca', arte: 'jararaca', onde: 'Chão da mata e trilhas: use calçado fechado e olhe onde pisa.', d: 'Cobra peçonhenta comum na Mata Atlântica. Em caso de picada, procure atendimento: existe soro antiveneno.', tags: ['réptil', 'peçonhenta'] },
       { t: 'Sapinhos-pingo-de-ouro', sci: 'Brachycephalus', arte: 'sapo', d: 'Sapinhos alaranjados com cerca de 1 cm que vivem no chão úmido da mata da Serra do Mar.', tags: ['anfíbio'] }
     ]],
     ['destaque', 'Nunca dê comida a animais silvestres, como os quatis: isso faz mal a eles e os torna agressivos. E pássaro bonito é pássaro livre — capturar aves é crime pela Lei de Crimes Ambientais (Lei nº 9.605/1998).'],
@@ -77,16 +78,17 @@ paginaConteudo('n_bichos_mar', {
   simples: ['A **tartaruga-verde** vem a Ubatuba para comer algas.', 'O **boto-cinza** é um golfinho que vive perto da costa.', 'A **tainha** chega em cardumes no inverno.', 'O **mero**, um peixe gigante, é protegido por lei.'],
   blocos: [
     ['cards', [
-      { t: 'Tartaruga-verde', sci: 'Chelonia mydas', arte: 'tartaruga', d: 'A tartaruga mais vista em Ubatuba. Os jovens vêm comer algas nos costões e crescer — por isso o TAMAR tem base aqui.', tags: ['réptil', 'TAMAR'], link: 'h_hoje' },
+      { t: 'Tartaruga-verde', sci: 'Chelonia mydas', arte: 'tartaruga', onde: 'Costões rochosos e o centro de visitantes do TAMAR, no Itaguá.', d: 'A tartaruga mais vista em Ubatuba. Os jovens vêm comer algas nos costões e crescer — por isso o TAMAR tem base aqui.', tags: ['réptil', 'TAMAR'], link: 'h_hoje' },
       { t: 'Boto-cinza', sci: 'Sotalia guianensis', arte: 'boto', d: 'Golfinho pequeno e cinzento que vive perto da costa. Estudos do litoral norte registram a espécie de Ilhabela até Ubatuba.', tags: ['mamífero'] },
-      { t: 'Baleias', sci: 'Megaptera novaeangliae e outras', arte: 'baleia', d: 'A baleia-jubarte passa pelo litoral paulista em suas viagens. A baleia-de-bryde também aparece com frequência na costa de São Paulo.', tags: ['mamífero', 'migração'] },
+      { t: 'Baleia-jubarte', sci: 'Megaptera novaeangliae', arte: 'baleia', d: 'Passa pelo litoral paulista em suas viagens de migração, no inverno e na primavera.', tags: ['mamífero', 'migração'], link: 'n_aves_migracao' },
+      { t: 'Baleia-de-bryde', sci: 'Balaenoptera brydei', arte: 'bryde', d: 'Aparece com frequência na costa de São Paulo. Tem três cristas na cabeça.', tags: ['mamífero'] },
       { t: 'Gaivotão', sci: 'Larus dominicanus', arte: 'gaivota', d: 'A gaivota grande de costas escuras que acompanha os barcos de pesca.', tags: ['ave'] },
       { t: 'Fragata', sci: 'Fregata magnificens', arte: 'fragata', d: 'Ave de asas enormes e cauda em tesoura, por isso chamada de tesourão. Plana sem bater as asas.', tags: ['ave'] },
-      { t: 'Atobá-pardo', sci: 'Sula leucogaster', arte: 'gaivota', d: 'Ave marinha que mergulha de cabeça no mar para pegar peixes.', tags: ['ave'] },
+      { t: 'Atobá-pardo', sci: 'Sula leucogaster', arte: 'atoba', onde: 'Mergulhando perto de costões e ilhas.', d: 'Ave marinha que mergulha de cabeça no mar para pegar peixes.', tags: ['ave'] },
       { t: 'Tainha', sci: 'Mugil liza', arte: 'peixe', d: 'No outono e inverno, cardumes de tainha sobem a costa vindos do sul. É a estrela da Festa de São Pedro.', tags: ['peixe', 'pesca'], link: 'c_festas' },
-      { t: 'Mero', sci: 'Epinephelus itajara', arte: 'peixe', d: 'Um dos maiores peixes da costa brasileira: pode passar de 2 metros. Sua pesca é proibida no Brasil para evitar a extinção.', tags: ['peixe', 'ameaçado'] },
+      { t: 'Mero', sci: 'Epinephelus itajara', arte: 'mero', onde: 'Em mergulhos em parcéis e naufrágios; nunca pesque.', d: 'Um dos maiores peixes da costa brasileira: pode passar de 2 metros. Sua pesca é proibida no Brasil para evitar a extinção.', tags: ['peixe', 'ameaçado'] },
       { t: 'Camarão-sete-barbas', sci: 'Xiphopenaeus kroyeri', arte: 'camarao', d: 'Um dos principais alvos da pesca em Ubatuba. Tem época de defeso, quando a pesca é proibida para ele se reproduzir.', tags: ['crustáceo', 'pesca'] },
-      { t: 'Cavalo-marinho', sci: 'Hippocampus reidi', arte: 'cavalo', d: 'Peixe que nada em pé. Quem carrega os filhotes é o macho. Está ameaçado.', tags: ['peixe', 'ameaçado'] },
+      { t: 'Cavalo-marinho', sci: 'Hippocampus reidi', arte: 'cavalo', onde: 'No Aquário de Ubatuba; na natureza, em águas calmas e estuários.', d: 'Peixe que nada em pé. Quem carrega os filhotes é o macho. Está ameaçado.', tags: ['peixe', 'ameaçado'] },
       { t: 'Guaiamum', sci: 'Cardisoma guanhumi', arte: 'caranguejo', d: 'Caranguejo azulado do mangue e da restinga. Está ameaçado de extinção.', tags: ['crustáceo', 'ameaçado'] }
     ]],
     ['termos', [['Defeso', 'Período em que a pesca de uma espécie é proibida para ela se reproduzir.'], ['Estuário', 'Lugar onde o rio encontra o mar.'], ['Área de alimentação', 'Lugar onde os animais vêm comer e crescer, mas não se reproduzem.']]]
@@ -144,11 +146,12 @@ paginaConteudo('n_plantas', {
 });
 
 paginaConteudo('n_ameacas', {
-  cat: 'natureza', tit: 'Ameaças à natureza', sub: 'Coral-sol, lixo no mar, tráfico de aves e palmito ilegal', arte: 'fundo',
+  cat: 'natureza', tit: 'Ameaças à natureza', sub: 'Coral-sol, lixo no mar, tráfico de aves e palmito ilegal', arte: 'coralSol',
   intro: 'A natureza de Ubatuba é rica, mas sofre ameaças. Conhecê-las é o primeiro passo para proteger a mata e o mar.',
   simples: ['O **coral-sol** é um coral invasor que toma o lugar das espécies daqui.', 'O **lixo plástico** machuca tartarugas e aves.', 'Prender **pássaros** silvestres é crime.', 'Cortar **palmito-juçara** ilegal mata a palmeira.'],
   blocos: [
     ['sec', 'Coral-sol: o invasor'],
+    ['cards', [{ t: 'Coral-sol', sci: 'Tubastraea spp.', arte: 'coralSol', d: 'Pólipos laranja-vivos que formam tapetes sobre as pedras.', tags: ['invasor'] }]],
     ['p', 'O **coral-sol** (gênero _Tubastraea_) é um coral de cor laranja-viva originário do **Oceano Indo-Pacífico**. No Brasil há duas espécies invasoras, que chegaram presas em plataformas e navios. Já foram registradas em mais de **3 mil km** da costa, de Santa Catarina ao Ceará.'],
     ['p', 'Ele cresce rápido e ocupa o espaço de corais, algas e esponjas nativos. Pesquisadores consideram a **erradicação impossível** no litoral norte paulista: o caminho é o **manejo contínuo**, com remoção manual usando marreta e talhadeira e testes com novos métodos.'],
     ['sec', 'Outras ameaças'],
@@ -240,6 +243,7 @@ paginaConteudo('g_praias', {
   blocos: [
     ['p', 'A costa de Ubatuba é cheia de **enseadas**, pontas e costões. Por isso há tantas praias: algumas enormes, outras escondidas, que só se alcançam por trilha ou de barco.'],
     ['p', 'A Prefeitura e o Projeto TAMAR citam **102 praias**. Reportagens falam em 80 a 106 km de litoral, conforme o jeito de medir [[div]]. Guias turísticos chegam a listar 92 praias com nome.'],
+    ['grafico', { tipo: 'praias' }],
     ['sec', 'Principais praias, de norte a sul'],
     ['tabela', { cab: ['Praia', 'Região', 'Destaque'], lin: PRAIAS_NS }],
     ['destaque', 'Entre essas praias existem dezenas de outras. A ordem segue guias de praias "em ordem geográfica". Atenção: a **Tabatinga** é dividida com **Caraguatatuba** — a última praia inteiramente de Ubatuba no sul é a **Galhetas**.'],
@@ -274,6 +278,8 @@ paginaConteudo('g_numeros', {
       ['PIB per capita', 'R$ 37.716,51', '2023'],
       ['Gentílico', 'ubatubano(a)', '—']
     ] }],
+    ['grafico', { tipo: 'linha', titulo: 'População de Ubatuba nos censos', marco: [1972, 'Rio–Santos'], fonte: 'IBGE (2010 e 2022); CityPopulation e World Population Review, com base no IBGE (1970, 1991 e 2000). O Censo de 1980 não foi localizado.', dados: [[1970, 15203, '15 mil'], [1991, 47398, '47 mil'], [2000, 66861, '67 mil'], [2010, 78801, '79 mil'], [2022, 92981, '93 mil']] }],
+    ['p', 'Em 52 anos, a população ficou cerca de **seis vezes maior** — o crescimento acelerou depois da abertura da Rio–Santos.'],
     ['p', 'O **IDHM** (Índice de Desenvolvimento Humano Municipal) junta renda, educação e saúde num número de 0 a 1. O último cálculo para os municípios usa o Censo de **2010**, por isso pode estar desatualizado.'],
     ['p', 'A economia de Ubatuba depende muito do **turismo** e dos serviços. A maior fonte de receita própria da Prefeitura é o **IPTU**, o imposto sobre casas e terrenos — reflexo das muitas casas de veraneio.'],
     ['destaque', 'Na temporada de verão, a população flutuante (turistas e donos de casas de veraneio) faz a cidade ficar muitas vezes maior, o que pressiona água, esgoto, lixo e trânsito.'],
@@ -309,10 +315,11 @@ paginaConteudo('g_ilhas_clima', {
     ['p', 'A linha imaginária do **Trópico de Capricórnio**, a cerca de **23° 26′ de latitude sul**, passa por Ubatuba. No solstício de verão, perto de 21 de dezembro, o Sol do meio-dia fica exatamente a pino sobre essa linha.'],
     ['sec', '"Ubachuva"'],
     ['p', 'O apelido **"Ubachuva"** é brincadeira com a quantidade de chuva. O ar quente e úmido do oceano bate na **Serra do Mar**, sobe, esfria e forma nuvens — é a chamada **chuva orográfica**.'],
+    ['grafico', { tipo: 'barras', titulo: 'Chuva média por mês em Ubatuba (mm)', unidade: 'mm', destaque: 0, fonte: 'Climatempo — climatologia de 30 anos; total ≈ 1.811 mm. Climate-data.org traz valores quase iguais.', dados: [['jan', 208], ['fev', 143], ['mar', 194], ['abr', 143], ['mai', 132], ['jun', 104], ['jul', 120], ['ago', 100], ['set', 155], ['out', 169], ['nov', 179], ['dez', 164]] }],
     ['tabela', { cab: ['Dado de chuva', 'Valor', 'Fonte'], lin: [
       ['Média anual', '1.818 mm', 'Plano de Adaptação da Prefeitura'],
       ['Época mais chuvosa', 'verão (dezembro a março)', 'Prefeitura e guias de clima'],
-      ['Chuva média em junho', 'cerca de 104 mm', 'Climatempo (reanálise ERA5)'],
+      ['Mês mais chuvoso / mais seco', 'janeiro (208 mm) / agosto (100 mm)', 'Climatempo'],
       ['Tipo de clima', 'tropical, sem estação seca', 'Cepagri/Unicamp']
     ] }],
     ['p', 'Algumas reportagens dizem que chove mais de 2.500 mm por ano em Ubatuba [[div]], mas esse número não aparece em fonte oficial. O app usa a média da Prefeitura.'],

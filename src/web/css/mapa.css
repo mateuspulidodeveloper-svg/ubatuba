@@ -12,3 +12,13 @@
 .arq-info{position:absolute;left:12px;bottom:12px;right:72px;background:rgba(10,40,50,.82);color:#fff;font-size:13px;font-weight:600;border-radius:12px;padding:8px 12px;opacity:0;transition:opacity .2s;pointer-events:none}
 .arq-info.on{opacity:1}
 .hero .arq-prev{position:absolute;max-width:none;pointer-events:none}
+.arq-tempo{position:absolute;right:10px;top:234px;z-index:3}
+.arq-noite{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(10,20,60,.25),rgba(5,10,40,.55));opacity:0;transition:opacity .8s;pointer-events:none;z-index:2}
+.arq-noite.on{opacity:1}
+.arq-chuva{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .8s;z-index:2}
+.arq-chuva.on{opacity:1}
+.arq-chuva i{position:absolute;left:-10%;top:-100%;width:120%;height:200%;background:repeating-linear-gradient(100deg,transparent 0 22px,rgba(220,235,245,.35) 22px 23px,transparent 23px 44px);will-change:transform;animation:chove .6s linear infinite}
+.arq-chuva i+i{background:repeating-linear-gradient(104deg,transparent 0 37px,rgba(220,235,245,.25) 37px 38px,transparent 38px 70px);animation-duration:.9s}
+@keyframes chove{from{transform:translate3d(0,0,0)}to{transform:translate3d(-8%,50%,0)}}
+.arq-chuva.on~.arq-info{background:rgba(30,40,60,.85)}
+.arq-mini{position:absolute;left:10px;top:10px;z-index:3;border-radius:10px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.3);border:2px solid rgba(255,255,255,.9);cursor:pointer;line-height:0}

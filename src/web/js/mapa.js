@@ -13,14 +13,18 @@ var ILHAS = [
     pr: [['oca', 'Oca tupinambá', 'h_origens', 'Casas coletivas dos Tupinambá descritas no séc. XVI'], ['cruz', 'Cruz de Iperoig', 'h_iperoig', 'Paz de Iperoig (1563) e a praia do Cruzeiro'], ['estela', 'Marco de Hans Staden', 'h_staden', 'Relato de Hans Staden (Marburg, 1557)'], ['maloca', 'Grande casa tamoia', 'h_tamoios', 'Aldeias da Confederação dos Tamoios']] },
   { id: 'desafios', n: 'Ilha dos Desafios', tema: 'Torre da Memória, quiz e jogos', x: 2750, y: 2050, r: 400, cor: '#9cc77a',
     pr: [['torreJ', 'Torre da Memória', 'torre', 'Jogo de memorizar sequências'], ['arena', 'Arena do Quiz', 'quiz', 'Quiz com três modos'], ['coreto', 'Coreto dos Dois Lados', 'p_debates', 'Coretos das praças, lugar de conversa e debate']] },
-  { id: 'cafe', n: 'Baía do Café', tema: 'O porto, as tropas e o trem', x: 4350, y: 1950, r: 520, cor: '#a3c16a',
-    pr: [['armazem', 'Armazém do porto', 'h_cafe', 'Armazéns do porto do café (séc. XIX)'], ['estacao', 'Estação de trem', 'h_isolamento', 'Ferrovias Santos–Jundiaí (1867) e Dom Pedro II (1875)'], ['placa', 'Marco da Rio–Santos', 'h_estradas', 'Rodovia BR-101, aberta nos anos 1970']] },
+  { id: 'cafe', n: 'Baía do Café', tema: 'O porto, as tropas e o trem', x: 4300, y: 2000, r: 590, cor: '#a3c16a',
+    pr: [['ruinaEngenho', 'Ruínas da Lagoinha', 'h_escravidao', 'Engenho da Fazenda Bom Retiro, na Praia da Lagoinha (tombado em 1985)'], ['armazem', 'Armazém do porto', 'h_cafe', 'Armazéns do porto do café (séc. XIX)'], ['estacao', 'Estação de trem', 'h_isolamento', 'Ferrovias Santos–Jundiaí (1867) e Dom Pedro II (1875)'], ['placa', 'Marco da Rio–Santos', 'h_estradas', 'Rodovia BR-101, aberta nos anos 1970']] },
   { id: 'anchieta', n: 'Ilha Anchieta', tema: 'Presídio, parque e clima', x: 2350, y: 3250, r: 560, cor: '#6fae5f',
     pr: [['ruina', 'Ruínas do presídio', 'h_ilha_anchieta', 'Instituto Correcional da Ilha Anchieta (rebelião de 1952)'], ['tempo', 'Estação do tempo', 'g_ilhas_clima', 'Trópico de Capricórnio e as chuvas da serra'], ['quiosque', 'Quiosque das praias', 'g_praias', 'As 102 praias de Ubatuba']] },
   { id: 'verde', n: 'Ilha Verde', tema: 'Mata Atlântica, bichos e TAMAR', x: 850, y: 3450, r: 540, cor: '#5fa36a',
     pr: [['tamar', 'Base do TAMAR', 'h_hoje', 'Base do Projeto TAMAR em Ubatuba (desde 1991)'], ['aquario', 'Aquário', 'n_bichos_mar', 'Aquário de Ubatuba'], ['centroVis', 'Centro de visitantes', 'n_mata', 'Núcleo Picinguaba do Parque Estadual da Serra do Mar'], ['viveiro', 'Viveiro de mudas', 'n_plantas', 'Viveiros de mudas nativas da Mata Atlântica'], ['mirante', 'Mirante das aves', 'n_bichos_mata', 'Observação de aves na Serra do Mar']] },
   { id: 'cultura', n: 'Ilha da Cultura', tema: 'Festas, fandango e os Guarani', x: 3900, y: 3600, r: 500, cor: '#94c26f',
     pr: [['palco', 'Palco do fandango', 'c_festas', 'Bailes de fandango e ciranda caiçara'], ['opy', 'Opy guarani', 'c_guarani', 'Casa de reza da TI Boa Vista do Sertão do Promirim'], ['capela', 'Capela de São Pedro', 'c_festas', 'Festa de São Pedro Pescador (29 de junho)']] },
+  { id: 'conservacao', n: 'Ilha da Conservação', tema: 'Ciência, resgate, manguezal e áreas protegidas', x: 5330, y: 1180, r: 410, cor: '#6fb07a',
+    pr: [['ioUsp', 'Base de pesquisa', 'h_ciencia', 'Base Clarimundo de Jesus, do Instituto Oceanográfico da USP'], ['resgate', 'Centro de resgate', 'n_aves_migracao', 'Resgate e reabilitação de animais marinhos (Instituto Argonauta)'], ['passarela', 'Passarela do mangue', 'n_manguezal', 'Manguezais dos rios de Ubatuba protegidos pela APA Marinha'], ['postoApa', 'Posto da APA Marinha', 'n_mar_protegido', 'Conselho Gestor da APA Marinha do Litoral Norte']] },
+  { id: 'cidadania', n: 'Praça da Cidadania', tema: 'Leis, participação e memória política', x: 600, y: 1180, r: 390, cor: '#a6c47a',
+    pr: [['paco', 'Paço da Nóbrega', 'p_leis', 'Paço da Nóbrega, antiga Câmara Municipal (a partir de 1864)'], ['auditorio', 'Auditório público', 'p_participar', 'Audiências públicas e conselhos municipais'], ['biblioteca', 'Biblioteca', 'glossario', 'Bibliotecas e o glossário do app']] },
   { id: 'picinguaba', n: 'Picinguaba', tema: 'Caiçaras e quilombos', x: 5300, y: 2950, r: 490, cor: '#7db766',
     pr: [['casaCaicara', 'Casa caiçara', 'c_caicara', 'Vila caiçara da Picinguaba'], ['casaFarinha', 'Casa de farinha', 'c_culinaria', 'Casas de farinha das comunidades tradicionais'], ['quilomboC', 'Casa quilombola', 'c_quilombos', 'Quilombos da Fazenda e do Cambury'], ['rancho', 'Rancho de canoas', 'c_pesca', 'Ranchos de canoa da pesca artesanal']] }
 ];
@@ -66,6 +70,14 @@ var PREDIOS = {
   casaCaicara: function () { return _bx(0, 0, 96, 48, 36, '#f6f2ea', '#dcd6c8') + _tel(0, -48, 96, 36, 30, '#b5532f', '#8e3f23') + '<rect x="-34" y="-36" width="18" height="36" fill="#2a7ac0"/>' + _jan(4, -36, 18, 16, '#2a7ac0') + _barcoCanoa(-10, 14, 1.3); },
   casaFarinha: function () { return '<path d="M-80 0v-56M80 0v-56M0 0v-56" stroke="#6b4a2b" stroke-width="6"/><path d="M-94-54L0-96L94-54z" fill="#c9a45a"/><path d="M0-96L94-54l26-13L26-109z" fill="#a8843f"/><ellipse cx="-30" cy="-14" rx="34" ry="12" fill="#5a4028"/><ellipse cx="-30" cy="-17" rx="28" ry="8" fill="#efe6cc"/><circle cx="46" cy="-24" r="22" fill="none" stroke="#7a5a3a" stroke-width="5"/><path d="M46-46v44M24-24h44" stroke="#7a5a3a" stroke-width="3"/>'; },
   quilomboC: function () { return _bx(0, 0, 100, 50, 38, '#b88a5a', '#9a7046') + '<g stroke="#8a6a3a" stroke-width="2"><path d="M-50-16h100M-50-32h100M-26-50v50M0-50v50M26-50v50"/></g><path d="M-62-50L0-98L62-50z" fill="#c9a45a"/><path d="M0-98L62-50l38-19L38-117z" fill="#a8843f"/><rect x="-12" y="-34" width="22" height="34" fill="#4a3420"/>'; },
+  ruinaEngenho: function () { return '<path d="M-90 0v-46l12-6 6 10 10-18 12 8v-10h30l8 12 10-16 14 8v-8h28l8 10v56z" fill="#c9bfa8"/><path d="M90 0l34-17v-34l-10 4-8-10-16 6v51z" fill="#aaa08a"/>' + [-70, -36, 0, 36].map(function (x) { return '<path d="M' + x + ' 0v-26a10 10 0 0120 0v26z" fill="#5a5040"/>'; }).join('') + '<rect x="96" y="-84" width="16" height="70" fill="#b8ae98"/><g fill="#4f9a62"><circle cx="-84" cy="-50" r="8"/><circle cx="60" cy="-44" r="7"/><circle cx="104" cy="-86" r="6"/></g>'; },
+  paco: function () { var h = _bx(0, 0, 150, 84, 46, '#f4ead2', '#d9cba8') + _tel(0, -84, 150, 46, 26, '#a85a3a', '#86452c'); for (var i = 0; i < 4; i++) h += _jan(-62 + i * 34, -76, 16, 24, '#2c6e86') + _jan(-62 + i * 34, -36, 16, 36, '#6b4a2b'); return h + '<path d="M-70-46h140" stroke="#6b4a2b" stroke-width="3"/><path d="M-68-46v8M-34-46v8M0-46v8M34-46v8M68-46v8" stroke="#6b4a2b" stroke-width="2"/>'; },
+  ioUsp: function () { return _bx(0, 0, 140, 54, 44, '#eef2f4', '#cfd8dc') + '<path d="M-70-54h140l44-22H-26z" fill="#9fb3c2"/>' + _jan(-56, -42, 22, 18, '#4fb3d1') + _jan(-20, -42, 22, 18, '#4fb3d1') + _jan(16, -42, 22, 18, '#4fb3d1') + '<path d="M40-54v-50" stroke="#777" stroke-width="3"/><path d="M28-104a12 12 0 0024 0z" fill="#d8402a"/><ellipse cx="-90" cy="-6" rx="26" ry="10" fill="#4fb3d1" stroke="#d8ccb2" stroke-width="3"/>'; },
+  resgate: function () { return _bx(0, 0, 130, 54, 40, '#ffffff', '#dfe5e8') + _tel(0, -54, 130, 40, 24, '#2f7d4f', '#1f5a39') + '<rect x="-14" y="-46" width="28" height="28" rx="4" fill="#d8402a"/><path d="M0-42v20M-10-32h20" stroke="#fff" stroke-width="5"/><g transform="translate(-86 -6)"><ellipse cx="0" cy="0" rx="10" ry="14" fill="#1d2329"/><ellipse cx="0" cy="3" rx="6" ry="9" fill="#f6f6f2"/><circle cx="0" cy="-14" r="6" fill="#1d2329"/></g>'; },
+  postoApa: function () { return _bx(0, 0, 90, 48, 34, '#f6efe0', '#dcd2bb') + _tel(0, -48, 90, 34, 22, '#0b5f7a', '#084659') + '<path d="M60 0v-110" stroke="#777" stroke-width="3"/><path d="M60-110h34l-8 9 8 9H60z" fill="#2fb6a3"/>' + _jan(-30, -38, 18, 16, '#4fb3d1') + '<rect x="6" y="-34" width="16" height="34" fill="#6b4a2b"/>'; },
+  passarela: function () { var h = '<path d="M-110 0h220" stroke="#8a6a4a" stroke-width="14"/><path d="M-110 -10h220" stroke="#6b4a2b" stroke-width="3"/>'; for (var i = 0; i < 6; i++) { var x = -100 + i * 40; h += '<path d="M' + x + ' 6v18" stroke="#5a4028" stroke-width="5"/>'; } for (var j = 0; j < 3; j++) { var c = -70 + j * 70; h += '<g stroke="#5e4630" stroke-width="3" fill="none"><path d="M' + c + ' -16v-14M' + c + ' -16q-10 4-14 14M' + c + ' -16q10 4 14 14"/></g><ellipse cx="' + c + '" cy="-40" rx="24" ry="14" fill="#2f7d4f"/>'; } return h; },
+  auditorio: function () { return _bx(0, 0, 150, 60, 44, '#efe3c8', '#d5c6a6') + '<path d="M-82-60q82-50 164 0z" fill="#b5532f"/><path d="M82-60l44-22q-30-24-62-28z" fill="#8e3f23"/>' + [-50, -16, 18, 52].map(function (x) { return '<rect x="' + (x - 4) + '" y="-56" width="8" height="56" fill="#f7f1e2"/>'; }).join('') + '<rect x="-14" y="-30" width="28" height="30" fill="#6b4a2b"/>'; },
+  biblioteca: function () { return _bx(0, 0, 120, 64, 40, '#f2ece0', '#d8ccb2') + '<path d="M-66-64L0-96L66-64z" fill="#7b3fa0"/><path d="M0-96L66-64l40-20L40-116z" fill="#5c2f78"/>' + [-40, -12, 16, 44].map(function (x, i) { return '<rect x="' + (x - 8) + '" y="-50" width="16" height="22" fill="' + ['#d8402a', '#2a7ac0', '#f2c230', '#2f7d4f'][i] + '"/>'; }).join('') + '<rect x="-12" y="-24" width="24" height="24" fill="#6b4a2b"/>'; },
   rancho: function () { return '<path d="M-90 0v-44M90 0v-44M-30 0v-44M30 0v-44" stroke="#6b4a2b" stroke-width="5"/><path d="M-104-42L0-80L104-42z" fill="#c9a45a"/><path d="M0-80L104-42l28-14L28-94z" fill="#a8843f"/>' + _barcoCanoa(-40, -6, 1.5) + _barcoCanoa(40, -6, 1.5, '#8a5a2a'); }
 };
 
@@ -387,6 +399,9 @@ PAGINAS.mapa = {
   html: function () {
     return '<div class="arq-vp" id="arqVp"><div class="arq-cam" id="arqCam"></div>' +
       '<div class="arq-hud"><button class="arq-b" id="arqSom" aria-label="Som">' + ic(ST.cfg.som ? 'som' : 'mudo') + '</button><button class="arq-b" id="arqMais" aria-label="Aproximar">' + ic('mais') + '</button><button class="arq-b" id="arqMenos" aria-label="Afastar">' + ic('menos') + '</button><button class="arq-b" id="arqEu" aria-label="Meu barco">' + ic('barco') + '</button></div>' +
+      '<button class="arq-b arq-tempo" id="arqTempo" aria-label="Tempo">' + ic('relogio') + '</button>' +
+      '<div class="arq-noite" id="arqNoite"></div><div class="arq-chuva" id="arqChuva"><i></i><i></i></div>' +
+      '<div class="arq-mini" id="arqMini"></div>' +
       '<div class="arq-info" id="arqInfo"></div></div>';
   },
   init: function (pg) { iniciarMapa(pg); }
@@ -413,6 +428,35 @@ function iniciarMapa(pg) {
   function centrar(x, y) { C.x = vw / 2 - x * C.s; C.y = vh / 2 - y * C.s; limites(); C.sujo = true; }
   function zoomEm(px, py, f) { var wx = (px - C.x) / C.s, wy = (py - C.y) / C.s; C.s *= f; limites(); C.x = px - wx * C.s; C.y = py - wy * C.s; limites(); C.sujo = true; }
   limites(); centrar(nosso.x, nosso.y - 200);
+
+  /* minimapa: ilhas, nosso barco e a área visível */
+  var MS = 120 / ARQ_W, mini = $('#arqMini', pg);
+  mini.innerHTML = '<svg width="120" height="' + Math.round(ARQ_H * MS) + '" viewBox="0 0 ' + ARQ_W + ' ' + ARQ_H + '"><rect width="' + ARQ_W + '" height="' + ARQ_H + '" fill="#1683a8"/><path d="M0 0H' + ARQ_W + 'V700H0Z" fill="#3f8a55"/>' +
+    mundo.ilhas.map(function (il) { return '<ellipse cx="' + il.I.x + '" cy="' + il.I.y + '" rx="' + il.I.r + '" ry="' + (il.I.r * .72) + '" fill="' + (ST.mapa.band[il.I.id] ? '#e7b23a' : ST.mapa.visit[il.I.id] ? '#9cc77a' : '#6fae5f') + '"/>'; }).join('') +
+    '<rect id="miniVis" fill="none" stroke="#fff" stroke-width="60"/><circle id="miniEu" r="120" fill="#d8402a" stroke="#fff" stroke-width="40"/></svg>';
+  var miniVis = $('#miniVis', mini), miniEu = $('#miniEu', mini), miniT = 0;
+  function atualizarMini() {
+    miniVis.setAttribute('x', (-C.x / C.s).toFixed(0)); miniVis.setAttribute('y', (-C.y / C.s).toFixed(0));
+    miniVis.setAttribute('width', (vw / C.s).toFixed(0)); miniVis.setAttribute('height', (vh / C.s).toFixed(0));
+    miniEu.setAttribute('cx', nosso.x.toFixed(0)); miniEu.setAttribute('cy', nosso.y.toFixed(0));
+  }
+  mini.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+  mini.addEventListener('click', function (e) { var r = mini.getBoundingClientRect(); seguir = false; centrar((e.clientX - r.left) / MS, (e.clientY - r.top) / MS); });
+
+  /* dia, noite e chuva (camadas leves por cima do mapa) */
+  var modos = ['auto', 'dia', 'noite', 'chuva'], modo = ST.cfg.tempoMapa || 'auto';
+  if (modo === 'auto' && Math.random() < .2) modo = 'chuva-auto';
+  function aplicarTempo() {
+    var hr = new Date().getHours(), noite = modo === 'noite' || ((modo === 'auto' || modo === 'chuva-auto') && (hr >= 18 || hr < 6));
+    $('#arqNoite', pg).classList.toggle('on', noite);
+    $('#arqChuva', pg).classList.toggle('on', modo === 'chuva' || modo === 'chuva-auto');
+  }
+  $('#arqTempo', pg).onclick = function () {
+    var i = modos.indexOf(modo === 'chuva-auto' ? 'auto' : modo); modo = modos[(i + 1) % modos.length];
+    ST.cfg.tempoMapa = modo; salvar('cfg'); aplicarTempo();
+    toast({ auto: 'Tempo: automático (pelo relógio)', dia: 'Tempo: dia', noite: 'Tempo: noite', chuva: 'Tempo: chuva ("Ubachuva")' }[modo]);
+  };
+  aplicarTempo();
 
   /* toque, arrasto e pinça */
   var ptrs = {}, arrastou = false, ini = null, pinca = null, seguir = true;
@@ -513,7 +557,7 @@ function iniciarMapa(pg) {
     var D = CONTEUDOS[p.pg], dest = p.pg;
     var h = '<div style="background:var(--mar-c);border-radius:16px;display:grid;place-items:center;height:170px;margin-bottom:10px"><svg viewBox="' + M2(p.t) + '" height="160" width="220">' + PREDIOS[p.t]() + '</svg></div>' +
       '<h2>' + esc(p.n) + '</h2><p class="mut"><b>Inspirado em:</b> ' + esc(p.insp) + '</p>' +
-      (D ? '<p>' + esc(D.intro || '') + '</p>' : '<p>' + (p.pg === 'torre' ? 'Construa torres de memória com datas, praias e comunidades.' : p.pg === 'quiz' ? 'Teste seus conhecimentos em três modos de quiz.' : '') + '</p>') +
+      (D ? '<p>' + esc(D.intro || '') + '</p>' : '<p>' + (p.pg === 'torre' ? 'Construa torres de memória com datas, praias e comunidades.' : p.pg === 'quiz' ? 'Teste seus conhecimentos em três modos de quiz.' : p.pg === 'glossario' ? 'Todos os termos do app, com busca.' : '') + '</p>') +
       (ST.mapa.ilha === id ? '<button class="btn bloco" id="prAbrir">' + ic('livro') + (D ? 'Abrir a página' : 'Jogar') + '</button>' : '<div class="destaque">Navegue até ' + esc(il.I.n) + ' para entrar neste lugar.</div><button class="btn bloco ouro" id="prNav">' + ic('barco') + 'Navegar até lá</button>');
     abrirSheet(h);
     var a = $('#prAbrir'); if (a) a.onclick = function () { ST.vistos['pr:' + id + ':' + k] = 1; salvar('vistos'); fecharSheet(); ir(dest, null, true); };
@@ -526,7 +570,7 @@ function iniciarMapa(pg) {
     var c = abrirSheet('<h2>' + ic('bandeira') + ' Teste da ilha</h2><p class="mut">Acerte 2 de 3 para hastear a bandeira dourada em ' + esc(il.I.n) + '.</p><div id="tiQ"></div>');
     rodarQuiz($('#tiQ', c), {
       qs: qs, modo: 'ilha', fim: function (a) {
-        if (a >= 2) { var nova = !ST.mapa.band[id]; ST.mapa.band[id] = 1; salvar('mapa'); if (nova) ganharMoedas(15); $('.arq-sobre', cam).outerHTML = desenharSobre(mundo); return '🚩 Bandeira dourada conquistada!' + (nova ? ' +15 moedas.' : ''); }
+        if (a >= 2) { var nova = !ST.mapa.band[id]; ST.mapa.band[id] = 1; salvar('mapa'); if (nova) { ganharMoedas(15); setTimeout(function () { celebrar('🚩', 'Bandeira dourada!'); }, 300); } $('.arq-sobre', cam).outerHTML = desenharSobre(mundo); return '🚩 Bandeira dourada conquistada!' + (nova ? ' +15 moedas.' : ''); }
         return 'Quase! Estude os lugares desta ilha e tente de novo.';
       }
     });
@@ -539,7 +583,7 @@ function iniciarMapa(pg) {
           (usa ? '<span class="chip verde">em uso</span>' : tem ? '<button class="btn sec2" data-usar="' + k + '" style="min-height:44px;padding:0 12px">Usar</button>' : '<button class="btn ouro" data-comprar="' + k + '" style="min-height:44px;padding:0 12px"' + (ST.moedas < B.preco ? ' disabled' : '') + '><span class="moeda"></span>' + B.preco + '</button>') + '</div>';
       }).join('') + '</div>';
     abrirSheet(h);
-    $$('[data-comprar]').forEach(function (b) { b.onclick = function () { var k = b.getAttribute('data-comprar'); if (ST.moedas < BARCOS[k].preco) return; ganharMoedas(-BARCOS[k].preco); ST.mapa.barcos[k] = 1; ST.mapa.barco = k; salvar('mapa'); trocarBarco(); SOM.moeda(); checarConq(); estaleiro(); }; });
+    $$('[data-comprar]').forEach(function (b) { b.onclick = function () { var k = b.getAttribute('data-comprar'); if (ST.moedas < BARCOS[k].preco) return; ganharMoedas(-BARCOS[k].preco); ST.mapa.barcos[k] = 1; ST.mapa.barco = k; salvar('mapa'); trocarBarco(); SOM.moeda(); checarConq(); estaleiro(); celebrar('⛵', 'Novo barco: ' + BARCOS[k].n); }; });
     $$('[data-usar]').forEach(function (b) { b.onclick = function () { ST.mapa.barco = b.getAttribute('data-usar'); salvar('mapa'); trocarBarco(); estaleiro(); }; });
   }
   function trocarBarco() { nosso.el.querySelector('svg').innerHTML = '<g transform="scale(3)">' + BARCOS[ST.mapa.barco].s + '</g><path d="M-80 30q40 10 80 0t80 0" stroke="#fff" stroke-width="5" fill="none" opacity=".6"/>'; }
@@ -561,7 +605,8 @@ function iniciarMapa(pg) {
       if (seguir) { centrar(nosso.x, nosso.y); }
     }
     mostrar(nosso, nosso.x, nosso.y + Math.sin(s * 2.2) * 5, ' scaleX(' + nosso.vx + ')');
-    if (C.sujo) { cam.style.transform = 'translate3d(' + C.x.toFixed(1) + 'px,' + C.y.toFixed(1) + 'px,0) scale(' + C.s.toFixed(4) + ')'; C.sujo = false; }
+    if (C.sujo) { cam.style.transform = 'translate3d(' + C.x.toFixed(1) + 'px,' + C.y.toFixed(1) + 'px,0) scale(' + C.s.toFixed(4) + ')'; C.sujo = false; atualizarMini(); }
+    else if (viagem && t - miniT > 250) { miniT = t; atualizarMini(); }
     requestAnimationFrame(quadro);
   }
   requestAnimationFrame(quadro);

@@ -100,10 +100,12 @@ PAGINAS.estudar = {
       '<button class="card" style="text-align:left;margin:0" data-go="roteiro" data-push="1">' + ic('lista') + '<h3 style="margin-top:6px">Roteiro completo</h3><div class="mut">Tudo em ordem</div></button>' +
       '<button class="card" style="text-align:left;margin:0" data-go="linha" data-push="1">' + ic('calendario') + '<h3 style="margin-top:6px">Linha do tempo</h3><div class="mut">1554 → hoje</div></button>' +
       '<button class="card" style="text-align:left;margin:0" data-go="revisao" data-push="1">' + ic('repetir') + '<h3 style="margin-top:6px">Revisão</h3><div class="mut">' + (dev ? dev + ' para hoje' : 'Nada pendente') + '</div></button>' +
-      '<button class="card" style="text-align:left;margin:0" data-go="desafio" data-push="1">' + ic('fogo') + '<h3 style="margin-top:6px">Desafio do dia</h3><div class="mut">' + (dd ? 'Feito! ' : '5 perguntas · ') + ST.desafio.seq + ' dia(s)</div></button></div>';
+      '<button class="card" style="text-align:left;margin:0" data-go="desafio" data-push="1">' + ic('fogo') + '<h3 style="margin-top:6px">Desafio do dia</h3><div class="mut">' + (dd ? 'Feito! ' : '5 perguntas · ') + ST.desafio.seq + ' dia(s)</div></button>' +
+      '<button class="card" style="text-align:left;margin:0" data-go="trilhas" data-push="1">' + ic('bandeira') + '<h3 style="margin-top:6px">Trilhas prontas</h3><div class="mut">Roteiros de estudo</div></button>' +
+      '<button class="card" style="text-align:left;margin:0" data-go="glossario" data-push="1">' + ic('livro') + '<h3 style="margin-top:6px">Glossário</h3><div class="mut">Todos os termos</div></button></div>';
     Object.keys(CATS).forEach(function (c) {
       var ids = ORDEM.filter(function (id) { return CONTEUDOS[id].cat === c; });
-      h += sec(CATS[c].n, ['categoria:' + c, Math.round(progressoCat(c)) + '%']) + '<div class="lst">' + ids.map(itemPagina).join('') + '</div>';
+      h += sec(CATS[c].n, ['categoria:' + c, Math.round(progressoCat(c)) + '%']).replace('<h2>', '<h2 class="h-cat" style="--c:' + CATS[c].cor + '">' + ic(CATS[c].ic)) + '<div class="lst">' + ids.map(itemPagina).join('') + '</div>';
     });
     return h;
   }
@@ -113,18 +115,32 @@ PAGINAS.categoria = {
   html: function (c) {
     var C = CATS[c]; if (!C) return '<div class="vazio">Categoria não encontrada.</div>';
     var ids = ORDEM.filter(function (id) { return CONTEUDOS[id].cat === c; });
-    return '<div class="cat-cab" style="background:' + C.cor + '">' + arte(C.arte) + '<div><h2>' + esc(C.n) + '</h2><div style="opacity:.9;font-size:14px">' + esc(C.d) + '</div><div style="margin-top:8px">' + barra(progressoCat(c)) + '</div></div></div>' +
+    return '<div class="cat-cab" style="background:' + C.cor + '">' + arte(C.arte) + '<div><h2>' + ic(C.ic) + ' ' + esc(C.n) + '</h2><div style="opacity:.9;font-size:14px">' + esc(C.d) + '</div><div style="margin-top:8px">' + barra(progressoCat(c)) + '</div></div></div>' +
       '<div class="lst">' + ids.map(itemPagina).join('') + '</div>';
   }
 };
 PAGINAS.linha = {
   tit: 'Linha do tempo', sub: 'Toque num momento para abrir a página',
   html: function () {
-    var it = TORRES[0].itens;
+    var it = TORRES[0].itens, cont = EPOCAS.map(function () { return 0; });
+    it.forEach(function (e) { cont[epocaDe(e.k)]++; });
     return '<div class="linha-btns" style="margin-bottom:14px"><button class="btn ouro" data-go="torre:linha" data-push="1">' + ic('torre') + 'Torre da linha do tempo</button></div>' +
+      '<div class="epocas">' + EPOCAS.map(function (E, i) { return '<button class="epoca" data-ep="' + i + '" style="background:' + E.cor + '"><b>' + esc(E.n) + '</b><span>' + E.de + (E.ate < 2100 ? '–' + E.ate : '–hoje') + '</span><i>' + cont[i] + '</i></button>'; }).join('') + '</div>' +
+      '<div class="filtros" style="margin-top:8px"><button class="filtro on" data-ep="-1">Todas as épocas</button></div>' +
       '<div class="tl">' + it.map(function (e) {
-        return '<button class="tl-i" data-go="' + e.pg + '" data-push="1"><div class="tl-a">' + esc(e.k) + '</div><b>' + esc(e.n) + '</b><p class="mut">' + esc(e.d) + '</p></button>';
+        var ep = epocaDe(e.k);
+        return '<button class="tl-i" data-epi="' + ep + '" data-go="' + e.pg + '" data-push="1" style="border-left:5px solid ' + EPOCAS[ep].cor + '"><div class="tl-a">' + esc(e.k) + '</div><b>' + esc(e.n) + '</b><p class="mut">' + esc(e.d) + '</p></button>';
       }).join('') + '</div>';
+  },
+  init: function (pg) {
+    $$('[data-ep]', pg).forEach(function (b) {
+      b.onclick = function () {
+        var ep = b.getAttribute('data-ep');
+        $$('.epoca', pg).forEach(function (x) { x.classList.toggle('apagada', ep !== '-1' && x.getAttribute('data-ep') !== ep); });
+        $('.filtro', pg).classList.toggle('on', ep === '-1');
+        $$('.tl-i', pg).forEach(function (x) { x.style.display = ep === '-1' || x.getAttribute('data-epi') === ep ? '' : 'none'; });
+      };
+    });
   }
 };
 PAGINAS.revisao = {

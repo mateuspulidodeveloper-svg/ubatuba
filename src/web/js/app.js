@@ -3,7 +3,7 @@
 var PILHA = [];
 var PAG_ATUAL = ['inicio', null];
 var ABAS = [['inicio', 'Início', 'casa'], ['estudar', 'Estudar', 'livro'], ['mapa', 'Mapa', 'ancora'], ['jogos', 'Jogos', 'jogo'], ['progresso', 'Progresso', 'grafico']];
-var ABA_DE = { inicio: 'inicio', estudar: 'estudar', categoria: 'estudar', linha: 'estudar', revisao: 'estudar', desafio: 'jogos', roteiro: 'estudar', mapa: 'mapa', jogos: 'jogos', quiz: 'jogos', jogo: 'jogos', torre: 'jogos', progresso: 'progresso', creditos: 'progresso', config: 'progresso' };
+var ABA_DE = { inicio: 'inicio', estudar: 'estudar', trilhas: 'estudar', glossario: 'estudar', categoria: 'estudar', linha: 'estudar', revisao: 'estudar', desafio: 'jogos', roteiro: 'estudar', mapa: 'mapa', jogos: 'jogos', quiz: 'jogos', jogo: 'jogos', torre: 'jogos', progresso: 'progresso', creditos: 'progresso', config: 'progresso' };
 
 function valor(v, arg) { return typeof v === 'function' ? v(arg) : (v || ''); }
 function ir(id, arg, empilhar) {
@@ -17,7 +17,8 @@ function ir(id, arg, empilhar) {
   if (arg != null) { ST.vistos[id + ':' + arg] = 1; salvar('vistos'); }
   var pg = $('#pg');
   pg.className = 'pg' + (P.cheio ? ' cheio' : '');
-  pg.innerHTML = '<div class="pg-in">' + P.html(arg) + '</div>';
+  pg.style.zoom = P.cheio ? 1 : (ST.cfg.fonte || 1);
+  pg.innerHTML = '<div class="pg-in' + (VOLTANDO ? ' volta' : '') + '">' + P.html(arg) + '</div>'; VOLTANDO = false;
   pg.scrollTop = 0;
   $('#tTit').textContent = valor(P.tit, arg); $('#tSub').textContent = valor(P.sub, arg);
   $('#bVoltar').classList.toggle('oculto', PILHA.length <= 1);
@@ -39,12 +40,12 @@ function ligarEventos(root) {
     ir(go, null, b.getAttribute('data-push') === '1');
   });
 }
-var _sairT = 0;
+var _sairT = 0, VOLTANDO = false;
 var App = {
   ir: ir,
   voltar: function () {
     if (sheetAberta()) { fecharSheet(); return; }
-    if (PILHA.length > 1) { PILHA.pop(); var t = PILHA[PILHA.length - 1]; ir(t[0], t[1], false); return; }
+    if (PILHA.length > 1) { PILHA.pop(); var t = PILHA[PILHA.length - 1]; VOLTANDO = true; ir(t[0], t[1], false); return; }
     if (PAG_ATUAL[0] !== 'inicio') { irAba('inicio'); return; }
     var p = ponte();
     if (p) { if (Date.now() - _sairT < 2000) p.sair(); else { _sairT = Date.now(); toast('Toque de novo em Voltar para sair'); } }
@@ -146,7 +147,8 @@ PAGINAS.config = {
     function seg(k, ops) { return '<div class="seg" data-k="' + k + '">' + ops.map(function (o) { return '<button data-v="' + o[0] + '" class="' + (String(c[k]) === String(o[0]) ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') + '</div>'; }
     return '<div class="card"><div class="cfg-l"><b>Tema</b>' + seg('tema', [['auto', 'Auto'], ['claro', 'Claro'], ['escuro', 'Escuro']]) + '</div>' +
       '<div class="cfg-l"><b>Velocidade da voz</b>' + seg('voz', [[0.8, 'Lenta'], [1, 'Normal'], [1.25, 'Rápida']]) + '</div>' +
-      '<div class="cfg-l" style="border:0"><b>Sons</b>' + seg('som', [[1, 'Ligado'], [0, 'Desligado']]) + '</div></div>' +
+      '<div class="cfg-l"><b>Sons</b>' + seg('som', [[1, 'Ligado'], [0, 'Desligado']]) + '</div>' +
+      '<div class="cfg-l" style="border:0"><b>Tamanho da letra</b>' + seg('fonte', [[0.9, 'A-'], [1, 'A'], [1.15, 'A+'], [1.3, 'A++']]) + '</div></div>' +
       '<button class="btn sec2 bloco" id="cfTeste">' + ic('ouvir') + 'Testar a voz</button><div style="height:24px"></div>' +
       '<button class="btn bloco" style="background:var(--erro)" id="cfApagar">' + ic('x') + 'Apagar todo o progresso</button>';
   },
@@ -156,6 +158,7 @@ PAGINAS.config = {
         b.onclick = function () {
           var k = s.getAttribute('data-k'), v = b.getAttribute('data-v'); ST.cfg[k] = k === 'tema' ? v : +v; salvar('cfg');
           $$('button', s).forEach(function (x) { x.classList.toggle('on', x === b); }); aplicarTema();
+          if (k === 'fonte') $('#pg').style.zoom = ST.cfg.fonte;
         };
       });
     });
@@ -221,4 +224,5 @@ function boasVindas() {
   $('#sheet').addEventListener('touchend', function (e) { if (sy != null && e.changedTouches[0].clientY - sy > 90) fecharSheet(); sy = null; }, { passive: true });
   ir('inicio', null, false);
   boasVindas();
+  setTimeout(function () { var s = $('#splash'); if (s) { s.classList.add('sai'); setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 500); } }, lsGet('semSplash', 0) ? 0 : 650);
 })();

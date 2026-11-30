@@ -86,6 +86,21 @@ function fecharSheet() {
   var f = _sheetFechar; _sheetFechar = null; if (f) f();
 }
 
+/* ---------- celebração curta (estrela, bandeira, barco novo) ---------- */
+function celebrar(simbolo, texto) {
+  try {
+    var d = document.createElement('div'), cores = ['#e7b23a', '#2fb6a3', '#d8402a', '#7b3fa0', '#4fb3d1', '#8ee05a'], h = '';
+    for (var i = 0; i < 22; i++) {
+      var a = Math.PI * 2 * i / 22, r = 110 + (i % 3) * 40;
+      h += '<i style="background:' + cores[i % cores.length] + ';--x:' + Math.round(Math.cos(a) * r) + 'px;--y:' + Math.round(Math.sin(a) * r) + 'px;animation-delay:' + (i % 4) * 30 + 'ms"></i>';
+    }
+    d.className = 'celebra'; d.innerHTML = h + '<b>' + simbolo + '</b><span>' + esc(texto || '') + '</span>';
+    document.body.appendChild(d); vibrar(30);
+    setTimeout(function () { d.classList.add('sai'); }, 1300);
+    setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 1700);
+  } catch (e) { }
+}
+
 /* ---------- ícones SVG ---------- */
 var ICONES = {
   casa: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
@@ -126,7 +141,11 @@ var ICONES = {
   cartas: '<rect x="3" y="6" width="12" height="15" rx="2"/><path d="M9 3h10a2 2 0 012 2v13"/>',
   pausa: '<path d="M8 5v14M16 5v14"/>',
   play: '<path d="M7 4l13 8-13 8z"/>',
-  loja: '<path d="M4 9l2-5h12l2 5"/><path d="M4 9h16v11H4z"/><path d="M9 20v-6h6v6"/>'
+  loja: '<path d="M4 9l2-5h12l2 5"/><path d="M4 9h16v11H4z"/><path d="M9 20v-6h6v6"/>',
+  ampulheta: '<path d="M6 3h12M6 21h12M7 3c0 5 10 7 10 9s-10 4-10 9M17 3c0 5-10 7-10 9s10 4 10 9"/>',
+  viola: '<circle cx="9" cy="15" r="5"/><circle cx="9" cy="15" r="1.5"/><path d="M12.5 11.5L20 4M18 3l3 3"/>',
+  bussola: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  letra: '<path d="M4 20L10 4h1l6 16M6.5 14h8"/><path d="M18 20v-6a2 2 0 014 0v6"/>'
 };
 function ic(n) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + (ICONES[n] || '') + '</svg>'; }
 function sec(t, link) {

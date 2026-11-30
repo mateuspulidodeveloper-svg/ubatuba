@@ -186,3 +186,49 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.2;margin:0}
 .selo.div{background:var(--erro-c);color:var(--erro)}
 .nivel{display:flex;align-items:center;gap:10px;margin:-4px 0 14px}
 .nota a{color:var(--mar);word-break:break-all}
+/* gráficos */
+.graf{margin:4px 0 16px;background:var(--card);border-radius:16px;box-shadow:var(--som);padding:12px 10px 10px}
+.graf figcaption{font-weight:700;font-size:14px;margin:0 4px 6px}
+.graf svg{display:block;width:100%;height:auto}
+.graf-fonte{font-size:11.5px;color:var(--tx2);margin:6px 4px 0}
+.onde{display:flex;gap:6px;align-items:flex-start;margin-top:8px;font-size:13px;color:var(--mata);background:var(--mata-c);border-radius:10px;padding:6px 8px}
+.onde .ic{width:16px;height:16px;margin-top:2px}
+.gl-letra{font:800 22px "Playfair Display",serif;color:var(--mar);margin:16px 0 0;border-bottom:2px solid var(--linha)}
+.gl-t{font-weight:700;color:var(--tx);text-align:left;min-height:32px}
+.epocas{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;border-radius:16px;overflow:hidden}
+.epoca{color:#fff;padding:8px 4px;min-height:84px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;transition:opacity .2s}
+.epoca b{font-size:11px;line-height:1.2}
+.epoca span{font-size:10px;opacity:.9}
+.epoca i{font-style:normal;font:800 18px "Playfair Display",serif}
+.epoca.apagada{opacity:.35}
+/* acabamento */
+.splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:linear-gradient(180deg,#0b5f7a,#073f52);color:#fff;transition:opacity .45s}
+.splash.sai{opacity:0;pointer-events:none}
+.splash-c{text-align:center;animation:entra .5s ease-out}
+.splash-c svg{border-radius:28px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.splash-c h1{font-size:34px;margin:14px 0 2px}
+.splash-c p{margin:0;opacity:.85}
+.pg-in{animation:entraDir .24s ease-out}
+.pg-in.volta{animation:entraEsq .24s ease-out}
+@keyframes entraDir{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes entraEsq{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.chip-cat{color:#fff!important}
+.chip-cat .ic,.h-cat .ic{width:16px;height:16px;margin-right:2px;vertical-align:-2px}
+.h-cat{display:flex;align-items:center;gap:6px}
+.h-cat .ic{width:22px;height:22px;color:var(--c)}
+.cat-cab h2 .ic{width:22px;height:22px;vertical-align:-3px}
+.celebra{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;transition:opacity .4s}
+.celebra.sai{opacity:0}
+.celebra b{font-size:84px;line-height:1;color:var(--ouro);animation:pula .6s cubic-bezier(.2,1.6,.4,1);text-shadow:0 4px 18px rgba(0,0,0,.25)}
+.celebra span{margin-top:10px;background:rgba(13,38,44,.9);color:#fff;padding:8px 16px;border-radius:99px;font-weight:700}
+.celebra i{position:absolute;left:50%;top:45%;width:10px;height:14px;border-radius:3px;animation:confete 1.2s ease-out forwards}
+@keyframes pula{from{transform:scale(.2)}to{transform:none}}
+@keyframes confete{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--x),calc(var(--y) + 120px)) rotate(540deg);opacity:0}}
+:root[data-tema="escuro"] .tab th{background:#0d2c36;color:#e8eeee}
+@media (prefers-color-scheme:dark){:root:not([data-tema="claro"]) .tab th{background:#0d2c36;color:#e8eeee}}
+:root[data-tema="escuro"] .btn:not(.sec2):not(.ouro){color:#06222b}
+@media (prefers-color-scheme:dark){:root:not([data-tema="claro"]) .btn:not(.sec2):not(.ouro){color:#06222b}}
+:root[data-tema="escuro"] .selo.trad{color:#f2c95f}
+@media (prefers-color-scheme:dark){:root:not([data-tema="claro"]) .selo.trad{color:#f2c95f}}
+.graf-leg{columns:2;margin:8px 4px 0;padding-left:20px;font-size:12.5px}
+.graf-leg li{margin:2px 0}

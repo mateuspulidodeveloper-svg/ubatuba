@@ -391,7 +391,7 @@ paginaConteudo('h_ciencia', {
       { t: 'IO-USP', arte: 'mar', d: 'Base Clarimundo de Jesus: pesquisa e aulas de oceanografia.', tags: ['USP'] },
       { t: 'Projeto TAMAR', arte: 'tamar', d: 'Monitoramento de tartarugas e acompanhamento da pesca de cerco desde 1991.', tags: ['tartarugas'], link: 'h_hoje' },
       { t: 'Aquário de Ubatuba', arte: 'aquario', d: 'Fundado em 1996; educação ambiental e exposição da vida marinha.', tags: ['educação'] },
-      { t: 'Coral-sol', arte: 'fundo', d: 'Espécie invasora estudada pelos cientistas da região.', tags: ['invasora'], link: 'n_ameacas' }
+      { t: 'Coral-sol', arte: 'coralSol', d: 'Espécie invasora estudada pelos cientistas da região.', tags: ['invasora'], link: 'n_ameacas' }
     ]],
     ['termos', [['Oceanografia', 'Ciência que estuda os mares e oceanos.'], ['Plâncton', 'Seres muito pequenos que vivem levados pela água; base da cadeia alimentar marinha.']]]
   ],
