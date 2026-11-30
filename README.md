@@ -10,6 +10,13 @@ App Android de estudo sobre **Ubatuba (SP)** e o litoral norte paulista: histór
   - **Geografia (5):** praias, números do IBGE, ilhas e chuva, serra e cachoeiras, balneabilidade.
   - **Cultura (12):** caiçaras, fala caiçara, pesca, festas (com exemplo sintetizado do ritmo do fandango), comida, lendas, artesanato, patrimônio, quilombos, Guarani, **surfe** e **línguas e nomes de lugares**.
   - **Política (6):** prefeitos, como a cidade funciona, orçamento, **linha do tempo das leis**, **como participar** e "Dois lados", com 6 debates (inclui a revisão do Plano Diretor).
+- **Mapa real de Ubatuba** (Leaflet + OpenStreetMap), limitado à área do município:
+  - 36 pins de história, natureza, cultura, geografia e política, com filtros por categoria e lista do norte para o sul;
+  - linha do Trópico de Capricórnio;
+  - cada pin abre a página correspondente, e as páginas têm o botão "Ver no mapa real";
+  - as coordenadas vêm do site de turismo da Prefeitura, da Wikipédia/Wikidata ou de trilhas GPS; quando são estimadas, o pin avisa "posição aproximada";
+  - o fundo do mapa precisa de internet; sem ela, os pins aparecem sobre um contorno simples da costa.
+- **"Para pensar"** em 30 páginas: perguntas abertas para conversar, sem resposta certa.
 - **Gráficos:**
   - chuva mês a mês e população nos censos;
   - mapa esquemático das 24 praias, que acendem conforme a Torre;

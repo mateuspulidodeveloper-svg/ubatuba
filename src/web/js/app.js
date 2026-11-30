@@ -3,7 +3,7 @@
 var PILHA = [];
 var PAG_ATUAL = ['inicio', null];
 var ABAS = [['inicio', 'Início', 'casa'], ['estudar', 'Estudar', 'livro'], ['mapa', 'Mapa', 'ancora'], ['jogos', 'Jogos', 'jogo'], ['progresso', 'Progresso', 'grafico']];
-var ABA_DE = { inicio: 'inicio', estudar: 'estudar', trilhas: 'estudar', glossario: 'estudar', categoria: 'estudar', linha: 'estudar', revisao: 'estudar', desafio: 'jogos', roteiro: 'estudar', mapa: 'mapa', jogos: 'jogos', quiz: 'jogos', jogo: 'jogos', torre: 'jogos', progresso: 'progresso', creditos: 'progresso', config: 'progresso' };
+var ABA_DE = { mapareal: 'inicio', inicio: 'inicio', estudar: 'estudar', trilhas: 'estudar', glossario: 'estudar', categoria: 'estudar', linha: 'estudar', revisao: 'estudar', desafio: 'jogos', roteiro: 'estudar', mapa: 'mapa', jogos: 'jogos', quiz: 'jogos', jogo: 'jogos', torre: 'jogos', progresso: 'progresso', creditos: 'progresso', config: 'progresso' };
 
 function valor(v, arg) { return typeof v === 'function' ? v(arg) : (v || ''); }
 function ir(id, arg, empilhar) {
@@ -83,6 +83,7 @@ PAGINAS.inicio = {
   tit: 'Ubatuba: História', sub: 'Litoral norte de São Paulo',
   html: function () {
     var h = '<button class="hero" data-go="mapa" style="display:block;width:100%;text-align:left">' + previaMapa() + '<div class="hero-sombra"></div><div class="hero-c"><span class="chip ouro" style="align-self:flex-start">' + ic('ancora') + ' Mapa-jogo</span><h1>Navegue pela história de Ubatuba</h1><p>Ilhas temáticas, marcos históricos e o seu barco caiçara.</p></div></button>';
+    h += '<button class="item mr-card" data-go="mapareal" data-push="1"><span class="mr-card-ic">' + ic('alvo') + '</span><div class="item-t"><b>Mapa real de Ubatuba</b><span>' + PINS.length + ' lugares onde a história aconteceu</span></div>' + ic('seta') + '</button>';
     h += painelProgresso();
     var dev = leitnerDevidas().length;
     h += '<div class="grade2"><button class="card" style="margin:0;text-align:left" data-go="desafio" data-push="1">' + ic('fogo') + '<h3 style="margin-top:6px">Desafio do dia</h3><div class="mut">' + (ST.desafio.feito === hoje() ? 'Feito hoje ✓' : '5 perguntas') + '</div></button>' +

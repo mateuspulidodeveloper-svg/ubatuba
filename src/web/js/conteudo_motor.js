@@ -95,6 +95,7 @@ function htmlBloco(b) {
     case 'termos':
       return '<dl class="termos">' + v.map(function (e) { return '<dt>' + esc(e[0]) + '</dt><dd>' + fmt(e[1]) + '</dd>'; }).join('') + '</dl>';
     case 'nota': return '<p class="mut">' + fmt(v) + '</p>';
+    case 'pensar': return '<div class="pensar"><b>💭 Para pensar</b><ul>' + v.map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul><span class="mut">Não há resposta certa: converse com alguém sobre isso.</span></div>';
     case 'grafico': return GRAF[v.tipo] ? GRAF[v.tipo](v) : '';
     case 'som': return '<div class="linha-btns" style="margin-bottom:12px">' + v.map(function (x) { return '<button class="btn sec2" data-som="' + x[0] + '">' + ic('som') + esc(x[1]) + '</button>'; }).join('') + '</div>';
   }
@@ -111,7 +112,9 @@ function htmlConteudo(D) {
   h += '<div class="cont-cab">' + arte(D.arte || CATS[D.cat].arte) + '<div><span class="chip chip-cat" style="background:' + CATS[D.cat].cor + '">' + ic(CATS[D.cat].ic) + esc(CATS[D.cat].n) + '</span>' +
     (ok ? ' <span class="chip ouro">★ estudada</span>' : '') + '<h1 style="margin-top:6px">' + esc(D.tit) + '</h1>' + (D.sub ? '<div class="mut">' + esc(D.sub) + '</div>' : '') + '</div></div>';
   var simples = ST.cfg.nivel === 'simples' && D.simples;
-  h += '<div class="linha-btns ouvir"><button class="btn sec2" data-ouvir="1">' + ic('ouvir') + '<span>Ouvir esta página</span></button></div>';
+  var pins = window.pinsDaPagina ? pinsDaPagina(D.id) : [];
+  h += '<div class="linha-btns ouvir"><button class="btn sec2" data-ouvir="1">' + ic('ouvir') + '<span>Ouvir esta página</span></button>' +
+    (pins.length ? '<button class="btn sec2" data-go="mapareal:' + pins[0].id + '" data-push="1">' + ic('alvo') + '<span>Ver no mapa real</span></button>' : '') + '</div>';
   if (D.simples) h += '<div class="nivel"><span class="mut">Leitura:</span><div class="seg"><button data-nivel="simples" class="' + (simples ? 'on' : '') + '">Simples</button><button data-nivel="completa" class="' + (simples ? '' : 'on') + '">Completa</button></div></div>';
   if (D.intro) h += '<p class="cont-intro">' + fmt(D.intro) + '</p>';
   if (simples) {

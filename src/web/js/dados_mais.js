@@ -385,3 +385,61 @@ function jogo_bicho(el) {
   }
   rodada();
 }
+
+/* ---------- endereços e detalhes conferidos (rodada 4) ---------- */
+(function () {
+  function depoisDe(id, tipo, txt, bloco) {
+    var D = CONTEUDOS[id]; if (!D) return;
+    for (var i = 0; i < D.blocos.length; i++) if (D.blocos[i][0] === tipo && String(D.blocos[i][1]).indexOf(txt) >= 0) { D.blocos.splice(i + 1, 0, bloco); D.texto += '. ' + limpo(bloco[1]); return; }
+    D.blocos.push(bloco); D.texto += '. ' + limpo(bloco[1]);
+  }
+  depoisDe('h_cafe', 'p', 'Sobradão do Porto', ['p', 'O Sobradão fica na **Praça Anchieta, 38**, no Centro, perto do antigo porto. É a sede da Fundart desde **1987**.']);
+  depoisDe('h_cafe', 'p', 'Paço da Nóbrega', ['p', 'O Paço da Nóbrega também é conhecido como **Cadeia Velha** e fica na **Praça Nóbrega**, no Centro.']);
+  depoisDe('h_fundacao', 'p', 'Igreja Matriz', ['p', 'A Igreja Matriz fica na **Rua Dona Maria Alves**, no Centro, a poucos passos da Praia do Cruzeiro.']);
+  depoisDe('h_ilha_anchieta', 'p', 'Parque Estadual da Ilha Anchieta', ['p', 'As ruínas ficam junto à **Praia do Presídio**, onde desembarcam os barcos de visitantes.']);
+  depoisDe('g_serra_rios', 'p', 'Aldeia Renascer', ['p', 'A trilha começa no **bairro do Corcovado**, perto da **Praia Dura**, no sul da cidade. Rastros de GPS marcam o cume perto de 23° 27′ S e 45° 11′ O.']);
+  depoisDe('g_praias', 'p', 'Guias turísticos', ['p', 'O site de turismo da Prefeitura publica as coordenadas de cada praia — muitas delas foram usadas no **Mapa real** do app.']);
+  depoisDe('g_ilhas_clima', 'p', 'Trópico de Capricórnio', ['p', 'No **Mapa real** do app, a linha vermelha tracejada mostra onde o Trópico passa: bem ao lado do Centro.']);
+  PERGUNTAS.push(
+    { p: 'Em que praça fica o Sobradão do Porto?', r: 'Praça Anchieta', e: ['Praça Nóbrega', 'Praça da Sé', 'Praça XV'], pg: 'h_cafe', cat: 'historia' },
+    { p: 'Desde que ano o Sobradão do Porto é sede da Fundart?', r: '1987', e: ['1846', '1975', '2018'], pg: 'h_cafe', cat: 'historia' },
+    { p: 'Por qual outro nome o Paço da Nóbrega é conhecido?', r: 'Cadeia Velha', e: ['Casa Grande', 'Sobradinho', 'Forte Velho'], pg: 'h_cafe', cat: 'historia' },
+    { p: 'Junto a qual praia ficam as ruínas do presídio da Ilha Anchieta?', r: 'Praia do Presídio', e: ['Praia do Cruzeiro', 'Praia Grande', 'Praia da Fazenda'], pg: 'h_ilha_anchieta', cat: 'historia' },
+    { p: 'De qual bairro sai a trilha do Pico do Corcovado?', r: 'Bairro do Corcovado, perto da Praia Dura', e: ['Centro histórico', 'Picinguaba', 'Ilha Anchieta'], pg: 'g_serra_rios', cat: 'geografia' }
+  );
+})();
+
+/* ---------- "Para pensar": perguntas abertas, sem resposta certa ---------- */
+var PENSAR = {
+  h_origens: ['Por que os sambaquis são chamados de "arquivos" pelos arqueólogos?', 'O que muda quando um lugar tem duas explicações possíveis para o nome?'],
+  h_staden: ['O que um relato escrito por um prisioneiro estrangeiro pode mostrar — e esconder — sobre os Tupinambá?'],
+  h_tamoios: ['Por que povos diferentes se uniram contra os colonos? Que interesses os franceses tinham?'],
+  h_iperoig: ['Uma trégua é o mesmo que a paz? Pense em exemplos de hoje.', 'Por que histórias da tradição, como o poema na areia, continuam importantes mesmo sem prova?'],
+  h_fundacao: ['O que muda na vida das pessoas quando um povoado ganha Câmara e regras próprias?'],
+  h_escravidao: ['Por que uma lei que não é cumprida, como a Lei Feijó, ainda é importante para a história?', 'Como lugares como as Ruínas da Lagoinha ajudam a lembrar quem trabalhou ali?'],
+  h_cafe: ['Quem ficava com a riqueza do café e quem fazia o trabalho pesado?'],
+  h_isolamento: ['O isolamento foi bom ou ruim para Ubatuba? Dá para dizer as duas coisas?'],
+  h_ilha_anchieta: ['Por que é importante o Estado pedir desculpas por perseguições do passado?'],
+  h_japoneses: ['Como uma técnica de pesca vinda do Japão virou parte da tradição caiçara?'],
+  h_estradas: ['Uma estrada traz só coisas boas? Quem ganhou e quem perdeu com a Rio–Santos?'],
+  h_hoje: ['Como receber muitos turistas sem estragar o que eles vêm visitar?'],
+  n_mata: ['Se a serra não existisse, Ubatuba teria tanta chuva e tanta mata?'],
+  n_bichos_mata: ['Por que um pássaro vale mais livre na mata do que preso numa gaiola?'],
+  n_bichos_mar: ['O que o defeso ensina sobre pensar no futuro?'],
+  n_plantas: ['Usar o fruto da juçara em vez do palmito: que outras trocas assim podemos fazer?'],
+  n_ameacas: ['O que você pode fazer, no seu dia a dia, para diminuir o lixo que chega ao mar?'],
+  n_manguezal: ['Por que um lugar de lama e cheiro forte pode ser um dos mais importantes do mar?'],
+  c_caicara: ['O que um mutirão ensina sobre viver em comunidade?', 'Que saberes dos seus avós você gostaria de aprender?'],
+  c_fala: ['Por que é importante não rir do jeito de falar de outras pessoas?'],
+  c_festas: ['Por que festas antigas continuam acontecendo, mesmo com tantas mudanças?'],
+  c_quilombos: ['Por que o direito à terra é tão importante para as comunidades quilombolas?'],
+  c_guarani: ['O que podemos aprender com o modo de vida guarani sobre cuidar da mata?'],
+  c_linguas: ['Que palavras de origem indígena você usa sem perceber?'],
+  g_praias: ['Por que algumas praias só se alcançam por trilha ou barco — e isso é bom ou ruim?'],
+  g_numeros: ['O que acontece com água, lixo e trânsito quando a cidade fica muitas vezes maior no verão?'],
+  g_balneabilidade: ['De quem é a responsabilidade por uma praia imprópria: da prefeitura, das empresas ou de todos?'],
+  p_municipio: ['Se você fosse vereador, que lei proporia para Ubatuba?'],
+  p_debates: ['Escolha um dos debates: qual argumento do lado contrário ao seu é o mais forte?'],
+  p_participar: ['Qual problema do seu bairro você levaria a uma audiência pública?']
+};
+Object.keys(PENSAR).forEach(function (id) { if (CONTEUDOS[id]) CONTEUDOS[id].blocos.push(['pensar', PENSAR[id]]); });

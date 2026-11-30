@@ -22,3 +22,30 @@
 @keyframes chove{from{transform:translate3d(0,0,0)}to{transform:translate3d(-8%,50%,0)}}
 .arq-chuva.on~.arq-info{background:rgba(30,40,60,.85)}
 .arq-mini{position:absolute;left:10px;top:10px;z-index:3;border-radius:10px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.3);border:2px solid rgba(255,255,255,.9);cursor:pointer;line-height:0}
+/* mapa real (Leaflet) */
+.mr-vp{position:relative;width:100%;height:100%}
+.mr-mapa{position:absolute;inset:0;background:#aad3df}
+.mr-mapa.sem-fundo{background:linear-gradient(160deg,#cfe9d6 0 38%,#aad3df 38%)}
+.mr-pin-w{background:none;border:0}
+.mr-pin{width:34px;height:34px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--c);display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.35);border:2px solid #fff}
+.mr-pin .ic{transform:rotate(45deg);width:18px;height:18px;color:#fff;stroke-width:2.4}
+.mr-pin-l{width:36px;height:36px;flex:none}
+.mr-pop h3{font:800 17px "Playfair Display",serif;margin:8px 0 2px;color:#1b2a2f}
+.mr-pop p{margin:6px 0;font:14px/1.45 Inter,sans-serif;color:#1b2a2f}
+.mr-k{font-weight:700;color:#0b5f7a;font-size:13px}
+.mr-aprox{font-size:11.5px;color:#9a6a00;background:#fbefd0;border-radius:8px;padding:3px 8px;margin:6px 0 8px;display:inline-block}
+.mr-aprox.ok{color:#1f8a4c;background:#ddf3e5}
+.mr-pop .btn{min-height:42px;font-size:14px;padding:0 10px}
+.leaflet-popup-content{margin:12px 14px}
+.mr-filtros{position:absolute;left:8px;right:8px;top:8px;z-index:500;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.mr-f{flex:none;display:flex;align-items:center;gap:4px;min-height:40px;padding:0 12px;border-radius:99px;background:rgba(255,255,255,.95);color:#556;font-weight:700;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.2);opacity:.6}
+.mr-f .ic{width:16px;height:16px}
+.mr-f.on{background:var(--c);color:#fff;opacity:1}
+.mr-lista{position:absolute;left:10px;bottom:22px;z-index:500;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.mr-aviso{position:absolute;left:10px;right:10px;bottom:76px;z-index:500;background:rgba(13,38,44,.92);color:#fff;border-radius:12px;padding:8px 12px;font-size:13px;display:none}
+.mr-aviso.on{display:block}
+.mr-tropico{background:rgba(216,64,42,.9);color:#fff;border:0;font-weight:700;font-size:11px;box-shadow:none}
+.mr-tropico:before{display:none}
+.mr-card{margin-bottom:14px;background:linear-gradient(90deg,var(--mar-c),var(--card))}
+.mr-card-ic{width:52px;height:52px;flex:none;border-radius:14px;background:var(--mar);color:#fff;display:grid;place-items:center}
+.leaflet-container{font-family:Inter,sans-serif}
