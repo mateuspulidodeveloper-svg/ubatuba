@@ -1,0 +1,14 @@
+.arq-vp{position:relative;width:100%;height:100%;overflow:hidden;touch-action:none;background:#0a4d6a;user-select:none;-webkit-user-select:none}
+.arq-cam{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;contain:layout style}
+.arq-img{position:absolute;left:0;top:0;pointer-events:none;-webkit-user-drag:none}
+.arq-sobre{position:absolute;left:0;top:0}
+.arq-sobre [data-ilha],.arq-sobre [data-pr]{cursor:pointer}
+#arqMov{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+.arq-mov{position:absolute;left:0;top:0;will-change:transform;pointer-events:none}
+.arq-mov svg{display:block;overflow:visible}
+.arq-mov.nosso{z-index:2;filter:drop-shadow(0 6px 4px rgba(0,0,0,.25))}
+.arq-hud{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px;z-index:3}
+.arq-b{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.94);color:#0b5f7a;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.arq-info{position:absolute;left:12px;bottom:12px;right:72px;background:rgba(10,40,50,.82);color:#fff;font-size:13px;font-weight:600;border-radius:12px;padding:8px 12px;opacity:0;transition:opacity .2s;pointer-events:none}
+.arq-info.on{opacity:1}
+.hero .arq-prev{position:absolute;max-width:none;pointer-events:none}

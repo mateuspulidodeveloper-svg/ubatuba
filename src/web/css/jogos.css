@@ -1,0 +1,43 @@
+.qz-cab{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.qz-cab .chip{font-size:14px;padding:6px 12px}
+.qz-cab .chip .ic{width:16px;height:16px}
+.pista{background:var(--areia);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:15px}
+.pista b{color:var(--ouro2);margin-right:6px}
+/* pares */
+.pares{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.par{position:relative;aspect-ratio:3/4;border-radius:14px;perspective:600px}
+.par-v,.par-f{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;transition:transform .35s;display:grid;place-items:center;overflow:hidden}
+.par-v{background:linear-gradient(135deg,var(--mar),var(--mata));color:#fff;font:800 30px "Playfair Display",serif;box-shadow:var(--som)}
+.par-f{background:var(--card);transform:rotateY(180deg);box-shadow:var(--som);padding:6px;text-align:center;font-weight:700;font-size:14px}
+.par-f .arte{height:100%;width:100%;border-radius:10px}
+.par.on .par-v{transform:rotateY(180deg)}
+.par.on .par-f{transform:none}
+.par.ok .par-f{box-shadow:0 0 0 3px var(--ok)}
+/* antes/depois */
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ad-b.certo{box-shadow:0 0 0 3px var(--ok)}
+.ad-b.errado{box-shadow:0 0 0 3px var(--erro)}
+.ad-k{font:800 20px "Playfair Display",serif;color:var(--mar);margin-top:6px}
+/* ordem */
+.od-n{width:64px;height:44px;flex:none;border-radius:12px;background:var(--card2);box-shadow:inset 0 0 0 1.5px var(--linha);display:grid;place-items:center;font:800 15px "Playfair Display",serif;color:var(--mar)}
+.od.feito{background:var(--ok-c)}
+.od.feito .od-n{background:var(--ok);color:#fff;box-shadow:none}
+.treme{animation:treme .35s}
+@keyframes treme{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* torre */
+.tr-hud{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.tr-hud .chip{min-height:34px;font-size:13px}
+.tr-hud button.chip[disabled]{opacity:.4}
+.tr-cena{position:relative;height:320px;border-radius:20px;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;box-shadow:var(--som);margin-bottom:12px}
+.tr-epoca{position:sticky;top:8px;align-self:flex-start;margin:8px 0 0 10px;background:rgba(255,255,255,.75);color:#24343a;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700;z-index:2;margin-bottom:-30px;flex:none}
+.tr-pilha{display:flex;flex-direction:column-reverse;align-items:center;padding:44px 0 0;gap:3px;margin-top:auto;flex:none}
+.tr-chao{flex:none;height:26px;background:linear-gradient(#7fb069,#4f8a4a);border-top:3px solid #3f7a3a}
+.tr-b{width:min(78%,320px);display:flex;align-items:center;gap:10px;padding:5px 10px 5px 5px;border-radius:10px;color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 2px 4px rgba(0,0,0,.15)}
+.tr-b.novo{animation:sobe .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes sobe{from{transform:translateY(-60px);opacity:0}to{transform:none;opacity:1}}
+.tr-arte{width:46px;height:38px;flex:none;border-radius:7px;overflow:hidden;background:#fff}
+.tr-arte .arte{height:100%;border-radius:0}
+.tr-placa{min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.tr-placa b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr-placa span{font-size:11px;opacity:.85}
+.op-k{font-weight:400;opacity:.75}
