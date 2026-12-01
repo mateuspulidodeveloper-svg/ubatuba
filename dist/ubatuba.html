@@ -925,6 +925,36 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.2;margin:0}
 .ativ-ck{width:44px;height:44px;flex:none;border-radius:12px;box-shadow:inset 0 0 0 2px var(--linha);color:transparent;display:grid;place-items:center}
 .ativ-ck.on{background:var(--ok);color:#fff;box-shadow:none}
 
+/* ===== fotos reais ===== */
+.foto{position:relative;margin:0;overflow:hidden;background:linear-gradient(135deg,var(--card2),var(--linha));cursor:zoom-in}
+.foto img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.foto img[src]{opacity:1}
+.foto figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 10px 5px;font:500 10.5px/1.25 Inter,sans-serif;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.62));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.foto.sem{display:none}
+.f-card{aspect-ratio:16/10;width:100%}
+.f-capa{aspect-ratio:16/9;width:100%;border-radius:var(--r);box-shadow:var(--som);margin-bottom:14px}
+.f-capa figcaption{font-size:11px}
+.f-pop{aspect-ratio:16/9;width:100%;border-radius:10px;margin-bottom:8px}
+.ccard>.f-card{flex:none}
+.grade2 .ccard .f-card{aspect-ratio:4/3}
+.faixa{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 16px;padding:2px 16px 6px;scrollbar-width:none}
+.faixa::-webkit-scrollbar{display:none}
+.f-faixa{flex:none;width:68%;max-width:300px;aspect-ratio:4/3;border-radius:16px;scroll-snap-align:center;box-shadow:var(--som)}
+.f-faixa figcaption,.f-gal figcaption{font-size:13px;font-weight:700;white-space:normal}
+.gal-h{margin:18px 0 8px}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.f-gal{aspect-ratio:1;border-radius:12px}
+.f-gal:first-child{grid-column:span 2;aspect-ratio:16/9}
+.lbox{position:fixed;inset:0;z-index:200;background:rgba(5,10,12,.94);display:flex;flex-direction:column;justify-content:center;opacity:0;transition:opacity .22s}
+.lbox.on{opacity:1}
+.lbox img{width:100%;max-height:72vh;object-fit:contain}
+.lbox-c{padding:14px 18px;color:#fff;display:flex;flex-direction:column;gap:4px;font-size:13px}
+.lbox-c b{font:700 18px "Playfair Display",serif}
+.lbox-c .mut{color:#9fb0b3}
+.lbox-x{position:absolute;top:calc(var(--ins-t,0px) + 12px);right:12px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:20px}
+.cred-fotos{font-size:13px;padding-left:18px}
+.cred-fotos li{margin-bottom:6px;overflow-wrap:anywhere}
+
 </style>
 <style>
 .qz-cab{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
@@ -1466,7 +1496,7 @@ function htmlBloco(b) {
     case 'lista': return '<ul>' + v.map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul>';
     case 'cards':
       return '<div class="cards">' + v.map(function (c) {
-        return '<div class="ccard">' + (c.arte ? arte(c.arte) : '') + '<div class="ccard-c"><h3>' + (c.emoji ? c.emoji + ' ' : '') + esc(c.t) + '</h3>' +
+        return '<div class="ccard">' + (c.foto && window.FOTOS && FOTOS[c.foto] ? foto(c.foto, 'f-card') : c.arte ? (window.arteOuFoto ? arteOuFoto(c.arte) : arte(c.arte)) : '') + '<div class="ccard-c"><h3>' + (c.emoji ? c.emoji + ' ' : '') + esc(c.t) + '</h3>' +
           (c.sci ? '<div class="mut"><i>' + esc(c.sci) + '</i></div>' : '') + '<p>' + fmt(c.d || '') + '</p>' +
           (c.tags ? '<div class="ccard-tags">' + c.tags.map(function (g, i) { return '<span class="chip' + (i % 2 ? ' verde' : '') + '">' + esc(g) + '</span>'; }).join('') + '</div>' : '') +
           (c.onde ? '<div class="onde">' + ic('alvo') + '<span><b>Onde ver:</b> ' + esc(c.onde) + '</span></div>' : '') +
@@ -1504,6 +1534,8 @@ function htmlFonte(f) {
 function htmlConteudo(D) {
   var ok = ST.pgOk[D.id];
   var h = '<div class="cont">';
+  var fk = window.FOTOS ? (D.foto || FOTO_PAGINA[D.id]) : null;
+  if (fk && FOTOS[fk]) h += foto(fk, 'f-capa');
   h += '<div class="cont-cab">' + arte(D.arte || CATS[D.cat].arte) + '<div><span class="chip chip-cat" style="background:' + CATS[D.cat].cor + '">' + ic(CATS[D.cat].ic) + esc(CATS[D.cat].n) + '</span>' +
     (ok ? ' <span class="chip ouro">★ estudada</span>' : '') + '<h1 style="margin-top:6px">' + esc(D.tit) + '</h1>' + (D.sub ? '<div class="mut">' + esc(D.sub) + '</div>' : '') + '</div></div>';
   var simples = ST.cfg.nivel === 'simples' && D.simples;
@@ -4916,7 +4948,8 @@ function pinIcone(P) {
 }
 function popupPin(P) {
   var D = CONTEUDOS[P.pg];
-  return '<div class="mr-pop"><span class="chip chip-cat" style="background:' + CATS[P.c].cor + '">' + ic(CATS[P.c].ic) + esc(CATS[P.c].n) + '</span>' +
+  var fk = window.FOTO_PIN && FOTO_PIN[P.id];
+  return '<div class="mr-pop">' + (fk && FOTOS[fk] ? foto(fk, 'f-pop') : '') + '<span class="chip chip-cat" style="background:' + CATS[P.c].cor + '">' + ic(CATS[P.c].ic) + esc(CATS[P.c].n) + '</span>' +
     '<h3>' + esc(P.n) + '</h3><div class="mr-k">' + esc(P.k) + '</div><p>' + esc(P.d) + '</p>' +
     (P.aprox ? '<div class="mr-aprox">Posição aproximada (cerca de 1 km)</div>' : '<div class="mr-aprox ok">Posição conferida em fonte</div>') +
     (D ? '<button class="btn bloco mr-abrir" data-pg="' + P.pg + '">' + ic('livro') + 'Abrir: ' + esc(D.tit) + '</button>' : '') + '</div>';
@@ -5819,6 +5852,118 @@ PAGINAS.atividades = {
 
 </script>
 <script>
+window.FOTOS_DADOS = {};
+
+</script>
+<script>
+'use strict';
+/* ===== Fotos reais (Wikimedia Commons, licenças livres) =====
+   FOTOS[chave] = { t: legenda, a: autor, l: licença, u: página no Commons }
+   O arquivo fica em img/<chave>.jpg (asset do APK, servido em https://ubatuba.local/<chave>.jpg).
+   Sem foto para a chave, o app continua usando a ilustração SVG. */
+var FOTOS = window.FOTOS_DADOS || {};
+
+/* chave de ilustração (arte) -> chave de foto, quando os nomes diferem */
+var FOTO_DE_ARTE = {
+  rStaden: 'staden', rAnchieta: 'anchieta', rNobrega: 'nobrega', rCunhambebe: 'cunhambebe', rFilipe: 'filipe',
+  baleia: 'jubarte', manguezal: 'mangue', caranguejo: 'uca', sapo: 'brachycephalus', surfeOnda: 'itamambuca',
+  igreja: 'matriz', cadeia: 'paco', presidio: 'presidio', vila: 'picinguaba', ilha: 'ilhaanchieta', serra: 'serra',
+  mata: 'mataatlantica', praia: 'praiagrande', cafe: 'sobrado', farinha: 'mandioca', mar: 'couves'
+};
+/* página -> foto do cabeçalho */
+var FOTO_PAGINA = {
+  h_iperoig: 'staden', h_staden: 'staden', h_anchieta: 'anchieta', h_fundacao: 'matriz', h_cafe: 'sobrado', h_escravidao: 'lagoinha',
+  h_ilha_anchieta: 'presidio', c_patrimonio: 'paco', c_surfe: 'itamambuca', c_comunidades: 'picinguaba', c_canoa: 'canoa',
+  c_fandango: 'fandango', c_festas: 'congada', c_culinaria: 'mandioca', n_mata: 'mataatlantica', n_bichos_mata: 'saira',
+  n_bichos_mar: 'tartaruga', n_vida_mar: 'tartaruga', n_manguezal: 'mangue', n_aves: 'fragata', n_arvores: 'guapuruvu',
+  n_mar_protegido: 'ilhaanchieta', n_visitantes: 'pinguim', n_insetos: 'morpho', n_mais_bichos: 'bugio', n_costao_praia: 'restinga',
+  g_praias: 'praiagrande', g_serra: 'serra', g_trilhas: 'corcovado', g_ilhas: 'couves', g_mar: 'felix', g_agua: 'prumirimcach'
+};
+/* pin do mapa real -> foto */
+var FOTO_PIN = {
+  matriz: 'matriz', sobrado: 'sobrado', paco: 'paco', lagoinha: 'lagoinha', presidio: 'presidio', anchieta: 'ilhaanchieta',
+  tamar: 'tamar', aquario: 'aquario', corcovado: 'corcovado', prumirimC: 'prumirimcach', couves: 'couves', itamambuca: 'itamambuca',
+  grande: 'praiagrande', lazaro: 'lazaro', picinguabaV: 'picinguaba', picinguabaN: 'picinguaba', almada: 'almada', puruba: 'puruba',
+  quilCacandoca: 'cacandoca', iperoig: 'cruzeiro', camara: 'ubatubacentro', mandioca: 'ubatumirim'
+};
+
+function chaveFoto(k) { if (!k) return null; if (FOTOS[k]) return k; var m = FOTO_DE_ARTE[k]; return m && FOTOS[m] ? m : null; }
+function creditoFoto(k) { var F = FOTOS[k]; return F ? 'Foto: ' + F.a + ' · ' + F.l : ''; }
+
+/* <figure> com a foto; se o arquivo faltar, volta para a ilustração */
+function foto(k, cls, artePadrao) {
+  var F = FOTOS[k];
+  if (!F) return artePadrao ? arte(artePadrao) : '';
+  return '<figure class="foto ' + (cls || '') + '" data-foto="' + k + '"><img src="' + k + '.jpg" alt="' + esc(F.t) + '" loading="lazy" decoding="async"' +
+    ' onerror="this.parentNode.classList.add(\'sem\')"><figcaption>' + esc(F.a) + ' · ' + esc(F.l) + '</figcaption></figure>';
+}
+
+/* ilustração ou foto, para cards */
+function arteOuFoto(k, cls) { var f = chaveFoto(k); return f ? foto(f, cls || 'f-card') : arte(k); }
+
+/* foto em tela cheia ao tocar */
+function abrirFoto(k) {
+  var F = FOTOS[k]; if (!F) return;
+  var d = document.createElement('div');
+  d.className = 'lbox';
+  d.innerHTML = '<img src="' + k + '.jpg" alt="' + esc(F.t) + '"><div class="lbox-c"><b>' + esc(F.t) + '</b><span>' + esc(F.a) + ' · ' + esc(F.l) +
+    '</span><span class="mut">Wikimedia Commons</span></div><button class="lbox-x" aria-label="Fechar">✕</button>';
+  d.onclick = function () { d.classList.remove('on'); setTimeout(function () { d.remove(); }, 220); FECHAR_FOTO = null; };
+  document.body.appendChild(d);
+  requestAnimationFrame(function () { d.classList.add('on'); });
+  FECHAR_FOTO = function () { d.onclick(); };
+}
+var FECHAR_FOTO = null;
+document.addEventListener('click', function (e) {
+  var f = e.target.closest && e.target.closest('figure.foto[data-foto]');
+  if (f && !f.classList.contains('sem') && !e.target.closest('button,[data-go]')) abrirFoto(f.getAttribute('data-foto'));
+});
+
+/* ---------- galeria ---------- */
+var GALERIA_GRUPOS = [
+  ['Lugares e história', ['sobrado', 'matriz', 'paco', 'lagoinha', 'presidio', 'ilhaanchieta', 'picinguaba', 'ubatubacentro', 'cruzeiro', 'tamar', 'aquario', 'staden', 'anchieta', 'nobrega', 'cunhambebe']],
+  ['Praias, serra e ilhas', ['praiagrande', 'itamambuca', 'felix', 'lazaro', 'almada', 'enseada', 'maranduba', 'cacandoca', 'puruba', 'ubatumirim', 'couves', 'serra', 'corcovado', 'prumirimcach', 'mataatlantica', 'restinga', 'mangue']],
+  ['Bichos', ['saira', 'tucano', 'araponga', 'bugio', 'quati', 'jaguatirica', 'preguica', 'paca', 'lontra', 'jararaca', 'brachycephalus', 'morpho', 'jatai', 'tartaruga', 'boto', 'jubarte', 'bryde', 'pinguim', 'gaivota', 'fragata', 'atoba', 'tainha', 'mero', 'camarao', 'cavalo', 'polvo', 'ourico', 'uca', 'guaiamum', 'coralsol']],
+  ['Plantas', ['jucara', 'guapuruvu', 'quaresmeira', 'manaca', 'embauba', 'ipe', 'xaxim', 'bromelia', 'pitanga', 'cambuci', 'mandioca']],
+  ['Cultura', ['canoa', 'fandango', 'congada', 'folia', 'filipe']]
+];
+PAGINAS.galeria = {
+  tit: 'Galeria de fotos', sub: 'Ubatuba em imagens reais',
+  html: function () {
+    var n = Object.keys(FOTOS).length;
+    if (!n) return '<div class="vazio">Nenhuma foto neste pacote.</div>';
+    return '<p class="mut">' + n + ' fotos com licença livre do Wikimedia Commons. Toque numa foto para ampliar e ver o autor.</p>' +
+      GALERIA_GRUPOS.map(function (G) {
+        var ks = G[1].filter(function (k) { return FOTOS[k]; });
+        if (!ks.length) return '';
+        return '<h2 class="gal-h">' + esc(G[0]) + '</h2><div class="gal">' + ks.map(function (k) {
+          return '<figure class="foto f-gal" data-foto="' + k + '"><img src="' + k + '.jpg" alt="' + esc(FOTOS[k].t) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'sem\')"><figcaption>' + esc(FOTOS[k].t) + '</figcaption></figure>';
+        }).join('') + '</div>';
+      }).join('');
+  }
+};
+
+/* créditos das fotos (usado na página Créditos) */
+function creditosFotos() {
+  var ks = Object.keys(FOTOS).sort(function (a, b) { return FOTOS[a].t.localeCompare(FOTOS[b].t); });
+  if (!ks.length) return '';
+  return '<h2>Fotos</h2><p class="mut">Todas do Wikimedia Commons, reduzidas para o app. Licenças: domínio público, CC0, CC BY ou CC BY-SA (a obra derivada segue a mesma licença).</p><ul class="cred-fotos">' +
+    ks.map(function (k) { var F = FOTOS[k]; return '<li><b>' + esc(F.t) + '</b>: ' + esc(F.a) + ' · ' + esc(F.l) + ' — <a href="' + esc(F.u) + '" target="_blank" rel="noopener">ver no Commons</a></li>'; }).join('') + '</ul>';
+}
+
+/* foto de cada categoria na tela inicial */
+var FOTO_CAT = { historia: 'sobrado', natureza: 'saira', cultura: 'canoa', geografia: 'praiagrande', politica: 'paco' };
+
+/* faixa de fotos na tela inicial (rolagem horizontal) */
+function faixaFotos() {
+  var ks = ['couves', 'sobrado', 'saira', 'picinguaba', 'tartaruga', 'matriz', 'serra', 'itamambuca', 'quaresmeira', 'canoa', 'jubarte', 'lagoinha'].filter(function (k) { return FOTOS[k]; });
+  if (ks.length < 3) return '';
+  return sec('Ubatuba em fotos', ['galeria', 'Galeria']) + '<div class="faixa">' +
+    ks.map(function (k) { return '<figure class="foto f-faixa" data-foto="' + k + '"><img src="' + k + '.jpg" alt="' + esc(FOTOS[k].t) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'sem\')"><figcaption>' + esc(FOTOS[k].t) + '</figcaption></figure>'; }).join('') + '</div>';
+}
+
+</script>
+<script>
 'use strict';
 /* ===== Roteador, Início, Progresso, Roteiro, Busca e inicialização ===== */
 var PILHA = [];
@@ -5865,6 +6010,7 @@ var _sairT = 0, VOLTANDO = false;
 var App = {
   ir: ir,
   voltar: function () {
+    if (window.FECHAR_FOTO) { FECHAR_FOTO(); return; }
     if (sheetAberta()) { fecharSheet(); return; }
     if (PILHA.length > 1) { PILHA.pop(); var t = PILHA[PILHA.length - 1]; VOLTANDO = true; ir(t[0], t[1], false); return; }
     if (PAG_ATUAL[0] !== 'inicio') { irAba('inicio'); return; }
@@ -5905,12 +6051,13 @@ PAGINAS.inicio = {
   html: function () {
     var h = '<button class="hero" data-go="mapa" style="display:block;width:100%;text-align:left">' + previaMapa() + '<div class="hero-sombra"></div><div class="hero-c"><span class="chip ouro" style="align-self:flex-start">' + ic('ancora') + ' Mapa-jogo</span><h1>Navegue pela história de Ubatuba</h1><p>Ilhas temáticas, marcos históricos e o seu barco caiçara.</p></div></button>';
     h += '<button class="item mr-card" data-go="mapareal" data-push="1"><span class="mr-card-ic">' + ic('alvo') + '</span><div class="item-t"><b>Mapa real de Ubatuba</b><span>' + PINS.length + ' lugares onde a história aconteceu</span></div>' + ic('seta') + '</button>';
+    h += faixaFotos();
     h += painelProgresso();
     var dev = leitnerDevidas().length;
     h += '<div class="grade2"><button class="card" style="margin:0;text-align:left" data-go="desafio" data-push="1">' + ic('fogo') + '<h3 style="margin-top:6px">Desafio do dia</h3><div class="mut">' + (ST.desafio.feito === hoje() ? 'Feito hoje ✓' : '5 perguntas') + '</div></button>' +
       '<button class="card" style="margin:0;text-align:left" data-go="revisao" data-push="1">' + ic('repetir') + '<h3 style="margin-top:6px">Revisão</h3><div class="mut">' + (dev ? dev + ' para hoje' : 'Em dia') + '</div></button></div>';
     h += sec('Descubra Ubatuba', ['estudar', 'Tudo']) + '<div class="grade2">' + Object.keys(CATS).map(function (c) {
-      return '<button class="ccard" data-go="categoria:' + c + '" data-push="1">' + arte(CATS[c].arte) + '<div class="ccard-c"><h3 style="font-size:16px">' + CATS[c].n + '</h3><p>' + CATS[c].d + '</p></div></button>';
+      return '<button class="ccard" data-go="categoria:' + c + '" data-push="1">' + (window.arteOuFoto ? arteOuFoto(FOTO_CAT[c] || CATS[c].arte) : arte(CATS[c].arte)) + '<div class="ccard-c"><h3 style="font-size:16px">' + CATS[c].n + '</h3><p>' + CATS[c].d + '</p></div></button>';
     }).join('') + '<button class="ccard" data-go="linha" data-push="1">' + arte('livro') + '<div class="ccard-c"><h3 style="font-size:16px">Linha do tempo</h3><p>De 1554 até hoje</p></div></button></div>';
     h += sec('Bichos e plantas daqui', ['n_bichos_mata', 'Ver']) + '<div class="lst">' + ['n_bichos_mar', 'n_bichos_mata', 'n_plantas'].map(itemPagina).join('') + '</div>';
     h += '<div class="nota" style="text-align:center">Conteúdo para estudo, com fontes em cada página. <button class="sec-l" data-go="creditos" data-push="1">Créditos e fontes</button></div>';
@@ -5958,7 +6105,7 @@ PAGINAS.creditos = {
   tit: 'Créditos e fontes', sub: 'De onde vêm as informações',
   html: function () {
     var fontes = {}; ORDEM.forEach(function (id) { (CONTEUDOS[id].fontes || []).forEach(function (f) { fontes[typeof f === 'string' ? f : f[0]] = f; }); });
-    return CREDITOS.map(function (c) { return '<div class="card"><h3>' + esc(c[0]) + '</h3><p class="mut" style="margin:4px 0 0">' + esc(c[1]) + '</p></div>'; }).join('') +
+    return (window.creditosFotos ? '<div class="card">' + creditosFotos() + '</div>' : '') + CREDITOS.map(function (c) { return '<div class="card"><h3>' + esc(c[0]) + '</h3><p class="mut" style="margin:4px 0 0">' + esc(c[1]) + '</p></div>'; }).join('') +
       sec('Todas as fontes citadas') + '<div class="card nota" style="margin-top:0;border:0"><div class="mut">Consultadas em ' + CONSULTA + '.</div><ul>' + Object.keys(fontes).sort().map(function (k) { return htmlFonte(fontes[k]); }).join('') + '</ul></div>';
   }
 };

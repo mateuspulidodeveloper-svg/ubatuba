@@ -53,7 +53,8 @@ function pinIcone(P) {
 }
 function popupPin(P) {
   var D = CONTEUDOS[P.pg];
-  return '<div class="mr-pop"><span class="chip chip-cat" style="background:' + CATS[P.c].cor + '">' + ic(CATS[P.c].ic) + esc(CATS[P.c].n) + '</span>' +
+  var fk = window.FOTO_PIN && FOTO_PIN[P.id];
+  return '<div class="mr-pop">' + (fk && FOTOS[fk] ? foto(fk, 'f-pop') : '') + '<span class="chip chip-cat" style="background:' + CATS[P.c].cor + '">' + ic(CATS[P.c].ic) + esc(CATS[P.c].n) + '</span>' +
     '<h3>' + esc(P.n) + '</h3><div class="mr-k">' + esc(P.k) + '</div><p>' + esc(P.d) + '</p>' +
     (P.aprox ? '<div class="mr-aprox">Posição aproximada (cerca de 1 km)</div>' : '<div class="mr-aprox ok">Posição conferida em fonte</div>') +
     (D ? '<button class="btn bloco mr-abrir" data-pg="' + P.pg + '">' + ic('livro') + 'Abrir: ' + esc(D.tit) + '</button>' : '') + '</div>';

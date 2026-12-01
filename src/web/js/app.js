@@ -44,6 +44,7 @@ var _sairT = 0, VOLTANDO = false;
 var App = {
   ir: ir,
   voltar: function () {
+    if (window.FECHAR_FOTO) { FECHAR_FOTO(); return; }
     if (sheetAberta()) { fecharSheet(); return; }
     if (PILHA.length > 1) { PILHA.pop(); var t = PILHA[PILHA.length - 1]; VOLTANDO = true; ir(t[0], t[1], false); return; }
     if (PAG_ATUAL[0] !== 'inicio') { irAba('inicio'); return; }
@@ -84,12 +85,13 @@ PAGINAS.inicio = {
   html: function () {
     var h = '<button class="hero" data-go="mapa" style="display:block;width:100%;text-align:left">' + previaMapa() + '<div class="hero-sombra"></div><div class="hero-c"><span class="chip ouro" style="align-self:flex-start">' + ic('ancora') + ' Mapa-jogo</span><h1>Navegue pela história de Ubatuba</h1><p>Ilhas temáticas, marcos históricos e o seu barco caiçara.</p></div></button>';
     h += '<button class="item mr-card" data-go="mapareal" data-push="1"><span class="mr-card-ic">' + ic('alvo') + '</span><div class="item-t"><b>Mapa real de Ubatuba</b><span>' + PINS.length + ' lugares onde a história aconteceu</span></div>' + ic('seta') + '</button>';
+    h += faixaFotos();
     h += painelProgresso();
     var dev = leitnerDevidas().length;
     h += '<div class="grade2"><button class="card" style="margin:0;text-align:left" data-go="desafio" data-push="1">' + ic('fogo') + '<h3 style="margin-top:6px">Desafio do dia</h3><div class="mut">' + (ST.desafio.feito === hoje() ? 'Feito hoje ✓' : '5 perguntas') + '</div></button>' +
       '<button class="card" style="margin:0;text-align:left" data-go="revisao" data-push="1">' + ic('repetir') + '<h3 style="margin-top:6px">Revisão</h3><div class="mut">' + (dev ? dev + ' para hoje' : 'Em dia') + '</div></button></div>';
     h += sec('Descubra Ubatuba', ['estudar', 'Tudo']) + '<div class="grade2">' + Object.keys(CATS).map(function (c) {
-      return '<button class="ccard" data-go="categoria:' + c + '" data-push="1">' + arte(CATS[c].arte) + '<div class="ccard-c"><h3 style="font-size:16px">' + CATS[c].n + '</h3><p>' + CATS[c].d + '</p></div></button>';
+      return '<button class="ccard" data-go="categoria:' + c + '" data-push="1">' + (window.arteOuFoto ? arteOuFoto(FOTO_CAT[c] || CATS[c].arte) : arte(CATS[c].arte)) + '<div class="ccard-c"><h3 style="font-size:16px">' + CATS[c].n + '</h3><p>' + CATS[c].d + '</p></div></button>';
     }).join('') + '<button class="ccard" data-go="linha" data-push="1">' + arte('livro') + '<div class="ccard-c"><h3 style="font-size:16px">Linha do tempo</h3><p>De 1554 até hoje</p></div></button></div>';
     h += sec('Bichos e plantas daqui', ['n_bichos_mata', 'Ver']) + '<div class="lst">' + ['n_bichos_mar', 'n_bichos_mata', 'n_plantas'].map(itemPagina).join('') + '</div>';
     h += '<div class="nota" style="text-align:center">Conteúdo para estudo, com fontes em cada página. <button class="sec-l" data-go="creditos" data-push="1">Créditos e fontes</button></div>';
@@ -137,7 +139,7 @@ PAGINAS.creditos = {
   tit: 'Créditos e fontes', sub: 'De onde vêm as informações',
   html: function () {
     var fontes = {}; ORDEM.forEach(function (id) { (CONTEUDOS[id].fontes || []).forEach(function (f) { fontes[typeof f === 'string' ? f : f[0]] = f; }); });
-    return CREDITOS.map(function (c) { return '<div class="card"><h3>' + esc(c[0]) + '</h3><p class="mut" style="margin:4px 0 0">' + esc(c[1]) + '</p></div>'; }).join('') +
+    return (window.creditosFotos ? '<div class="card">' + creditosFotos() + '</div>' : '') + CREDITOS.map(function (c) { return '<div class="card"><h3>' + esc(c[0]) + '</h3><p class="mut" style="margin:4px 0 0">' + esc(c[1]) + '</p></div>'; }).join('') +
       sec('Todas as fontes citadas') + '<div class="card nota" style="margin-top:0;border:0"><div class="mut">Consultadas em ' + CONSULTA + '.</div><ul>' + Object.keys(fontes).sort().map(function (k) { return htmlFonte(fontes[k]); }).join('') + '</ul></div>';
   }
 };
