@@ -106,6 +106,10 @@ PAGINAS.estudar = {
       '<button class="card" style="text-align:left;margin:0" data-go="resumos" data-push="1">' + ic('lista') + '<h3 style="margin-top:6px">Resumo para prova</h3><div class="mut">Pontos-chave</div></button>' +
       '<button class="card" style="text-align:left;margin:0" data-go="atividades" data-push="1">' + ic('bandeira') + '<h3 style="margin-top:6px">Atividades</h3><div class="mut">Fora do app</div></button>' +
       '<button class="card" style="text-align:left;margin:0" data-go="trilhas" data-push="1">' + ic('bandeira') + '<h3 style="margin-top:6px">Trilhas prontas</h3><div class="mut">Roteiros de estudo</div></button>' +
+      '<button class="card" style="text-align:left;margin:0" data-go="galeria" data-push="1">' + ic('onda') + '<h3 style="margin-top:6px">Galeria de fotos</h3><div class="mut">Ubatuba em imagens</div></button>' +
+      '<button class="card" style="text-align:left;margin:0" data-go="album" data-push="1">' + ic('estrela') + '<h3 style="margin-top:6px">Álbum de figurinhas</h3><div class="mut">Colecione as fotos</div></button>' +
+      '<button class="card" style="text-align:left;margin:0" data-go="parecidos" data-push="1">' + ic('busca') + '<h3 style="margin-top:6px">Parecidos</h3><div class="mut">Não confunda</div></button>' +
+      '<button class="card" style="text-align:left;margin:0" data-go="ontem" data-push="1">' + ic('ampulheta') + '<h3 style="margin-top:6px">Ontem e hoje</h3><div class="mut">Antes e depois</div></button>' +
       '</div>';
     Object.keys(CATS).forEach(function (c) {
       var ids = ORDEM.filter(function (id) { return CONTEUDOS[id].cat === c; });
