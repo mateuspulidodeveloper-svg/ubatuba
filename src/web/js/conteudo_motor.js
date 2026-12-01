@@ -71,7 +71,7 @@ function htmlBloco(b) {
     case 'lista': return '<ul>' + v.map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul>';
     case 'cards':
       return '<div class="cards">' + v.map(function (c) {
-        return '<div class="ccard">' + (c.foto && window.FOTOS && FOTOS[c.foto] ? foto(c.foto, 'f-card') : c.arte ? (window.arteOuFoto ? arteOuFoto(c.arte) : arte(c.arte)) : '') + '<div class="ccard-c"><h3>' + (c.emoji ? c.emoji + ' ' : '') + esc(c.t) + '</h3>' +
+        return '<div class="ccard">' + (window.fotoDoCard ? (fotoDoCard(c) ? foto(fotoDoCard(c), 'f-card') : '') : (c.arte ? arte(c.arte) : '')) + '<div class="ccard-c"><h3>' + (c.emoji ? c.emoji + ' ' : '') + esc(c.t) + '</h3>' +
           (c.sci ? '<div class="mut"><i>' + esc(c.sci) + '</i></div>' : '') + '<p>' + fmt(c.d || '') + '</p>' +
           (c.tags ? '<div class="ccard-tags">' + c.tags.map(function (g, i) { return '<span class="chip' + (i % 2 ? ' verde' : '') + '">' + esc(g) + '</span>'; }).join('') + '</div>' : '') +
           (c.onde ? '<div class="onde">' + ic('alvo') + '<span><b>Onde ver:</b> ' + esc(c.onde) + '</span></div>' : '') +
@@ -110,8 +110,9 @@ function htmlConteudo(D) {
   var ok = ST.pgOk[D.id];
   var h = '<div class="cont">';
   var fk = window.FOTOS ? (D.foto || FOTO_PAGINA[D.id]) : null;
-  if (fk && FOTOS[fk]) h += foto(fk, 'f-capa');
-  h += '<div class="cont-cab">' + arte(D.arte || CATS[D.cat].arte) + '<div><span class="chip chip-cat" style="background:' + CATS[D.cat].cor + '">' + ic(CATS[D.cat].ic) + esc(CATS[D.cat].n) + '</span>' +
+  var temCapa = fk && FOTOS[fk];
+  if (temCapa) h += foto(fk, 'f-capa');
+  h += '<div class="cont-cab' + (temCapa ? ' com-capa' : '') + '">' + (temCapa ? '' : arte(D.arte || CATS[D.cat].arte)) + '<div><span class="chip chip-cat" style="background:' + CATS[D.cat].cor + '">' + ic(CATS[D.cat].ic) + esc(CATS[D.cat].n) + '</span>' +
     (ok ? ' <span class="chip ouro">★ estudada</span>' : '') + '<h1 style="margin-top:6px">' + esc(D.tit) + '</h1>' + (D.sub ? '<div class="mut">' + esc(D.sub) + '</div>' : '') + '</div></div>';
   var simples = ST.cfg.nivel === 'simples' && D.simples;
   var pins = window.pinsDaPagina ? pinsDaPagina(D.id) : [];

@@ -295,3 +295,7 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.2;margin:0}
 .pr-dot{width:14px;height:14px;border-radius:50%;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px var(--linha)}
 .pr-x{font-style:italic}
 .pr-map{flex:none;width:44px;height:44px;border-radius:12px;background:var(--mar-c);color:var(--mar);display:grid;place-items:center}
+
+img.foto-arte{object-fit:cover;aspect-ratio:16/10;background:var(--card2)}
+.item img.foto-arte,.cont-cab img.foto-arte,.cat-cab img.foto-arte{aspect-ratio:1}
+.ccard:not(:has(.foto)) .ccard-c{border-top:4px solid var(--mar-c)}

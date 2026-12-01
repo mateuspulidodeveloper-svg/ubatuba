@@ -12,6 +12,36 @@ var FOTO_DE_ARTE = {
   igreja: 'matriz', cadeia: 'paco', presidio: 'presidio', vila: 'picinguaba', ilha: 'ilhaanchieta', serra: 'serra',
   mata: 'mataatlantica', praia: 'praiagrande', cafe: 'sobrado', farinha: 'mandioca', mar: 'couves'
 };
+
+/* título do card -> foto do próprio item */
+var FOTO_CARD = {
+  'Muitas canoas': 'canoa', 'Manuel da Nóbrega': 'nobrega', 'José de Anchieta': 'anchieta', 'Sobradão do Porto': 'sobrado', 'Paço da Nóbrega': 'paco',
+  'Ruínas do presídio': 'presidio', 'Natureza da ilha': 'presidiopraia', 'Capital do Surfe': 'itamambuca', 'Projeto TAMAR': 'tamar', 'Coral-sol': 'coralsol',
+  'Cunhambebe': 'cunhambebe', 'Hans Staden': 'staden', 'Ciccillo Matarazzo': 'ciccillo', 'Filipe Toledo': 'filipe', 'Igreja Matriz': 'matriz',
+  'Floresta da encosta': 'mataatlantica', 'Restinga': 'restinga', 'Manguezal': 'mangue', 'Costão rochoso': 'costao',
+  'Saíra-sete-cores': 'saira', 'Tucano-de-bico-verde': 'tucano', 'Araponga': 'araponga', 'Quati': 'quati', 'Jararaca': 'jararaca',
+  'Sapinhos-pingo-de-ouro': 'brachycephalus', 'Baleia-jubarte': 'jubarte', 'Gaivotão': 'gaivota', 'Fragata': 'fragata', 'Tainha': 'tainha',
+  'Mero': 'mero', 'Cavalo-marinho': 'cavalo', 'Guaiamum': 'guaiamum', 'Palmito-juçara': 'jucara', 'Guapuruvu': 'guapuruvu', 'Quaresmeira': 'quaresmeira',
+  'Manacá-da-serra': 'manaca', 'Bromélias': 'bromelia', 'Orquídeas': 'orquidea', 'Embaúba': 'embauba', 'Mangue-vermelho': 'mangue', 'Mandioca': 'mandioca',
+  'Palmito ilegal': 'jucara', 'Ocupação de encostas': 'encosta', 'Pinguim-de-magalhães': 'pinguim', 'Trinta-réis': 'trintareis', 'Caranguejo-uçá': 'uca',
+  'Paca': 'paca', 'Morcegos': 'morcego', 'Jiboia': 'jiboia', 'Coral-verdadeira': 'coralcobra', 'Teiú': 'teiu', 'Pererecas de bromélia': 'perereca',
+  'Robalo': 'robalo', 'Garoupa': 'garoupa', 'Polvo': 'polvo', 'Ouriço-do-mar': 'ourico', 'Estrela-do-mar': 'estrela', 'Coral-cérebro': 'coralcerebro',
+  'Jataí': 'jatai', 'Uruçu': 'urucu', 'Borboleta-azul': 'morpho', 'Jequitibá': 'jequitiba', 'Ipê': 'ipe', 'Cambuci': 'cambucifruta', 'Pitanga': 'pitanga',
+  'Araçá': 'araca', 'Aroeira-vermelha': 'aroeira', 'Xaxim': 'xaxim', 'Tiê-sangue': 'tiesangue', 'Tangará': 'tangara', 'Sabiá-una': 'sabiauna',
+  'Beija-flor-de-fronte-violeta': 'beijaflor', 'Jacuaçu': 'jacuacu', 'Maitaca-verde': 'maritaca', 'Tesourão': 'fragata', 'Trinta-réis-de-bico-vermelho': 'trintareis',
+  'Garça-branca-grande': 'garca', 'Martim-pescador-grande': 'martim', 'Bem-te-vi': 'bemtevi', 'Aranha-armadeira': 'armadeira', 'Peixe-borboleta': 'borboletapeixe',
+  'Sargentinho': 'sargentinho', 'Frade': 'frade', 'Budião': 'budiao', 'Grumixama': 'grumixama', 'Uvaia': 'uvaia', 'Cambucá': 'cambuca', 'Juçara': 'jucara',
+  'Abelhas e vespas': 'jatai', 'Ouriço': 'ourico',
+  'Canoa de um pau só': 'canoa', 'Casa de farinha': 'casafarinha', 'Fala caiçara': 'caicara', 'Fandango e ciranda': 'fandango2', 'Fandango caiçara': 'fandango2',
+  'Congada': 'congada', 'Azul-marinho': 'azulmarinho', 'Farinha de mandioca': 'farinhamandioca', 'Tainha assada': 'tainhaassada', 'Polpa de juçara': 'jucara',
+  'A Gruta que Chora': 'sununga', 'Os seres da mata': 'mataatlantica', 'Canoas e remos': 'canoa', 'Cestaria': 'cestaria', 'Redes de pesca': 'redepesca',
+  'Ruínas da Lagoinha': 'lagoinha', 'Ilha Anchieta': 'presidio', 'Cambury': 'camburi', 'Fazenda (Picinguaba)': 'fazenda', 'Caçandoca': 'cacandoca',
+  'Casa de reza': 'opy', 'Itamambuca': 'itamambuca', 'Santa Cruz': 'matriz', 'São Pedro Pescador': 'saopedro', 'Picinguaba': 'picinguaba', 'Almada': 'almada',
+  'Ubatumirim': 'ubatumirim', 'Puruba': 'puruba', 'Enseada': 'enseada', 'Perequê-Açu': 'perequeacu', 'Museu Washington de Oliveira': 'museuwashington',
+  '"Duas viagens ao Brasil"': 'tupinamba', 'Ilha do Mar Virado': 'marvirado', 'Ilha das Couves': 'couves', 'Ilha do Prumirim': 'ilhaprumirim',
+  'Cachoeira do Prumirim': 'prumirimcach', 'Rios que descem da serra': 'rioindaia', 'Trilha das Sete Praias': 'sete', 'Pico do Corcovado': 'corcovado',
+  'Prefeitura (Executivo)': 'prefeitura', 'Câmara Municipal (Legislativo)': 'camara', 'Sessões da Câmara': 'camara', 'Mesa Diretora': 'camara'
+};
 /* página -> foto do cabeçalho */
 var FOTO_PAGINA = {
   h_iperoig: 'staden', h_staden: 'staden', h_tamoios: 'anchieta', h_personagens: 'anchieta', h_ciencia: 'aquario', h_hoje: 'ubatubacentro', h_seculo20: 'ubatubacentro', h_fundacao: 'matriz', h_cafe: 'sobrado', h_escravidao: 'lagoinha',
@@ -103,4 +133,22 @@ function faixaFotos() {
   if (ks.length < 3) return '';
   return sec('Ubatuba em fotos', ['galeria', 'Galeria']) + '<div class="faixa">' +
     ks.map(function (k) { return '<figure class="foto f-faixa" data-foto="' + k + '"><img src="' + k + '.jpg" alt="' + esc(FOTOS[k].t) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'sem\')"><figcaption>' + esc(FOTOS[k].t) + '</figcaption></figure>'; }).join('') + '</div>';
+}
+
+/* ---------- fotos no lugar das ilustrações ----------
+   arte(k) devolve a foto real quando existe uma para a chave (ou para o que ela representa);
+   só ícones abstratos (livro, leis, balança...) continuam desenhados. */
+var _arteSVG = arte;
+arte = function (k, extra) {
+  var f = chaveFoto(k);
+  if (f) return '<img class="arte foto-arte ' + (extra || '') + '" src="' + f + '.jpg" alt="' + esc(FOTOS[f].t) + '" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">';
+  return _arteSVG(k, extra);
+};
+/* foto de um card de conteúdo: só a foto do próprio item (nunca a de outro item parecido) */
+function fotoDoCard(c) {
+  var k = c.foto && FOTOS[c.foto] ? c.foto : (FOTO_CARD[c.t] && FOTOS[FOTO_CARD[c.t]] ? FOTO_CARD[c.t] : null);
+  if (k) return k;
+  /* sem mapeamento: aceita a foto da ilustração só se a legenda tiver o nome do item */
+  var a = chaveFoto(c.arte), p = norm(c.t).split(/[^a-z0-9]+/)[0];
+  return a && p && p.length > 3 && norm(FOTOS[a].t).indexOf(p) >= 0 ? a : null;
 }
