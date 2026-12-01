@@ -14,12 +14,12 @@ var FOTO_DE_ARTE = {
 };
 /* página -> foto do cabeçalho */
 var FOTO_PAGINA = {
-  h_iperoig: 'staden', h_staden: 'staden', h_anchieta: 'anchieta', h_fundacao: 'matriz', h_cafe: 'sobrado', h_escravidao: 'lagoinha',
+  h_iperoig: 'staden', h_staden: 'staden', h_tamoios: 'anchieta', h_personagens: 'anchieta', h_ciencia: 'aquario', h_hoje: 'ubatubacentro', h_seculo20: 'ubatubacentro', h_fundacao: 'matriz', h_cafe: 'sobrado', h_escravidao: 'lagoinha',
   h_ilha_anchieta: 'presidio', c_patrimonio: 'paco', c_surfe: 'itamambuca', c_comunidades: 'picinguaba', c_canoa: 'canoa',
-  c_fandango: 'fandango', c_festas: 'congada', c_culinaria: 'mandioca', n_mata: 'mataatlantica', n_bichos_mata: 'saira',
-  n_bichos_mar: 'tartaruga', n_vida_mar: 'tartaruga', n_manguezal: 'mangue', n_aves: 'fragata', n_arvores: 'guapuruvu',
-  n_mar_protegido: 'ilhaanchieta', n_visitantes: 'pinguim', n_insetos: 'morpho', n_mais_bichos: 'bugio', n_costao_praia: 'restinga',
-  g_praias: 'praiagrande', g_serra: 'serra', g_trilhas: 'corcovado', g_ilhas: 'couves', g_mar: 'felix', g_agua: 'prumirimcach'
+  c_caicara: 'caicara', c_pesca: 'canoa', c_festas: 'congada', c_culinaria: 'mandioca', n_mata: 'mataatlantica', n_bichos_mata: 'saira',
+  n_bichos_mar: 'tartaruga', n_vida_mar: 'tartaruga', n_manguezal: 'mangue', n_aves_migracao: 'atoba', n_ameacas: 'coralsol', n_arvores: 'guapuruvu',
+  n_mar_protegido: 'ilhaanchieta', n_plantas: 'manaca', n_insetos: 'morpho', n_mais_bichos: 'bugio', n_costao_praia: 'restinga',
+  g_praias: 'praiagrande', g_serra_rios: 'serra', g_trilhas: 'corcovado', g_ilhas_clima: 'couves', g_mar: 'felix', g_agua: 'prumirimcach'
 };
 /* pin do mapa real -> foto */
 var FOTO_PIN = {
@@ -98,7 +98,8 @@ var FOTO_CAT = { historia: 'sobrado', natureza: 'saira', cultura: 'canoa', geogr
 
 /* faixa de fotos na tela inicial (rolagem horizontal) */
 function faixaFotos() {
-  var ks = ['couves', 'sobrado', 'saira', 'picinguaba', 'tartaruga', 'matriz', 'serra', 'itamambuca', 'quaresmeira', 'canoa', 'jubarte', 'lagoinha'].filter(function (k) { return FOTOS[k]; });
+  var ks = ['couves', 'ubatubacentro', 'sobrado', 'saira', 'picinguaba', 'tartaruga', 'matriz', 'serra', 'itamambuca', 'quaresmeira', 'canoa', 'jubarte', 'lagoinha'].filter(function (k) { return FOTOS[k]; });
+  Object.keys(FOTOS).forEach(function (k) { if (ks.indexOf(k) < 0 && ks.length < 12) ks.push(k); });
   if (ks.length < 3) return '';
   return sec('Ubatuba em fotos', ['galeria', 'Galeria']) + '<div class="faixa">' +
     ks.map(function (k) { return '<figure class="foto f-faixa" data-foto="' + k + '"><img src="' + k + '.jpg" alt="' + esc(FOTOS[k].t) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'sem\')"><figcaption>' + esc(FOTOS[k].t) + '</figcaption></figure>'; }).join('') + '</div>';
