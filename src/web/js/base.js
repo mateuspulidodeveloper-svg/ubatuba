@@ -74,12 +74,13 @@ function compartilhar(t) {
 /* ---------- folha de baixo para cima ---------- */
 var _sheetFechar = null;
 function abrirSheet(html, aoFechar) {
-  var c = $('#sheetC'); c.innerHTML = html; c.scrollTop = 0;
+  var c = $('#sheetC'); c.innerHTML = html; c.scrollTop = 0; _sheetT = Date.now();
   $('#sheet').classList.add('on'); $('#veu').classList.add('on');
   _sheetFechar = aoFechar || null;
   if (window.ligarEventos) ligarEventos(c);
   return c;
 }
+var _sheetT = 0;
 function sheetAberta() { return $('#sheet').classList.contains('on'); }
 function fecharSheet() {
   $('#sheet').classList.remove('on'); $('#veu').classList.remove('on');

@@ -388,7 +388,32 @@ function obterMundo() {
   if (ARQ_CACHE && ARQ_CACHE.url) try { URL.revokeObjectURL(ARQ_CACHE.url); } catch (e) { }
   ARQ_CACHE = { chave: chave, mundo: mundo, url: url, ms: Math.round(performance.now() - t0), tamanho: svg.length };
   window.ARQ_MUNDO = mundo;
+  rasterizarMundo(ARQ_CACHE);
   return ARQ_CACHE;
+}
+/* O desenho vetorial gigante (6000 x 4400) é convertido UMA vez numa imagem bitmap (JPEG, metade da resolução).
+   Assim o zoom e o arrasto só movem uma foto pronta: o aparelho não precisa redesenhar o vetor a cada zoom,
+   o que travava celulares mais simples. Se a conversão falhar, o mapa continua com o SVG. */
+var ARQ_BMP_K = 0.5;
+function rasterizarMundo(cache) {
+  cache.bmp = null; cache.aoBmp = [];
+  try {
+    var im = new Image();
+    im.onload = function () {
+      setTimeout(function () {
+        try {
+          var c = document.createElement('canvas'); c.width = Math.round(ARQ_W * ARQ_BMP_K); c.height = Math.round(ARQ_H * ARQ_BMP_K);
+          var g = c.getContext('2d'); g.fillStyle = '#1683a8'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+          c.toBlob(function (bl) {
+            if (!bl || ARQ_CACHE !== cache) return;
+            cache.bmp = URL.createObjectURL(bl);
+            cache.aoBmp.forEach(function (f) { try { f(cache.bmp); } catch (e) { } }); cache.aoBmp = [];
+          }, 'image/jpeg', 0.9);
+        } catch (e) { }
+      }, 30);
+    };
+    im.src = cache.url;
+  } catch (e) { }
 }
 function ilhaDe(id) { return ARQ_CACHE.mundo.ilhas.filter(function (i) { return i.I.id === id; })[0]; }
 
@@ -410,8 +435,9 @@ PAGINAS.mapa = {
 function iniciarMapa(pg) {
   var cache = obterMundo(), mundo = cache.mundo, vp = $('#arqVp', pg), cam = $('#arqCam', pg);
   cam.style.width = ARQ_W + 'px'; cam.style.height = ARQ_H + 'px';
-  cam.innerHTML = '<img class="arq-img" src="' + cache.url + '" width="' + ARQ_W + '" height="' + ARQ_H + '" alt="" draggable="false">' + desenharSobre(mundo) + '<div id="arqMov"></div>';
+  cam.innerHTML = '<img class="arq-img" src="' + (cache.bmp || cache.url) + '" width="' + ARQ_W + '" height="' + ARQ_H + '" alt="" draggable="false">' + desenharSobre(mundo) + '<div id="arqMov"></div>';
   var mov = $('#arqMov', cam);
+  if (!cache.bmp && cache.aoBmp) cache.aoBmp.push(function (u) { var im = $('.arq-img', cam); if (im) { var n = new Image(); n.onload = function () { im.src = u; }; n.src = u; } });
   /* objetos que se mexem: cada um num SVG pequeno próprio */
   function sv(w, h, conteudo, cls) { var d = document.createElement('div'); d.className = 'arq-mov ' + (cls || ''); d.innerHTML = '<svg width="' + w + '" height="' + h + '" viewBox="' + (-w / 2) + ' ' + (-h + 20) + ' ' + w + ' ' + h + '">' + conteudo + '</svg>'; d.style.marginLeft = (-w / 2) + 'px'; d.style.marginTop = (-h + 20) + 'px'; mov.appendChild(d); return d; }
   var pesca = mundo.barcos.map(function (b) { return { el: sv(120, 90, '<g transform="scale(1.3)">' + BARCOS.traineira.s + '</g>'), x: b[0], y: b[1], f: b[2] }; });
@@ -424,7 +450,7 @@ function iniciarMapa(pg) {
 
   /* câmera */
   var C = { x: 0, y: 0, s: .32, sujo: true }, vw = vp.clientWidth, vh = vp.clientHeight;
-  function limites() { vw = vp.clientWidth; vh = vp.clientHeight; var mn = Math.max(vw / ARQ_W, vh / ARQ_H); C.s = Math.max(mn, Math.min(1.1, C.s)); C.x = Math.min(0, Math.max(vw - ARQ_W * C.s, C.x)); C.y = Math.min(0, Math.max(vh - ARQ_H * C.s, C.y)); }
+  function limites() { vw = vp.clientWidth; vh = vp.clientHeight; var mn = Math.max(vw / ARQ_W, vh / ARQ_H); C.s = Math.max(mn, Math.min(0.8, C.s)); C.x = Math.min(0, Math.max(vw - ARQ_W * C.s, C.x)); C.y = Math.min(0, Math.max(vh - ARQ_H * C.s, C.y)); }
   function centrar(x, y) { C.x = vw / 2 - x * C.s; C.y = vh / 2 - y * C.s; limites(); C.sujo = true; }
   function zoomEm(px, py, f) { var wx = (px - C.x) / C.s, wy = (py - C.y) / C.s; C.s *= f; limites(); C.x = px - wx * C.s; C.y = py - wy * C.s; limites(); C.sujo = true; }
   limites(); centrar(nosso.x, nosso.y - 200);
@@ -441,6 +467,8 @@ function iniciarMapa(pg) {
     miniEu.setAttribute('cx', nosso.x.toFixed(0)); miniEu.setAttribute('cy', nosso.y.toFixed(0));
   }
   mini.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+  /* botões por cima do mapa: o toque neles não pode ser capturado pelo arrasto do mapa */
+  $$('.arq-b', pg).forEach(function (b) { b.addEventListener('pointerdown', function (e) { e.stopPropagation(); }); });
   mini.addEventListener('click', function (e) { var r = mini.getBoundingClientRect(); seguir = false; centrar((e.clientX - r.left) / MS, (e.clientY - r.top) / MS); });
 
   /* dia, noite e chuva (camadas leves por cima do mapa) */

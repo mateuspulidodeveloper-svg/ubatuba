@@ -219,7 +219,8 @@ function boasVindas() {
   $$('#abas [data-tab]').forEach(function (b) { b.onclick = function () { vibrar(6); irAba(b.getAttribute('data-tab')); }; });
   $('#bVoltar').innerHTML = ic('voltar'); $('#bVoltar').onclick = App.voltar;
   $('#bBusca').innerHTML = ic('busca'); $('#bBusca').onclick = abrirBusca;
-  $('#veu').onclick = fecharSheet;
+  /* o clique "fantasma" do mesmo toque que abriu a folha (ex.: toque numa ilha do mapa) não pode fechá-la */
+  $('#veu').onclick = function () { if (Date.now() - _sheetT > 450) fecharSheet(); };
   ligarEventos($('#sheetC'));
   atualizarMoedas();
   /* arrastar a folha para baixo fecha */
