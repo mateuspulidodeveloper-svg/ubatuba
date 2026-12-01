@@ -4,8 +4,8 @@ App Android de estudo sobre **Ubatuba (SP)** e o litoral norte paulista: histór
 
 ## O que o app tem
 
-- **68 páginas de conteúdo**, cada uma com:
-  - pelo menos 8 perguntas (568 ao todo), mais 177 de verdadeiro ou falso e 43 de "Quem sou eu?";
+- **74 páginas de conteúdo**, cada uma com:
+  - pelo menos 8 perguntas (620 ao todo), mais 192 de verdadeiro ou falso e 43 de "Quem sou eu?";
   - leitura Simples ou Completa e o botão "Ouvir esta página";
   - selos de confiança ("confirmado", "segundo a tradição", "fontes divergem");
   - fontes com link e data de consulta;
@@ -24,6 +24,9 @@ App Android de estudo sobre **Ubatuba (SP)** e o litoral norte paulista: histór
   - 39 pins com filtros, lista do norte para o sul e a linha do Trópico de Capricórnio;
   - pins com posição estimada vêm marcados como "aproximada";
   - o fundo do mapa precisa de internet.
+- **As 102 praias** da Secretaria Municipal de Turismo, com busca, filtros (mar calmo, ondas, trilha, barco, região) e camada no mapa real.
+- **Páginas novas:** Aves de Ubatuba (417 espécies), Encontros na trilha, Mergulho, Frutas da Mata Atlântica, Guia das praias e a taxa ambiental (TPA).
+- **Com fotos:** Galeria, Álbum de figurinhas, "Parecidos, mas diferentes", "Ontem e hoje" e o jogo "Onde foi esta foto?".
 - **Mapa-jogo 2.5D** com o Porto e 9 ilhas, minimapa e dia, noite e chuva.
 - **Torre da Memória** com 7 torres.
 - **Estudo:** revisão espaçada, desafio do dia, quiz, trilhas prontas, glossário, **Resumo para prova** e **Atividades fora do app** (visitas, entrevista, diário de campo, limpeza de praia).
