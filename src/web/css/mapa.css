@@ -49,3 +49,5 @@
 .mr-card{margin-bottom:14px;background:linear-gradient(90deg,var(--mar-c),var(--card))}
 .mr-card-ic{width:52px;height:52px;flex:none;border-radius:14px;background:var(--mar);color:#fff;display:grid;place-items:center}
 .leaflet-container{font-family:Inter,sans-serif}
+.mr-praias{position:absolute;left:10px;bottom:76px;z-index:500;box-shadow:0 3px 10px rgba(0,0,0,.25);background:#fff;color:#0f4c5c}
+.mr-praias.on{background:#2a9d8f;color:#fff}

@@ -6,7 +6,7 @@ paginaConteudo('n_aves_ubatuba', {
   intro: 'Um levantamento científico publicado em 2012 reuniu **417 espécies de aves** documentadas no município de Ubatuba, da praia ao alto da Serra do Mar.',
   simples: ['Ubatuba tem **417 espécies de aves** documentadas (estudo de 2012).', 'Muitas só existem na **Mata Atlântica**.', '**60 espécies** estão ameaçadas ou quase ameaçadas no Estado.', 'Para observar: silêncio, paciência e binóculo.'],
   blocos: [
-    ['p', 'O estudo de **Simpson, Cavarzere e Simpson** (revista *Papéis Avulsos de Zoologia*, 2012) juntou fotos, gravações e registros de museus. Resultado: **417 espécies**. Dessas, **11%** só existem no Brasil, **26%** são exclusivas da Mata Atlântica e **60** estão ameaçadas ou quase ameaçadas no Estado de São Paulo [[ok]].'],
+    ['p', 'O estudo de **Simpson, Cavarzere e Simpson** (revista Papéis Avulsos de Zoologia, 2012) juntou fotos, gravações e registros de museus. Resultado: **417 espécies**. Dessas, **11%** só existem no Brasil, **26%** são exclusivas da Mata Atlântica e **60** estão ameaçadas ou quase ameaçadas no Estado de São Paulo [[ok]].'],
     ['p', 'Guias de turismo citam números diferentes (de 117 a 463), porque contam lugares ou critérios diferentes [[div]]. O número científico para o município inteiro é **417**.'],
     ['sec', 'Na mata'],
     ['cards', [
@@ -171,7 +171,7 @@ paginaConteudo('g_guia_praias', {
       ['Félix (Norte)', 'Calmo no canto direito; ondas no esquerdo', 'Banho e surfe'],
       ['Itamambuca (Norte)', 'Ondas constantes', 'Surfe'],
       ['Vermelha do Norte (Norte)', 'Ondas fortes e tubulares', 'Surfistas experientes'],
-      ['Grande (Sul)', 'Ondas médias [[div]]', 'Movimento e quiosques'],
+      ['Grande (Sul)', 'Boas ondas para surfe', 'Movimento e quiosques'],
       ['Enseada (Sul)', 'Baía abrigada', 'Família e canoas'],
       ['Lázaro (Sul)', 'Calmo e raso', 'Crianças'],
       ['Domingas Dias (Sul)', 'Calmo, "piscina"', 'Crianças'],
@@ -197,7 +197,7 @@ paginaConteudo('g_guia_praias', {
     ['Que praia tem ondas fortes e tubulares, para surfistas experientes?', 'Vermelha do Norte', ['Domingas Dias', 'Maranduba', 'Enseada']]
   ],
   vf: [['Mar de tombo é aquele que fica fundo logo na beira.', true], ['Contra corrente de retorno, o certo é nadar direto para a areia com força.', false, 'O certo é nadar paralelo à praia.']],
-  fontes: [['Jovem Pan — melhores praias de Ubatuba para cada viajante', 'https://jovempan.com.br/brasil/as-melhores-praias-de-ubatuba-para-cada-tipo-de-viajante/'], ['DCI — praias para crianças no litoral norte', 'https://www.dci.com.br/dci-sp/conheca-11-praias-para-criancas-no-litoral-norte-de-sp/71668/amp'], ['Viagens e Caminhos — praias de Ubatuba', 'https://www.viagensecaminhos.com/ubatuba-sp/'], ['São Paulo Secreto — praias em Ubatuba', 'https://saopaulosecreto.com/praias-em-ubatuba/'], ['CETESB — balneabilidade das praias', 'https://cetesb.sp.gov.br/praias/']]
+  fontes: [['Secretaria Municipal de Turismo de Ubatuba — Praias', 'https://turismo.ubatuba.sp.gov.br/praias/'], ['Jovem Pan — melhores praias de Ubatuba para cada viajante', 'https://jovempan.com.br/brasil/as-melhores-praias-de-ubatuba-para-cada-tipo-de-viajante/'], ['DCI — praias para crianças no litoral norte', 'https://www.dci.com.br/dci-sp/conheca-11-praias-para-criancas-no-litoral-norte-de-sp/71668/amp'], ['Viagens e Caminhos — praias de Ubatuba', 'https://www.viagensecaminhos.com/ubatuba-sp/'], ['São Paulo Secreto — praias em Ubatuba', 'https://saopaulosecreto.com/praias-em-ubatuba/'], ['CETESB — balneabilidade das praias', 'https://cetesb.sp.gov.br/praias/']]
 });
 
 paginaConteudo('p_tpa', {
@@ -232,8 +232,10 @@ paginaConteudo('p_tpa', {
   fontes: [['Lei municipal nº 4.049/2017', 'https://www.ubatuba.sp.gov.br/diariooficial/lei_2017_4049'], ['Garagem 360 — valores e reajuste de 2025', 'https://garagem360.com.br/?p=303778'], ['Jovem Pan — início da cobrança (2023)', 'https://jovempan.com.br/noticias/brasil/ubatuba-comeca-a-cobrar-taxa-para-entrada-de-veiculos-de-turistas-nesta-quarta-veja-valores.html'], ['Band — projeto de aumento arquivado', 'https://www.band.com.br/economia/ubatuba-arquiva-projeto-de-lei-que-previa-aumento-da-tpa-entenda']]
 });
 
-/* página de natureza já existente ganha link para as aves */
+/* links para as páginas novas */
 (function () {
+  ['g_praias', 'g_guia_praias'].forEach(function (id) { var D = CONTEUDOS[id]; if (D) D.blocos.push(['html', '<button class="btn bloco" data-go="praias102" data-push="1" style="margin:6px 0 14px">' + ic('onda') + '<span>Ver todas as 102 praias, com filtros</span></button>']); });
+  if (CONTEUDOS.g_praias) CONTEUDOS.g_praias.fontes.push(['Secretaria Municipal de Turismo de Ubatuba — Praias (lista com 102 praias)', 'https://turismo.ubatuba.sp.gov.br/praias/']);
   var D = CONTEUDOS.n_aves_migracao;
   if (D) D.blocos.push(['destaque', 'Veja também a página **Aves de Ubatuba**, com 16 espécies da mata, da praia e do mar.']);
 })();

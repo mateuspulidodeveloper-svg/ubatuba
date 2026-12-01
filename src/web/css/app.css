@@ -287,3 +287,11 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.2;margin:0}
 .f-par{aspect-ratio:1;border-radius:12px}
 .f-par figcaption{display:none}
 .par ul{padding-left:18px}
+.pr-busca{width:100%;min-height:46px;border-radius:14px;border:1px solid var(--linha);background:var(--card);color:var(--tx);padding:0 14px;font:16px Inter,sans-serif;margin:10px 0}
+.pr-filtros{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.pr-f{min-height:36px;border:0;cursor:pointer}
+.pr-f.on{background:var(--mar);color:#fff}
+.pr-i{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;box-shadow:var(--som);padding:10px 12px}
+.pr-dot{width:14px;height:14px;border-radius:50%;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px var(--linha)}
+.pr-x{font-style:italic}
+.pr-map{flex:none;width:44px;height:44px;border-radius:12px;background:var(--mar-c);color:var(--mar);display:grid;place-items:center}

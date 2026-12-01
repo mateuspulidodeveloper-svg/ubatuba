@@ -103,7 +103,8 @@ PAGINAS.mapareal = {
     $$('.mr-f', pg).forEach(function (b) {
       b.onclick = function () { var c = b.getAttribute('data-c'); ativos[c] = !ativos[c]; b.classList.toggle('on', ativos[c]); filtrar(); };
     });
-    function focar(id) { var P = PINS.filter(function (x) { return x.id === id; })[0]; if (!P) return; if (!ativos[P.c]) { ativos[P.c] = true; $('.mr-f[data-c="' + P.c + '"]', pg).classList.add('on'); filtrar(); } mapa.setView(P.ll, 15); marcas[id].openPopup(); }
+    var CP = window.camadaPraias ? camadaPraias(mapa, pg) : null;
+    function focar(id) { if (CP && /^praia\d+$/.test(id)) { CP.focar(+id.slice(5)); return; } var P = PINS.filter(function (x) { return x.id === id; })[0]; if (!P) return; if (!ativos[P.c]) { ativos[P.c] = true; $('.mr-f[data-c="' + P.c + '"]', pg).classList.add('on'); filtrar(); } mapa.setView(P.ll, 15); marcas[id].openPopup(); }
     $('#mrLista', pg).onclick = function () {
       var L2 = PINS.slice().sort(function (a, b) { return b.ll[0] - a.ll[0]; });
       abrirSheet('<h2>' + ic('lista') + ' Lugares no mapa</h2><p class="mut">Do norte para o sul. Toque para ir até o ponto.</p><div class="lst">' + L2.map(function (P) {
