@@ -299,3 +299,5 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.2;margin:0}
 img.foto-arte{object-fit:cover;aspect-ratio:16/10;background:var(--card2)}
 .item img.foto-arte,.cont-cab img.foto-arte,.cat-cab img.foto-arte{aspect-ratio:1}
 .ccard:not(:has(.foto)) .ccard-c{border-top:4px solid var(--mar-c)}
+.pr-com-foto{flex-wrap:wrap}
+.f-praia{width:100%;aspect-ratio:16/8;border-radius:10px;margin-bottom:6px}

@@ -7,10 +7,13 @@ var FOTOS = window.FOTOS_DADOS || {};
 
 /* chave de ilustração (arte) -> chave de foto, quando os nomes diferem */
 var FOTO_DE_ARTE = {
-  rStaden: 'staden', rAnchieta: 'anchieta', rNobrega: 'nobrega', rCunhambebe: 'cunhambebe', rFilipe: 'filipe',
-  baleia: 'jubarte', manguezal: 'mangue', caranguejo: 'uca', sapo: 'brachycephalus', surfeOnda: 'itamambuca',
-  igreja: 'matriz', cadeia: 'paco', presidio: 'presidio', vila: 'picinguaba', ilha: 'ilhaanchieta', serra: 'serra',
-  mata: 'mataatlantica', praia: 'praiagrande', cafe: 'sobrado', farinha: 'mandioca', mar: 'couves'
+  rStaden: 'staden', rAnchieta: 'anchieta', rNobrega: 'nobrega', rCunhambebe: 'cunhambebe', rFilipe: 'filipe', rCiccillo: 'ciccillo',
+  baleia: 'jubarte', manguezal: 'mangue', caranguejo: 'uca', sapo: 'brachycephalus', surfeOnda: 'itamambuca', surfe: 'itamambuca',
+  igreja: 'matriz', cruz: 'matriz', cadeia: 'paco', presidio: 'presidio', vila: 'picinguaba', ilha: 'couves', serra: 'serra',
+  mata: 'mataatlantica', praia: 'praiagrande', farinha: 'casafarinha', mar: 'couves', uba: 'canoa', caicara: 'caicara',
+  coralSol: 'coralsol', camara: 'camara', azulMarinho: 'azulmarinho', saoPedro: 'saopedro', quilombo: 'cacandoca', aldeia: 'boavista',
+  oca: 'opy', cerco: 'redepesca', fandango: 'fandango2', peixe: 'tainha', fundo: 'ourico', figueira: 'jequitiba', parque: 'presidio',
+  trilha: 'sete', anchieta: 'anchieta', tamar: 'tamar', aquario: 'aquario', sobrado: 'sobrado', congada: 'congada'
 };
 
 /* título do card -> foto do próprio item */
@@ -44,19 +47,40 @@ var FOTO_CARD = {
 };
 /* página -> foto do cabeçalho */
 var FOTO_PAGINA = {
-  h_iperoig: 'staden', h_staden: 'staden', h_tamoios: 'anchieta', h_personagens: 'anchieta', h_ciencia: 'aquario', h_hoje: 'ubatubacentro', h_seculo20: 'ubatubacentro', h_fundacao: 'matriz', h_cafe: 'sobrado', h_escravidao: 'lagoinha',
-  h_ilha_anchieta: 'presidio', c_patrimonio: 'paco', c_surfe: 'itamambuca', c_comunidades: 'picinguaba', c_canoa: 'canoa',
-  c_caicara: 'caicara', c_pesca: 'canoa', c_festas: 'congada', c_culinaria: 'mandioca', n_mata: 'mataatlantica', n_bichos_mata: 'saira',
-  n_bichos_mar: 'tartaruga', n_vida_mar: 'tartaruga', n_manguezal: 'mangue', n_aves_migracao: 'atoba', n_ameacas: 'coralsol', n_arvores: 'guapuruvu',
-  n_mar_protegido: 'ilhaanchieta', n_plantas: 'manaca', n_insetos: 'morpho', n_mais_bichos: 'bugio', n_costao_praia: 'restinga',
-  g_praias: 'praiagrande', g_serra_rios: 'serra', g_trilhas: 'corcovado', g_ilhas_clima: 'couves', g_mar: 'felix', g_agua: 'prumirimcach'
+  h_origens: 'tupinamba', h_staden: 'staden', h_tamoios: 'cunhambebe', h_iperoig: 'anchieta', h_fundacao: 'matriz', h_escravidao: 'lagoinha',
+  h_cafe: 'sobrado', h_isolamento: 'picinguaba', h_ilha_anchieta: 'presidio', h_japoneses: 'presidiopraia', h_estradas: 'ubatubavista',
+  h_hoje: 'ubatubacentro', h_ciencia: 'aquario', h_personagens: 'anchieta', h_seculo18: 'lagoinha', h_seculo20: 'ubatubacentro', h_recentes: 'ubatubavista',
+  n_mata: 'mataatlantica', n_bichos_mata: 'saira', n_bichos_mar: 'tartaruga', n_plantas: 'manaca', n_ameacas: 'coralsol', n_mar_protegido: 'presidio',
+  n_aves_migracao: 'atoba', n_manguezal: 'mangue', n_mais_bichos: 'bugio', n_vida_mar: 'sargentinho', n_insetos: 'morpho', n_arvores: 'guapuruvu',
+  n_costao_praia: 'costao', n_calendario: 'jubarte', n_aves_ubatuba: 'saira', n_trilha_bichos: 'jararaca', n_mergulho: 'couves', n_frutas: 'grumixama',
+  c_caicara: 'caicara', c_fala: 'caicara', c_pesca: 'canoa', c_festas: 'congada', c_culinaria: 'azulmarinho', c_lendas: 'sununga', c_artesanato: 'cestaria',
+  c_patrimonio: 'paco', c_quilombos: 'cacandoca', c_guarani: 'boavista', c_surfe: 'itamambuca', c_linguas: 'boavista', c_religiosidade: 'matriz',
+  c_canoa: 'canoa', c_comunidades: 'picinguaba', c_saberes: 'aroeira', c_arte: 'museuwashington',
+  g_praias: 'praiagrande', g_numeros: 'ubatubavista', g_ilhas_clima: 'couves', g_serra_rios: 'serra', g_balneabilidade: 'enseada', g_bairros: 'ubatubavista',
+  g_agua: 'prumirimcach', g_trilhas: 'sete', g_economia: 'sobrado', g_mar: 'felix', g_clima_futuro: 'restinga', g_guia_praias: 'felix',
+  p_prefeitos: 'prefeitura', p_municipio: 'prefeitura', p_orcamento: 'prefeitura', p_debates: 'camara', p_leis: 'camara', p_participar: 'camara',
+  p_camara: 'camara', p_governo: 'prefeitura', p_eleicoes: 'camara', p_tpa: 'ubatubavista'
 };
 /* pin do mapa real -> foto */
 var FOTO_PIN = {
-  matriz: 'matriz', sobrado: 'sobrado', paco: 'paco', lagoinha: 'lagoinha', presidio: 'presidio', anchieta: 'ilhaanchieta',
-  tamar: 'tamar', aquario: 'aquario', corcovado: 'corcovado', prumirimC: 'prumirimcach', couves: 'couves', itamambuca: 'itamambuca',
-  grande: 'praiagrande', lazaro: 'lazaro', picinguabaV: 'picinguaba', picinguabaN: 'picinguaba', almada: 'almada', puruba: 'puruba',
-  quilCacandoca: 'cacandoca', iperoig: 'cruzeiro', camara: 'ubatubacentro', mandioca: 'ubatumirim'
+  iperoig: 'cruzeiro', matriz: 'matriz', sobrado: 'sobrado', paco: 'paco', lagoinha: 'lagoinha', presidio: 'presidiopraia', anchieta: 'presidio',
+  tamar: 'tamar', aquario: 'aquario', puruba: 'puruba', picinguabaN: 'fazenda', corcovado: 'corcovado', prumirimC: 'prumirimcach',
+  marvirado: 'marvirado', camburiP: 'camburi', itamambuca: 'itamambuca', vermelha: 'vermelha', grande: 'praiagrande', lazaro: 'lazaro',
+  galhetas: 'galhetas', quilCamburi: 'camburi', quilFazenda: 'fazenda', quilCacandoca: 'cacandoca', boavista: 'boavista', picinguabaV: 'picinguaba',
+  almada: 'almada', mandioca: 'ubatumirim', pereque: 'perequeacu', sununga: 'sununga', saopedro: 'saopedro', camara: 'camara', couves: 'couves',
+  seteprais: 'sete', enseada: 'enseada', fortaleza: 'fortaleza', toninhas: 'toninhas', iousp: 'ribeira'
+};
+/* praia da lista das 102 -> foto */
+var FOTO_PRAIA = {
+  'Almada': 'almada', 'Praia da Caçandoca': 'cacandoca', 'Praia da Domingas Dias': 'domingas', 'Praia da Enseada': 'enseada', 'Praia da Fazenda': 'fazenda',
+  'Praia da Fortaleza': 'fortaleza', 'Praia da Lagoinha': 'lagoinhapraia', 'Praia de Maranduba': 'maranduba', 'Praia da Maranduba': 'maranduba',
+  'Praia da Santa Rita': 'santarita', 'Praia da Sununga': 'sununga', 'Praia das Couves': 'couves', 'Praia das Galhetas': 'galhetas',
+  'Praia das Toninhas': 'toninhas', 'Praia de Itamambuca': 'itamambuca', 'Praia de Picinguaba': 'picinguabapraia', 'Praia do Camburi': 'camburi',
+  'Praia do Cedro': 'cedro', 'Praia do Félix': 'felix', 'Praia do Flamengo': 'flamengo', 'Praia do Cruzeiro (Iperoig)': 'cruzeiro', 'Praia do Itaguá': 'itagua',
+  'Praia do Lázaro': 'lazaro', 'Praia do Perequê-açú': 'perequeacu', 'Praia do Perequê-Mirim': 'pereque_mirim', 'Praia do Presídio': 'presidiopraia',
+  'Praia do Prumirim': 'prumirim', 'Praia do Puruba': 'puruba', 'Praia do Sapê': 'sape', 'Praia do Tenório': 'tenorio', 'Praia do Ubatumirim': 'ubatumirim',
+  'Praia Dura': 'dura', 'Praia Grande': 'praiagrande', 'Praia Vermelha do Centro': 'vermelhacentro', 'Praia Vermelha do Norte': 'vermelha',
+  'Saco da Ribeira': 'ribeira', 'Praia da Barra Seca': 'barraseca', 'Prainha do Prumirim': 'ilhaprumirim'
 };
 
 function chaveFoto(k) { if (!k) return null; if (FOTOS[k]) return k; var m = FOTO_DE_ARTE[k]; return m && FOTOS[m] ? m : null; }

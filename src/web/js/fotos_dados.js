@@ -1,5 +1,11 @@
 /* gerado a partir do Wikimedia Commons; licenças livres */
 window.FOTOS_DADOS = {
+"almada": {
+"t": "Praia da Almada",
+"a": "MATHIAS, M H from Guaratinguetá, Brasil",
+"l": "CC BY 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Praia_da_Almada,_Ubatuba,_Brasil_(14646027617).jpg"
+},
 "anchieta": {
 "t": "Padre José de Anchieta, por Benedito Calixto",
 "a": "Benedito Calixto",
@@ -12,11 +18,53 @@ window.FOTOS_DADOS = {
 "l": "CC BY-SA 3.0",
 "u": "https://commons.wikimedia.org/wiki/File:Aqu%C3%A1rio_de_Ubatuba_-_panoramio.jpg"
 },
+"araca": {
+"t": "Araçá",
+"a": "Edson Luis Fabro Gasperin (iNaturalist)",
+"l": "CC BY-SA 4.0",
+"u": "https://www.inaturalist.org/observations/24975864"
+},
+"araponga": {
+"t": "Araponga (macho)",
+"a": "publicité",
+"l": "CC BY 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Procnias_nudicollis_-Barcelona_Zoo,_Barcelona,_Catalonia,_Spain-8a.jpg"
+},
+"armadeira": {
+"t": "Aranha-armadeira",
+"a": "Techuser",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Wandering_spider.jpg"
+},
+"aroeira": {
+"t": "Aroeira-vermelha",
+"a": "Emma Walker (iNaturalist)",
+"l": "CC BY 4.0",
+"u": "https://www.inaturalist.org/observations/272198719"
+},
 "atoba": {
 "t": "Atobá-pardo com filhote",
 "a": "André Ganzarolli Martins",
 "l": "CC BY 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Casal_e_filhote_de_atob%C3%A1_(Sula_leucogaster)_nas_ilhas_Moleques_do_Sul,_sul_do_Brasil_2.jpg"
+},
+"beijaflor": {
+"t": "Beija-flor-de-fronte-violeta",
+"a": "Dario Sanches from SÃO PAULO, BRASIL",
+"l": "CC BY-SA 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:ThaluraniaGlaucopis200805DarioSanches.jpg"
+},
+"bemtevi": {
+"t": "Bem-te-vi",
+"a": "Rhododendrites",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Great_kiskadee_(70240).jpg"
+},
+"borboletapeixe": {
+"t": "Peixe-borboleta",
+"a": "The original uploader was Aquaimages at English Wikipedia.",
+"l": "CC BY-SA 2.5",
+"u": "https://commons.wikimedia.org/wiki/File:Banded_Butterflyfish.jpg"
 },
 "boto": {
 "t": "Boto-cinza",
@@ -24,17 +72,83 @@ window.FOTOS_DADOS = {
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:DELFIN_DEL_ORINOCO2.JPG"
 },
-"bryde": {
-"t": "Baleia-de-bryde",
+"brachycephalus": {
+"t": "Sapinho-pingo-de-ouro",
+"a": "Ariovaldo Giaretta",
+"l": "CC BY-SA 2.5",
+"u": "https://commons.wikimedia.org/wiki/File:Brachycephalus_ephippium02.jpg"
+},
+"bromelia": {
+"t": "Bromélia (Vriesea)",
 "a": "Autor desconhecido",
-"l": "Public domain",
-"u": "https://commons.wikimedia.org/wiki/File:Balaenoptera_brydei.jpg"
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Vriesea_duvaliana_HabitusInflorescence_BotGardBln0906.jpg"
+},
+"budiao": {
+"t": "Budião",
+"a": "LASZLO ILYES (laszlo-photo) from Cleveland, Ohio, USA",
+"l": "CC BY 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Sparisoma_viride.jpg"
 },
 "bugio": {
 "t": "Bugio-ruivo",
 "a": "Peter Schoen",
 "l": "CC BY-SA 2.0",
 "u": "https://commons.wikimedia.org/wiki/File:Brown_Howler_Monkey_6.jpg"
+},
+"cabecuda": {
+"t": "Tartaruga-cabeçuda",
+"a": "ukanda",
+"l": "CC BY 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Loggerhead_sea_turtle.jpg"
+},
+"caicara": {
+"t": "Comunidade caiçara",
+"a": "manufaturadeideias",
+"l": "CC BY-SA 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Comunidade_Cai%C3%A7ara_-_Ilha_do_Cardoso.jpg"
+},
+"cambuca": {
+"t": "Cambucá",
+"a": "Luciano Azzolioni",
+"l": "Public domain",
+"u": "https://commons.wikimedia.org/wiki/File:P_edulis_01.JPG"
+},
+"cambucifruta": {
+"t": "Cambuci (fruta)",
+"a": "Webysther Nunes",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Webysther_20190219235610_-_Fruta_do_cambuci_(Campomanesia_phaea)-_na_esquerda-direita_%C3%A9_o_fruto_maduro_e_no_centro_%C3%A9_o_fruto_verde.jpg"
+},
+"canoa": {
+"t": "Canoa caiçara",
+"a": "Adriano Perna",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Canoa_Cai%C3%A7ara.jpg"
+},
+"cavalo": {
+"t": "Cavalo-marinho (Hippocampus reidi)",
+"a": "Liné1",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Hippocampus_reidi_by_Line1.jpg"
+},
+"congada": {
+"t": "Rei e rainha do Congo (congada)",
+"a": "Alberto Lefèvre",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Rei_e_Rainha_do_Congo.jpg"
+},
+"coralcerebro": {
+"t": "Coral-cérebro",
+"a": "João D'Andretta (iNaturalist)",
+"l": "CC BY 4.0",
+"u": "https://www.inaturalist.org/observations/137420980"
+},
+"coralcobra": {
+"t": "Cobra-coral-verdadeira",
+"a": "Gsanjuan",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Coral_(Microrus_coralinnus.jpg"
 },
 "coralsol": {
 "t": "Coral-sol, espécie invasora",
@@ -48,11 +162,131 @@ window.FOTOS_DADOS = {
 "l": "CC BY 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:6_ILHA_DAS_COUVES_-_UBATUBA.jpg"
 },
+"cruzeiro": {
+"t": "Praia do Cruzeiro (Iperoig)",
+"a": "Deyves Martins",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Praia-do-cruzeiro-iperoig-ubatuba-170708-009.jpg"
+},
+"cunhambebe": {
+"t": "Cunhambebe (\"Quoniambec\") em gravura francesa do século XVI",
+"a": "André Thévet",
+"l": "Public domain",
+"u": "https://commons.wikimedia.org/wiki/File:Quoniambec.jpg"
+},
+"depente": {
+"t": "Tartaruga-de-pente",
+"a": "Hoffryan at English Wikipedia",
+"l": "Public domain",
+"u": "https://commons.wikimedia.org/wiki/File:Hawksbill_Turtle.jpg"
+},
+"embauba": {
+"t": "Embaúba",
+"a": "Victor Farjalla Pontes (iNaturalist)",
+"l": "CC BY 4.0",
+"u": "https://www.inaturalist.org/observations/89464322"
+},
+"enseada": {
+"t": "Praia da Enseada, Ubatuba",
+"a": "Deyves Martins",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Praia-da-enseada-ubatuba-180522-001.jpg"
+},
+"estrela": {
+"t": "Estrela-do-mar",
+"a": "Lucas Rodrigues (iNaturalist)",
+"l": "CC0",
+"u": "https://www.inaturalist.org/observations/206054423"
+},
+"felix": {
+"t": "Praia do Félix",
+"a": "oscar fava",
+"l": "CC BY 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Praia_do_F%C3%A9lix_(Praia_do_L%C3%BAcio),_Ubatuba_-_SP,_Brazil_-_panoramio.jpg"
+},
+"filipe": {
+"t": "Filipe Toledo, surfista de Ubatuba",
+"a": "Marcelo Martins",
+"l": "CC BY 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Filipe_Toledo_(2015).jpg"
+},
+"fortaleza": {
+"t": "Praia da Fortaleza",
+"a": "Bianca Manuela Lúcio Arcanjo",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Praia_da_Fortaleza_e_Pico_do_Corcovado.jpg"
+},
+"frade": {
+"t": "Peixe-frade",
+"a": "Donald Davesne (iNaturalist)",
+"l": "CC BY 4.0",
+"u": "https://www.inaturalist.org/observations/386220991"
+},
+"fragata": {
+"t": "Tesourão (fragata)",
+"a": "E. Kirdler",
+"l": "Public domain",
+"u": "https://commons.wikimedia.org/wiki/File:Fregata_magnificens1.jpg"
+},
+"gaivota": {
+"t": "Gaivotão",
+"a": "Godot13",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:SouthShetland-2016-Livingston_Island_(Hannah_Point)%E2%80%93Kelp_gull_(Larus_dominicanus).jpg"
+},
+"garca": {
+"t": "Garça-branca-grande",
+"a": "Chuck Homler (FocusOnWildlife.Me)",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Great_Egret_(Ardea_alba)_in_Breeding_Plumage,_Cape_May_County,_New_Jersey,_USA.png"
+},
+"garoupa": {
+"t": "Garoupa",
+"a": "Fábio Olmos (iNaturalist)",
+"l": "CC BY 4.0",
+"u": "https://www.inaturalist.org/observations/47162116"
+},
+"grumixama": {
+"t": "Grumixama",
+"a": "No machine-readable author provided. B.navez assumed (based on copy...",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Eugenia_brasiliensis.JPG"
+},
 "guaiamum": {
 "t": "Guaiamum",
 "a": "Hans Hillewaert",
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Cardisoma_guanhumi.jpg"
+},
+"guapuruvu": {
+"t": "Guapuruvu",
+"a": "Bageense",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Guapuruvu_(nome_tupi)_em_Bag%C3%A9,_Rio_Grande_do_Sul.jpg"
+},
+"ilhaprumirim": {
+"t": "Ilha do Prumirim",
+"a": "Tatiane Aparecida Domingues da Silva",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Ilha_do_Prumirim,_Ubatuba_-_SP_por_Tatiane_Domingues.jpg"
+},
+"ipe": {
+"t": "Ipê-branco florido",
+"a": "Sérgio Valle Duarte .mw-parser-output .messagebox{margin:4px 0;widt...",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Ip%C3%AA_Branco.jpg"
+},
+"itamambuca": {
+"t": "Praia de Itamambuca",
+"a": "Deyves Martins / Ubatuba Guide",
+"l": "CC BY-SA 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Praia_de_Itamambuca_1.jpg"
+},
+"jacuacu": {
+"t": "Jacuaçu",
+"a": "Dario Sanches from SÃO PAULO, BRASIL",
+"l": "CC BY-SA 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Penelope_obscura3.jpg"
 },
 "jaguatirica": {
 "t": "Jaguatirica",
@@ -60,11 +294,197 @@ window.FOTOS_DADOS = {
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:016_Ocelot_in_Encontro_das_%C3%81guas_State_Park_Photo_by_Giles_Laurent.jpg"
 },
+"jararaca": {
+"t": "Jararaca",
+"a": "Pedro Alvaro Neves (iNaturalist)",
+"l": "CC BY 4.0",
+"u": "https://www.inaturalist.org/observations/196328139"
+},
 "jatai": {
 "t": "Abelha jataí",
 "a": "Demeter",
 "l": "Public domain",
 "u": "https://commons.wikimedia.org/wiki/File:Abelha-jatai.jpg"
+},
+"jequitiba": {
+"t": "Jequitibá-rosa",
+"a": "Carlos Otávio Gussoni (iNaturalist)",
+"l": "CC BY 4.0",
+"u": "https://www.inaturalist.org/observations/38344656"
+},
+"jiboia": {
+"t": "Jiboia",
+"a": "Reuber Brandão (iNaturalist)",
+"l": "CC BY 4.0",
+"u": "https://www.inaturalist.org/observations/336694663"
+},
+"jubarte": {
+"t": "Baleia-jubarte",
+"a": "Autor desconhecido",
+"l": "Public domain",
+"u": "https://commons.wikimedia.org/wiki/File:Humpback_Whale_underwater_shot.jpg"
+},
+"jucara": {
+"t": "Palmeira juçara",
+"a": "Albasmalko",
+"l": "Public domain",
+"u": "https://commons.wikimedia.org/wiki/File:Palmera_palmito_Parque_nacional_Iguaz%C3%BA.JPG"
+},
+"lagoinha": {
+"t": "Ruínas da Lagoinha",
+"a": "Photograph by Mike Peel (www.mikepeel.net).",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Ruinas_da_Lagoinha_2017_29.jpg"
+},
+"lazaro": {
+"t": "Praia do Lázaro",
+"a": "Adelano Lázaro",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:111_Praia_do_Le%C3%A3o_02.jpg"
+},
+"lontra": {
+"t": "Lontra-neotropical",
+"a": "© 2006 Carla Antonini",
+"l": "CC BY-SA 2.5 ar",
+"u": "https://commons.wikimedia.org/wiki/File:Lontra_longicaudis_2.jpeg"
+},
+"manaca": {
+"t": "Flor do manacá-da-serra",
+"a": "Bageense",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Flor_do_manac%C3%A1-da-serra_(do_tupi_manak%C3%A1)_01.jpg"
+},
+"mandioca": {
+"t": "Mandioca",
+"a": "Diogo Luiz (iNaturalist)",
+"l": "CC BY 4.0",
+"u": "https://www.inaturalist.org/observations/32789851"
+},
+"mangue": {
+"t": "Mangue-vermelho",
+"a": "Tauʻolunga",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Rhizophora_mangle.jpg"
+},
+"maranduba": {
+"t": "Praia da Maranduba",
+"a": "Ícaro Gimenez",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Praia_da_Maranduba_-_Ubatuba_-_panoramio.jpg"
+},
+"maritaca": {
+"t": "Maitaca-verde",
+"a": "Donald Davesne (iNaturalist)",
+"l": "CC BY 4.0",
+"u": "https://www.inaturalist.org/observations/405790388"
+},
+"martim": {
+"t": "Martim-pescador-grande",
+"a": "Dario Sanches",
+"l": "CC BY-SA 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:MARTIM-PESCADOR-GRANDE_(Megaceryle_torquata).jpg"
+},
+"mataatlantica": {
+"t": "Mata Atlântica na Serra do Mar (Paraná)",
+"a": "Victor Oliveira Sartório",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Serra_da_Graciosa,_de_Curitiba_a_Morretes.jpg"
+},
+"matriz": {
+"t": "Igreja Matriz e o Cruzeiro, no Centro",
+"a": "Ricardosdag",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Cruzeiro_e_Igreja_Matriz_de_Ubatuba_e_Cruzeiro_-_Ubatuba_-_20240104113523.jpg"
+},
+"mero": {
+"t": "Mero",
+"a": "Albert kok",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Itajara.JPG"
+},
+"morcego": {
+"t": "Morcego-fruteiro",
+"a": "Paulo Mascaretti (iNaturalist)",
+"l": "CC0",
+"u": "https://www.inaturalist.org/observations/277016400"
+},
+"morpho": {
+"t": "Borboleta Morpho helenor",
+"a": "Didier Descouens",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Morpho_helenor_helenor_MHNT_dos.jpg"
+},
+"muriqui": {
+"t": "Muriqui",
+"a": "Sinara Conessa",
+"l": "CC BY 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Brachyteles_arachnoides.jpg"
+},
+"nobrega": {
+"t": "Padre Manuel da Nóbrega",
+"a": "Rapha Souza",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Padre_Manoel_da_Nobrega.jpg"
+},
+"orquidea": {
+"t": "Orquídea (Cattleya)",
+"a": "Rosario Douglas (iNaturalist)",
+"l": "CC BY 4.0",
+"u": "https://www.inaturalist.org/observations/335975225"
+},
+"ourico": {
+"t": "Ouriço-do-mar",
+"a": "João D'Andretta (iNaturalist)",
+"l": "CC BY 4.0",
+"u": "https://www.inaturalist.org/observations/66663092"
+},
+"paca": {
+"t": "Paca",
+"a": "Garst, Warren, 1922-2016, photographer",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Paca_walking_in_grass_close_up_-_DPLA_-_826590946052c7217e313ec0a53c7f17.jpg"
+},
+"paco": {
+"t": "Paço da Nóbrega",
+"a": "Joalpe",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Pa%C3%A7o_N%C3%B3brega_Ubatuba_01.jpg"
+},
+"perereca": {
+"t": "Perereca-de-bromélia",
+"a": "Giovanna Roque de Castro (iNaturalist)",
+"l": "CC BY-SA 4.0",
+"u": "https://www.inaturalist.org/observations/231319042"
+},
+"picinguaba": {
+"t": "Vila de pescadores de Picinguaba",
+"a": "Ricardosdag",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Vila_de_Pescadores_de_Picinguaba.jpg"
+},
+"pinguim": {
+"t": "Pinguim-de-magalhães",
+"a": "Jim Ross, NASA",
+"l": "Public domain",
+"u": "https://commons.wikimedia.org/wiki/File:Magellanic-penguin.jpg"
+},
+"pitanga": {
+"t": "Pitanga",
+"a": "Bageense",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Pitanga_(do_tupi_%27ybapytanga)_no_pampa_ga%C3%BAcho_01.jpg"
+},
+"polvo": {
+"t": "Polvo-comum",
+"a": "Diego Delso",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Pulpo_com%C3%BAn_(Octopus_vulgaris),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2020-07-21,_DD_35.jpg"
+},
+"praiagrande": {
+"t": "Praia Grande, Ubatuba",
+"a": "DeyvesMartins",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Praia_Grande_Ubatuba_04.jpg"
 },
 "preguica": {
 "t": "Preguiça-de-três-dedos",
@@ -72,16 +492,184 @@ window.FOTOS_DADOS = {
 "l": "Public domain",
 "u": "https://commons.wikimedia.org/wiki/File:Bradypus.jpg"
 },
+"presidio": {
+"t": "Ilha Anchieta vista do alto",
+"a": "João Paulo Marques D'Andretta",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9ra_da_Ilha_Anchieta.jpg"
+},
+"prumirim": {
+"t": "Praia do Prumirim",
+"a": "MATHIAS, M H from Guaratinguetá, Brasil",
+"l": "CC BY 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Praia_do_Prumirim,_Ubatuba_(15408478049).jpg"
+},
+"prumirimcach": {
+"t": "Cachoeira do Prumirim",
+"a": "Ícaro Gimenez",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Cachoeira_do_Prumirim_-_Ubatuba_-_panoramio.jpg"
+},
+"puruba": {
+"t": "Praia do Puruba",
+"a": "MTur Destinos",
+"l": "Public domain",
+"u": "https://commons.wikimedia.org/wiki/File:ROGERIO_CASSIMIRO_praia_do_puruba_UBATUBA_SP_(40698076255).jpg"
+},
+"quaresmeira": {
+"t": "Quaresmeira florida",
+"a": "Mauroguanandi",
+"l": "Public domain",
+"u": "https://commons.wikimedia.org/wiki/File:Quaresmeirasbicolores.jpg"
+},
+"restinga": {
+"t": "Restinga na Juréia, litoral sul de SP",
+"a": "LucianoFaustino",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Praia_da_Jureia_bairro_Barra_do_Ribeira_municipio_Iguape_SP.jpg"
+},
+"robalo": {
+"t": "Robalo",
+"a": "Giovanni Marques de Castro (iNaturalist)",
+"l": "CC BY-SA 4.0",
+"u": "https://www.inaturalist.org/observations/19551685"
+},
+"sabiauna": {
+"t": "Sabiá-una",
+"a": "Alastair Rae from London, United Kingdom",
+"l": "CC BY-SA 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Yellow-legged_Thrush_(17594966420).jpg"
+},
+"saira": {
+"t": "Saíra-sete-cores em Itamambuca",
+"a": "Dario Sanches",
+"l": "CC BY-SA 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Tangara_seledon_Itamambuca_Eco_Resort.jpg"
+},
+"sargentinho": {
+"t": "Sargentinho",
+"a": "JeffreyGammon",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:SergeantMajor_Icon.jpg"
+},
+"serra": {
+"t": "Serra do Mar em Ubatuba",
+"a": "Matheus Faria",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Serra_do_mar_(Ubatuba)_5.jpg"
+},
+"sobrado": {
+"t": "Sobradão do Porto, à noite",
+"a": "Joalpe",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Sobrado_do_Porto,_noite.jpg"
+},
+"staden": {
+"t": "Hans Staden (gravura antiga)",
+"a": "H. J. Winkelmann",
+"l": "Public domain",
+"u": "https://commons.wikimedia.org/wiki/File:Hans_Staden.jpg"
+},
+"sununga": {
+"t": "Praia da Sununga",
+"a": "enioprado",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Praia_Sununga_-_panoramio.jpg"
+},
+"taboa": {
+"t": "Taboa",
+"a": "javier martin",
+"l": "Public domain",
+"u": "https://commons.wikimedia.org/wiki/File:Typha_domingensis_Habitus_CampodeCalatrava.jpg"
+},
+"tainha": {
+"t": "Tainhas jovens",
+"a": "Diogo Luiz (iNaturalist)",
+"l": "CC BY 4.0",
+"u": "https://www.inaturalist.org/observations/29802065"
+},
+"tamar": {
+"t": "Projeto TAMAR (base do Espírito Santo)",
+"a": "Joalpe",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Projeto_Tamar_ES_01_(cropped).jpg"
+},
+"tangara": {
+"t": "Tangará",
+"a": "Dario Sanches from São Paulo, Brazil",
+"l": "CC BY-SA 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Chiroxiphia_caudata_-Piraju,_Sao_Paulo,_Brazil_-male-8_(1).jpg"
+},
 "tartaruga": {
 "t": "Tartaruga-verde",
 "a": "Autor desconhecido",
 "l": "Copyrighted free use",
 "u": "https://commons.wikimedia.org/wiki/File:Chelonia_mydas_(Hawaiian_variety).jpg"
 },
+"teiu": {
+"t": "Teiú",
+"a": "Donald Davesne (iNaturalist)",
+"l": "CC BY 4.0",
+"u": "https://www.inaturalist.org/observations/338764676"
+},
+"tiesangue": {
+"t": "Tiê-sangue",
+"a": "Dario Sanches from São Paulo, Brazil",
+"l": "CC BY-SA 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Ramphocelus_bresilius_-Sao_Paulo_Bagre,_Cananeia,_Sao_Paulo,_Brasil_-male-8.jpg"
+},
+"trintareis": {
+"t": "Trinta-réis-de-bico-vermelho",
+"a": "Chris Pearson from Leuchars, Scotland",
+"l": "CC BY 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:SternaHirundinacea.jpg"
+},
+"tucano": {
+"t": "Tucano-de-bico-verde",
+"a": "Dario Sanches",
+"l": "CC BY-SA 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Ramphastos_dicolorus_-S%C3%A3o_Paulo-SP,_Brasil-8.jpg"
+},
+"tupinamba": {
+"t": "Tupinambás, gravura de Theodor de Bry (relato de Hans Staden)",
+"a": "Theodor de Bry",
+"l": "Public domain",
+"u": "https://commons.wikimedia.org/wiki/File:Theodore_de_Bry_-_Tupinamba_Indians_observed_by_Hans_Staden_during_his_voyage_to_Brazil_1552_from_Newe_Welt_und_Americanische_Historien_by_Johann_Ludwig_Gottfried_published_by_Mattaeus_Merian_Frankfurt_1631.jpg"
+},
 "ubatubacentro": {
 "t": "Centro histórico de Ubatuba",
 "a": "Joalpe",
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:20230725_084402.jpg"
+},
+"ubatumirim": {
+"t": "Praia de Ubatumirim",
+"a": "Felipe Fonseca",
+"l": "CC BY-SA 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Panor%C3%A2mica_de_Ubatumirim_e_Estaleiro.jpg"
+},
+"uca": {
+"t": "Caranguejo-uçá",
+"a": "Pancrat",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Ucides_cordatus_Martinique.JPG"
+},
+"urucu": {
+"t": "Entrada do ninho da abelha mandaçaia (Melipona)",
+"a": "Bruno Henrique Aranda (iNaturalist)",
+"l": "CC BY 4.0",
+"u": "https://www.inaturalist.org/observations/70399113"
+},
+"uvaia": {
+"t": "Uvaia",
+"a": "Divinomar Severino",
+"l": "Public domain",
+"u": "https://commons.wikimedia.org/wiki/File:Uvaia_Fruto1.jpg"
+},
+"xaxim": {
+"t": "Xaxim na mata",
+"a": "Walter Henrique Pedron Moschen",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Dicksonia_sellowiana_in_a_Brasilian_Forest.jpg"
 }
 };

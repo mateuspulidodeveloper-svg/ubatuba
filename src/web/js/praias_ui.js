@@ -6,7 +6,8 @@ var PR_COR = { C: '#2a9d8f', A: '#e76f51', T: '#f4a261', V: '#8a6fb5', S: '#e76f
 var PR_FONTE = 'https://turismo.ubatuba.sp.gov.br/praias/';
 
 function praiaHTML(p, i) {
-  return '<div class="pr-i"><span class="pr-dot" style="background:' + PR_COR[p.m] + '"></span><div class="item-t"><b>' + esc(p.n) + '</b>' +
+  var fk = window.FOTO_PRAIA && FOTO_PRAIA[p.n] && FOTOS[FOTO_PRAIA[p.n]] ? FOTO_PRAIA[p.n] : null;
+  return '<div class="pr-i' + (fk ? ' pr-com-foto' : '') + '">' + (fk ? foto(fk, 'f-praia') : '') + '<span class="pr-dot" style="background:' + PR_COR[p.m] + '"></span><div class="item-t"><b>' + esc(p.n) + '</b>' +
     '<span>' + esc(p.r) + ' · ' + esc(PR_MAR[p.m]) + ' · ' + esc(PR_AC[p.a]) + (p.ad ? ' (' + esc(p.ad) + ')' : '') + '</span>' +
     (p.x ? '<span class="pr-x">' + esc(p.x) + '</span>' : '') + '</div>' +
     (p.ll ? '<button class="pr-map" data-go="mapareal:praia' + i + '" data-push="1" aria-label="Ver no mapa">' + ic('alvo') + '</button>' : '') + '</div>';
@@ -50,7 +51,7 @@ function camadaPraias(mapa, pg) {
   PRAIAS_TODAS.forEach(function (p, i) {
     if (!p.ll) return;
     marc[i] = L.circleMarker(p.ll, { radius: 6, color: '#fff', weight: 2, fillColor: PR_COR[p.m], fillOpacity: 1 })
-      .bindPopup('<div class="mr-pop"><span class="chip chip-cat" style="background:' + PR_COR[p.m] + '">Praia · ' + esc(p.r) + '</span><h3>' + esc(p.n) + '</h3><p><b>' + esc(PR_MAR[p.m]) + '</b><br>' + esc(PR_AC[p.a]) + (p.ad ? ': ' + esc(p.ad) : '') + '</p>' + (p.x ? '<p>' + esc(p.x) + '</p>' : '') + '<div class="mr-aprox ok">Posição do site da Prefeitura</div></div>', { maxWidth: 260 })
+      .bindPopup('<div class="mr-pop">' + (window.FOTO_PRAIA && FOTO_PRAIA[p.n] && FOTOS[FOTO_PRAIA[p.n]] ? foto(FOTO_PRAIA[p.n], 'f-pop') : '') + '<span class="chip chip-cat" style="background:' + PR_COR[p.m] + '">Praia · ' + esc(p.r) + '</span><h3>' + esc(p.n) + '</h3><p><b>' + esc(PR_MAR[p.m]) + '</b><br>' + esc(PR_AC[p.a]) + (p.ad ? ': ' + esc(p.ad) : '') + '</p>' + (p.x ? '<p>' + esc(p.x) + '</p>' : '') + '<div class="mr-aprox ok">Posição do site da Prefeitura</div></div>', { maxWidth: 260 })
       .addTo(g);
   });
   var on = false, bt = document.createElement('button');
