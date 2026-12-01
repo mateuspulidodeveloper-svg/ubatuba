@@ -34,7 +34,7 @@ var FOTO_CARD = {
   'Beija-flor-de-fronte-violeta': 'beijaflor', 'Jacuaçu': 'jacuacu', 'Maitaca-verde': 'maritaca', 'Tesourão': 'fragata', 'Trinta-réis-de-bico-vermelho': 'trintareis',
   'Garça-branca-grande': 'garca', 'Martim-pescador-grande': 'martim', 'Bem-te-vi': 'bemtevi', 'Aranha-armadeira': 'armadeira', 'Peixe-borboleta': 'borboletapeixe',
   'Sargentinho': 'sargentinho', 'Frade': 'frade', 'Budião': 'budiao', 'Grumixama': 'grumixama', 'Uvaia': 'uvaia', 'Cambucá': 'cambuca', 'Juçara': 'jucara',
-  'Abelhas e vespas': 'jatai', 'Ouriço': 'ourico',
+  'Abelhas e vespas': 'jatai', 'Ouriço': 'ourico', 'Lontra': 'lontra', 'Preguiça-comum': 'preguica', 'Muriqui': 'muriqui', 'Artesanato': 'cestaria', 'Festa do Divino': 'congada',
   'Canoa de um pau só': 'canoa', 'Casa de farinha': 'casafarinha', 'Fala caiçara': 'caicara', 'Fandango e ciranda': 'fandango2', 'Fandango caiçara': 'fandango2',
   'Congada': 'congada', 'Azul-marinho': 'azulmarinho', 'Farinha de mandioca': 'farinhamandioca', 'Tainha assada': 'tainhaassada', 'Polpa de juçara': 'jucara',
   'A Gruta que Chora': 'sununga', 'Os seres da mata': 'mataatlantica', 'Canoas e remos': 'canoa', 'Cestaria': 'cestaria', 'Redes de pesca': 'redepesca',
@@ -50,25 +50,25 @@ var FOTO_PAGINA = {
   h_origens: 'tupinamba', h_staden: 'staden', h_tamoios: 'cunhambebe', h_iperoig: 'anchieta', h_fundacao: 'matriz', h_escravidao: 'lagoinha',
   h_cafe: 'sobrado', h_isolamento: 'picinguaba', h_ilha_anchieta: 'presidio', h_japoneses: 'presidiopraia', h_estradas: 'ubatubavista',
   h_hoje: 'ubatubacentro', h_ciencia: 'aquario', h_personagens: 'anchieta', h_seculo18: 'lagoinha', h_seculo20: 'ubatubacentro', h_recentes: 'ubatubavista',
-  n_mata: 'mataatlantica', n_bichos_mata: 'saira', n_bichos_mar: 'tartaruga', n_plantas: 'manaca', n_ameacas: 'coralsol', n_mar_protegido: 'presidio',
-  n_aves_migracao: 'atoba', n_manguezal: 'mangue', n_mais_bichos: 'bugio', n_vida_mar: 'sargentinho', n_insetos: 'morpho', n_arvores: 'guapuruvu',
-  n_costao_praia: 'costao', n_calendario: 'jubarte', n_aves_ubatuba: 'saira', n_trilha_bichos: 'jararaca', n_mergulho: 'couves', n_frutas: 'grumixama',
-  c_caicara: 'caicara', c_fala: 'caicara', c_pesca: 'canoa', c_festas: 'congada', c_culinaria: 'azulmarinho', c_lendas: 'sununga', c_artesanato: 'cestaria',
-  c_patrimonio: 'paco', c_quilombos: 'cacandoca', c_guarani: 'boavista', c_surfe: 'itamambuca', c_linguas: 'boavista', c_religiosidade: 'matriz',
-  c_canoa: 'canoa', c_comunidades: 'picinguaba', c_saberes: 'aroeira', c_arte: 'museuwashington',
+  n_mata: 'mataatlantica', n_bichos_mata: 'bugio', n_bichos_mar: 'tartaruga', n_plantas: 'manaca', n_ameacas: 'coralsol', n_mar_protegido: 'presidio',
+  n_aves_migracao: 'atoba', n_manguezal: 'mangue', n_mais_bichos: 'paca', n_vida_mar: 'sargentinho', n_insetos: 'morpho', n_arvores: 'guapuruvu',
+  n_costao_praia: 'costao', n_calendario: 'jubarte', n_aves_ubatuba: 'tiesangue', n_trilha_bichos: 'jararaca', n_mergulho: 'couves', n_frutas: 'grumixama',
+  c_caicara: 'caicara', c_fala: 'caicara', c_pesca: 'canoa', c_festas: 'congada', c_culinaria: 'tainhaassada', c_lendas: 'sununga', c_artesanato: 'cestaria',
+  c_patrimonio: 'paco', c_quilombos: 'cacandoca', c_guarani: 'cestaria', c_surfe: 'itamambuca', c_linguas: 'tupinamba', c_religiosidade: 'matriz',
+  c_canoa: 'canoa', c_comunidades: 'canoa', c_saberes: 'aroeira', c_arte: 'museuwashington',
   g_praias: 'praiagrande', g_numeros: 'ubatubavista', g_ilhas_clima: 'couves', g_serra_rios: 'serra', g_balneabilidade: 'enseada', g_bairros: 'ubatubavista',
-  g_agua: 'prumirimcach', g_trilhas: 'sete', g_economia: 'sobrado', g_mar: 'felix', g_clima_futuro: 'restinga', g_guia_praias: 'felix',
-  p_prefeitos: 'prefeitura', p_municipio: 'prefeitura', p_orcamento: 'prefeitura', p_debates: 'camara', p_leis: 'camara', p_participar: 'camara',
-  p_camara: 'camara', p_governo: 'prefeitura', p_eleicoes: 'camara', p_tpa: 'ubatubavista'
+  g_agua: 'prumirimcach', g_trilhas: 'prumirimcach', g_economia: 'sobrado', g_mar: 'felix', g_clima_futuro: 'restinga', g_guia_praias: 'felix',
+  p_prefeitos: 'paco', p_municipio: 'ubatubacentro', p_orcamento: 'ubatubacentro', p_debates: 'ubatubacentro', p_leis: 'paco', p_participar: 'ubatubacentro',
+  p_camara: 'paco', p_governo: 'ubatubacentro', p_eleicoes: 'ubatubacentro', p_tpa: 'ubatubavista'
 };
 /* pin do mapa real -> foto */
 var FOTO_PIN = {
   iperoig: 'cruzeiro', matriz: 'matriz', sobrado: 'sobrado', paco: 'paco', lagoinha: 'lagoinha', presidio: 'presidiopraia', anchieta: 'presidio',
-  tamar: 'tamar', aquario: 'aquario', puruba: 'puruba', picinguabaN: 'fazenda', corcovado: 'corcovado', prumirimC: 'prumirimcach',
+  tamar: 'tamar', aquario: 'aquario', puruba: 'puruba', picinguabaN: 'fazenda', corcovado: 'serra', prumirimC: 'prumirimcach',
   marvirado: 'marvirado', camburiP: 'camburi', itamambuca: 'itamambuca', vermelha: 'vermelha', grande: 'praiagrande', lazaro: 'lazaro',
   galhetas: 'galhetas', quilCamburi: 'camburi', quilFazenda: 'fazenda', quilCacandoca: 'cacandoca', boavista: 'boavista', picinguabaV: 'picinguaba',
-  almada: 'almada', mandioca: 'ubatumirim', pereque: 'perequeacu', sununga: 'sununga', saopedro: 'saopedro', camara: 'camara', couves: 'couves',
-  seteprais: 'sete', enseada: 'enseada', fortaleza: 'fortaleza', toninhas: 'toninhas', iousp: 'ribeira'
+  almada: 'almada', mandioca: 'ubatumirim', pereque: 'perequeacu', sununga: 'sununga', saopedro: 'saopedro', camara: 'ubatubacentro', couves: 'couves',
+  seteprais: 'fortaleza', enseada: 'enseada', fortaleza: 'fortaleza', toninhas: 'toninhas', iousp: 'ribeira'
 };
 /* praia da lista das 102 -> foto */
 var FOTO_PRAIA = {
@@ -169,10 +169,16 @@ arte = function (k, extra) {
   return _arteSVG(k, extra);
 };
 /* foto de um card de conteúdo: só a foto do próprio item (nunca a de outro item parecido) */
+function nomeTokens(s) { return norm(s).split(/[^a-z0-9]+/).filter(function (w) { return w && ['de', 'do', 'da', 'dos', 'das', 'e'].indexOf(w) < 0; }).slice(0, 2); }
 function fotoDoCard(c) {
   var k = c.foto && FOTOS[c.foto] ? c.foto : (FOTO_CARD[c.t] && FOTOS[FOTO_CARD[c.t]] ? FOTO_CARD[c.t] : null);
   if (k) return k;
   /* sem mapeamento: aceita a foto da ilustração só se a legenda tiver o nome do item */
-  var a = chaveFoto(c.arte), p = norm(c.t).split(/[^a-z0-9]+/)[0];
-  return a && p && p.length > 3 && norm(FOTOS[a].t).indexOf(p) >= 0 ? a : null;
+  /* sem mapeamento: só aceita foto cuja legenda comece pelo MESMO nome (até duas palavras),
+     para "Baleia-de-bryde" não pegar a foto da jubarte, por exemplo */
+  var tk = nomeTokens(c.t); if (!tk.length || tk[0].length < 4) return null;
+  function casa(k) { var lt = nomeTokens(FOTOS[k].t); for (var i = 0; i < tk.length; i++) if (lt[i] !== tk[i]) return false; return true; }
+  var a = chaveFoto(c.arte); if (a && casa(a)) return a;
+  for (var k in FOTOS) if (casa(k)) return k;
+  return null;
 }

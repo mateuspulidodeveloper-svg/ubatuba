@@ -2,7 +2,7 @@
 /* ===== Rodada 6: aves, encontros na trilha, mergulho, frutas nativas, guia das praias e TPA ===== */
 
 paginaConteudo('n_aves_ubatuba', {
-  cat: 'natureza', tit: 'Aves de Ubatuba', sub: 'Mais de 400 espécies documentadas', arte: 'saira', foto: 'saira',
+  cat: 'natureza', tit: 'Aves de Ubatuba', sub: 'Mais de 400 espécies documentadas', arte: 'saira', foto: 'tiesangue',
   intro: 'Um levantamento científico publicado em 2012 reuniu **417 espécies de aves** documentadas no município de Ubatuba, da praia ao alto da Serra do Mar.',
   simples: ['Ubatuba tem **417 espécies de aves** documentadas (estudo de 2012).', 'Muitas só existem na **Mata Atlântica**.', '**60 espécies** estão ameaçadas ou quase ameaçadas no Estado.', 'Para observar: silêncio, paciência e binóculo.'],
   blocos: [
@@ -51,7 +51,7 @@ paginaConteudo('n_aves_ubatuba', {
 });
 
 paginaConteudo('n_trilha_bichos', {
-  cat: 'natureza', tit: 'Encontros na trilha', sub: 'Cobras, aranhas e abelhas: o que fazer', arte: 'jararaca', foto: 'jararaca',
+  cat: 'natureza', tit: 'Encontros na trilha', sub: 'Cobras, aranhas e abelhas: o que fazer', arte: 'jararaca', foto: 'mataatlantica',
   intro: 'A maioria dos bichos da mata foge das pessoas. Saber o que fazer num encontro evita acidentes e protege os animais.',
   simples: ['A **jararaca** é a cobra que mais causa acidentes no Sudeste.', 'Se for picado: **calma**, lave com água e sabão e vá ao **hospital**.', '**Não** faça torniquete, **não** corte e **não** chupe o local.', 'O tratamento é o **soro**, que só o hospital tem.'],
   blocos: [

@@ -32,11 +32,12 @@ App Android de estudo sobre **Ubatuba (SP)** e o litoral norte paulista: histór
 - **Estudo:** revisão espaçada, desafio do dia, quiz, trilhas prontas, glossário, **Resumo para prova** e **Atividades fora do app** (visitas, entrevista, diário de campo, limpeza de praia).
 - **Minijogos:** Pares, Quem sou eu?, Que bicho é este?, **Onde fica?** (no mapa real), Antes ou depois?, Verdadeiro ou falso, Ordem cronológica e Escreva a resposta.
 
-**Fotos reais** do Wikimedia Commons, todas com licença livre (domínio público, CC0, CC BY ou CC BY-SA):
-- aparecem na capa das páginas, nos cards de bichos e lugares, nos pins do mapa real e numa faixa na tela inicial;
+**134 fotos reais** com licença livre (domínio público, CC0, CC BY ou CC BY-SA), do Wikimedia Commons e do iNaturalist, conferidas uma a uma:
+- substituem as ilustrações em capas, cards, listas, torres, jogos, pins do mapa e na lista das 102 praias;
+- cada card usa só a foto do próprio item; sem foto, o card fica só com texto;
+- todas as 74 páginas têm foto de capa;
 - a **Galeria de fotos** reúne todas; ao tocar numa foto, ela abre em tela cheia com autor e licença;
-- os créditos completos estão na página **Créditos e fontes**;
-- quando não há foto, o app usa a ilustração SVG desenhada.
+- os créditos completos estão na página **Créditos e fontes**.
 
 **Limitações conhecidas:**
 - **Sem valor oficial publicado:** total da LOA, percentual de esgoto, data da luz elétrica e do asfalto da SP-125, data da Lei Orgânica e o Censo de 1980.

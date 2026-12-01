@@ -102,6 +102,12 @@ window.FOTOS_DADOS = {
 "l": "CC BY 2.0",
 "u": "https://commons.wikimedia.org/wiki/File:Loggerhead_sea_turtle.jpg"
 },
+"cacandoca": {
+"t": "Caçandoca",
+"a": "Ícaro Gimenez",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Quilombo_da_Ca%C3%A7andoca_-_Ubatuba_-_panoramio.jpg"
+},
 "caicara": {
 "t": "Comunidade caiçara",
 "a": "manufaturadeideias",
@@ -126,11 +132,29 @@ window.FOTOS_DADOS = {
 "l": "CC BY-SA 3.0",
 "u": "https://commons.wikimedia.org/wiki/File:Canoa_Cai%C3%A7ara.jpg"
 },
+"casafarinha": {
+"t": "Casa de farinha",
+"a": "Cícero R. C. Omena",
+"l": "CC BY 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Casa_de_farinha_(9481254053).jpg"
+},
 "cavalo": {
 "t": "Cavalo-marinho (Hippocampus reidi)",
 "a": "Liné1",
 "l": "CC BY-SA 3.0",
 "u": "https://commons.wikimedia.org/wiki/File:Hippocampus_reidi_by_Line1.jpg"
+},
+"cedro": {
+"t": "Praia do Cedro",
+"a": "Tatiane Aparecida Domingues da Silva",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Praia_do_Cedro_por_Tatiane_Domingues_01.jpg"
+},
+"cestaria": {
+"t": "Cestaria indígena",
+"a": "Dornicke",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Cestaria_ind%C3%ADgena_MN_01.jpg"
 },
 "congada": {
 "t": "Rei e rainha do Congo (congada)",
@@ -156,6 +180,12 @@ window.FOTOS_DADOS = {
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Coral_sol_(Tubastraea_coccinea),_Cabo_Pulmo,_Baja_California,_M%C3%A9xico,_2024-12-19,_DD_22.jpg"
 },
+"costao": {
+"t": "Costão rochoso no litoral norte",
+"a": "João D'Andretta",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:%C3%81rea_de_Prote%C3%A7%C3%A3o_Ambiental_Marinha_do_Litoral_Norte_-_Jo%C3%A3o_Paulo_Marques_DAndretta_(6).jpg"
+},
 "couves": {
 "t": "Ilha das Couves",
 "a": "Fabiane Pereira",
@@ -180,6 +210,18 @@ window.FOTOS_DADOS = {
 "l": "Public domain",
 "u": "https://commons.wikimedia.org/wiki/File:Hawksbill_Turtle.jpg"
 },
+"domingas": {
+"t": "Praia Domingas Dias",
+"a": "Rafael Vianna Croffi from São Paulo, Brazil",
+"l": "CC BY 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Praia_Domingas_Dias_(22672540005).jpg"
+},
+"dura": {
+"t": "Praia Dura",
+"a": "Ícaro Gimenez",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Praia_Dura_-_Ubatuba_-_panoramio.jpg"
+},
 "embauba": {
 "t": "Embaúba",
 "a": "Victor Farjalla Pontes (iNaturalist)",
@@ -198,6 +240,12 @@ window.FOTOS_DADOS = {
 "l": "CC0",
 "u": "https://www.inaturalist.org/observations/206054423"
 },
+"fazenda": {
+"t": "Praia da Fazenda",
+"a": "Marco Mello",
+"l": "CC BY-SA 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Praia_da_Fazenda,_Picinguaba.jpg"
+},
 "felix": {
 "t": "Praia do Félix",
 "a": "oscar fava",
@@ -209,6 +257,12 @@ window.FOTOS_DADOS = {
 "a": "Marcelo Martins",
 "l": "CC BY 2.0",
 "u": "https://commons.wikimedia.org/wiki/File:Filipe_Toledo_(2015).jpg"
+},
+"flamengo": {
+"t": "Praia do Flamengo",
+"a": "Stela Madruga",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Praia_do_Flamengo_-_Ubatuba.jpg"
 },
 "fortaleza": {
 "t": "Praia da Fortaleza",
@@ -275,6 +329,12 @@ window.FOTOS_DADOS = {
 "a": "Sérgio Valle Duarte .mw-parser-output .messagebox{margin:4px 0;widt...",
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Ip%C3%AA_Branco.jpg"
+},
+"itagua": {
+"t": "Praia do Itaguá",
+"a": "Junior Oliva",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Praia_Do_Itagu%C3%A1_-_Ubatuba..JPG"
 },
 "itamambuca": {
 "t": "Praia de Itamambuca",
@@ -420,6 +480,12 @@ window.FOTOS_DADOS = {
 "l": "CC BY 2.0",
 "u": "https://commons.wikimedia.org/wiki/File:Brachyteles_arachnoides.jpg"
 },
+"museuwashington": {
+"t": "Museu Washington de Oliveira",
+"a": "Joalpe",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Museu_Hist%C3%B3rico_Washington_de_Oliveira_13.jpg"
+},
 "nobrega": {
 "t": "Padre Manuel da Nóbrega",
 "a": "Rapha Souza",
@@ -449,6 +515,18 @@ window.FOTOS_DADOS = {
 "a": "Joalpe",
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Pa%C3%A7o_N%C3%B3brega_Ubatuba_01.jpg"
+},
+"pereque_mirim": {
+"t": "Praia do Perequê-Mirim",
+"a": "Glauco Umbelino",
+"l": "CC BY 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Perequ%C3%AA_Mirim_-_Ubatuba_SP_(1366410107).jpg"
+},
+"perequeacu": {
+"t": "Praia do Perequê-Açu",
+"a": "HelenCampos",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Praia_do_Perequ%C3%AA-A%C3%A7u_em_Ubatuba_-_SP.jpg"
 },
 "perereca": {
 "t": "Perereca-de-bromélia",
@@ -498,11 +576,11 @@ window.FOTOS_DADOS = {
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9ra_da_Ilha_Anchieta.jpg"
 },
-"prumirim": {
-"t": "Praia do Prumirim",
-"a": "MATHIAS, M H from Guaratinguetá, Brasil",
-"l": "CC BY 2.0",
-"u": "https://commons.wikimedia.org/wiki/File:Praia_do_Prumirim,_Ubatuba_(15408478049).jpg"
+"presidiopraia": {
+"t": "Praia do Presídio, Ilha Anchieta",
+"a": "Marcos Simanovic",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Praia_do_Pres%C3%ADdio_no_Parque_Estadual_da_Ilha_Anchieta.jpg"
 },
 "prumirimcach": {
 "t": "Cachoeira do Prumirim",
@@ -522,11 +600,23 @@ window.FOTOS_DADOS = {
 "l": "Public domain",
 "u": "https://commons.wikimedia.org/wiki/File:Quaresmeirasbicolores.jpg"
 },
+"quati": {
+"t": "Quati",
+"a": "Rodrigo Paiva Lázaro (iNaturalist)",
+"l": "CC BY 4.0",
+"u": "https://www.inaturalist.org/observations/143679941"
+},
 "restinga": {
 "t": "Restinga na Juréia, litoral sul de SP",
 "a": "LucianoFaustino",
 "l": "CC BY-SA 3.0",
 "u": "https://commons.wikimedia.org/wiki/File:Praia_da_Jureia_bairro_Barra_do_Ribeira_municipio_Iguape_SP.jpg"
+},
+"ribeira": {
+"t": "Saco da Ribeira",
+"a": "ROBINSONROY",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Saco_da_Ribeira_Ubatuba_SP_-_panoramio.jpg"
 },
 "robalo": {
 "t": "Robalo",
@@ -545,6 +635,12 @@ window.FOTOS_DADOS = {
 "a": "Dario Sanches",
 "l": "CC BY-SA 2.0",
 "u": "https://commons.wikimedia.org/wiki/File:Tangara_seledon_Itamambuca_Eco_Resort.jpg"
+},
+"santarita": {
+"t": "Praia de Santa Rita",
+"a": "Deyves Martins",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Praia-da-santa-rita-ubatuba-DSC6393.jpg"
 },
 "sargentinho": {
 "t": "Sargentinho",
@@ -588,6 +684,12 @@ window.FOTOS_DADOS = {
 "l": "CC BY 4.0",
 "u": "https://www.inaturalist.org/observations/29802065"
 },
+"tainhaassada": {
+"t": "Tainha assada",
+"a": "Marcelo Träsel from Porto Alegre, Brasil",
+"l": "CC BY-SA 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Tainha_assada_(4377197792).jpg"
+},
 "tamar": {
 "t": "Projeto TAMAR (base do Espírito Santo)",
 "a": "Joalpe",
@@ -612,11 +714,23 @@ window.FOTOS_DADOS = {
 "l": "CC BY 4.0",
 "u": "https://www.inaturalist.org/observations/338764676"
 },
+"tenorio": {
+"t": "Praia do Tenório",
+"a": "Tatiane Aparecida Domingues da Silva",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Praia_do_Ten%C3%B3rio_por_Tatiane_Domingues.jpg"
+},
 "tiesangue": {
 "t": "Tiê-sangue",
 "a": "Dario Sanches from São Paulo, Brazil",
 "l": "CC BY-SA 2.0",
 "u": "https://commons.wikimedia.org/wiki/File:Ramphocelus_bresilius_-Sao_Paulo_Bagre,_Cananeia,_Sao_Paulo,_Brasil_-male-8.jpg"
+},
+"toninhas": {
+"t": "Praia das Toninhas",
+"a": "Themium",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Praia_das_Toninhas,_Ubatuba_1.jpg"
 },
 "trintareis": {
 "t": "Trinta-réis-de-bico-vermelho",
@@ -642,6 +756,12 @@ window.FOTOS_DADOS = {
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:20230725_084402.jpg"
 },
+"ubatubavista": {
+"t": "Ubatuba vista do alto",
+"a": "Bruno Amir",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_de_Ubatuba.png"
+},
 "ubatumirim": {
 "t": "Praia de Ubatumirim",
 "a": "Felipe Fonseca",
@@ -665,6 +785,18 @@ window.FOTOS_DADOS = {
 "a": "Divinomar Severino",
 "l": "Public domain",
 "u": "https://commons.wikimedia.org/wiki/File:Uvaia_Fruto1.jpg"
+},
+"vermelha": {
+"t": "Praia Vermelha do Norte",
+"a": "enioprado",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Praia_vermelha_do_norte_-_panoramio.jpg"
+},
+"vermelhacentro": {
+"t": "Praia Vermelha do Centro",
+"a": "Deyves Martins",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Praia-vermelha-do-centro-ubatuba-170716-151.jpg"
 },
 "xaxim": {
 "t": "Xaxim na mata",
