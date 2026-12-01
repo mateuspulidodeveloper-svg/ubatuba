@@ -111,8 +111,9 @@ PAGINAS.mapareal = {
       $$('[data-pin]').forEach(function (b) { b.onclick = function () { fecharSheet(); focar(b.getAttribute('data-pin')); }; });
     };
     MR = { mapa: mapa, focar: focar };
-    setTimeout(function () { mapa.invalidateSize(); if (foco) focar(foco); }, 80);
-    aoSair(function () { try { mapa.remove(); } catch (e) { } MR = null; });
+    var vivo = true;
+    setTimeout(function () { if (!vivo) return; mapa.invalidateSize(); if (foco) focar(foco); }, 80);
+    aoSair(function () { vivo = false; try { mapa.off(); mapa.remove(); } catch (e) { } MR = null; });
   }
 };
 function pinsDaPagina(id) { return PINS.filter(function (P) { return P.pg === id; }); }

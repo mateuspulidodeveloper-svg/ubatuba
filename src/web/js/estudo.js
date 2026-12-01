@@ -103,6 +103,8 @@ PAGINAS.estudar = {
       '<button class="card" style="text-align:left;margin:0" data-go="desafio" data-push="1">' + ic('fogo') + '<h3 style="margin-top:6px">Desafio do dia</h3><div class="mut">' + (dd ? 'Feito! ' : '5 perguntas · ') + ST.desafio.seq + ' dia(s)</div></button>' +
       '<button class="card" style="text-align:left;margin:0" data-go="mapareal" data-push="1">' + ic('alvo') + '<h3 style="margin-top:6px">Mapa real</h3><div class="mut">' + PINS.length + ' lugares</div></button>' +
       '<button class="card" style="text-align:left;margin:0" data-go="glossario" data-push="1">' + ic('letra') + '<h3 style="margin-top:6px">Glossário</h3><div class="mut">Todos os termos</div></button>' +
+      '<button class="card" style="text-align:left;margin:0" data-go="resumos" data-push="1">' + ic('lista') + '<h3 style="margin-top:6px">Resumo para prova</h3><div class="mut">Pontos-chave</div></button>' +
+      '<button class="card" style="text-align:left;margin:0" data-go="atividades" data-push="1">' + ic('bandeira') + '<h3 style="margin-top:6px">Atividades</h3><div class="mut">Fora do app</div></button>' +
       '<button class="card" style="text-align:left;margin:0" data-go="trilhas" data-push="1">' + ic('bandeira') + '<h3 style="margin-top:6px">Trilhas prontas</h3><div class="mut">Roteiros de estudo</div></button>' +
       '</div>';
     Object.keys(CATS).forEach(function (c) {

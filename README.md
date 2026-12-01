@@ -4,45 +4,38 @@ App Android de estudo sobre **Ubatuba (SP)** e o litoral norte paulista: histór
 
 ## O que o app tem
 
-- **45 páginas de conteúdo**, cada uma com pelo menos 8 perguntas, leitura Simples ou Completa, "Ouvir esta página", selos de confiança ("confirmado", "segundo a tradição", "fontes divergem") e fontes com link e data de consulta:
-  - **História (14):** do tempo antes de 1500 até a Ubatuba de hoje, incluindo escravidão e tráfico ilegal, os japoneses, ciência no mar e **personagens** (Cunhambebe, Staden, Anchieta, Nóbrega, Jordão Homem da Costa, Stevenné, Ciccillo Matarazzo, Flavia Pascoal, Filipe Toledo).
-  - **Natureza (8):** mata, bichos da mata e do mar, plantas, ameaças, áreas protegidas, **visitantes do mar** (pinguins e baleias, com o telefone de resgate) e **manguezal**. Os cartões dizem onde ver cada bicho.
-  - **Geografia (5):** praias, números do IBGE, ilhas e chuva, serra e cachoeiras, balneabilidade.
-  - **Cultura (12):** caiçaras, fala caiçara, pesca, festas (com exemplo sintetizado do ritmo do fandango), comida, lendas, artesanato, patrimônio, quilombos, Guarani, **surfe** e **línguas e nomes de lugares**.
-  - **Política (6):** prefeitos, como a cidade funciona, orçamento, **linha do tempo das leis**, **como participar** e "Dois lados", com 6 debates (inclui a revisão do Plano Diretor).
-- **Mapa real de Ubatuba** (Leaflet + OpenStreetMap), limitado à área do município:
-  - 36 pins de história, natureza, cultura, geografia e política, com filtros por categoria e lista do norte para o sul;
-  - linha do Trópico de Capricórnio;
-  - cada pin abre a página correspondente, e as páginas têm o botão "Ver no mapa real";
-  - as coordenadas vêm do site de turismo da Prefeitura, da Wikipédia/Wikidata ou de trilhas GPS; quando são estimadas, o pin avisa "posição aproximada";
-  - o fundo do mapa precisa de internet; sem ela, os pins aparecem sobre um contorno simples da costa.
-- **"Para pensar"** em 30 páginas: perguntas abertas para conversar, sem resposta certa.
-- **Gráficos:**
-  - chuva mês a mês e população nos censos;
-  - mapa esquemático das 24 praias, que acendem conforme a Torre;
-  - corte "da serra ao mar";
-  - linha do tempo com faixas de épocas que funcionam como filtro.
-- **Ilustrações novas:** preguiça, jararaca, atobá, mero, coral-sol, baleia-de-bryde, pinguim, manguezal e retratos estilizados dos personagens.
-- **Mapa-jogo 2.5D:**
-  - Porto e 9 ilhas, entre elas as novas **Ilha da Conservação** e **Praça da Cidadania**;
-  - 36 marcos, incluindo as Ruínas da Lagoinha e o Paço da Nóbrega;
-  - minimapa, dia, noite e chuva;
-  - celebração ao ganhar a bandeira e ao comprar um barco.
-- **Torre da Memória com 7 torres:** linha do tempo (37 blocos), praias (24), quilombos e aldeias, prefeitos, festas, patrimônios e **"Quem veio antes?"**.
-- **Estudo:**
-  - 368 perguntas, 131 de verdadeiro ou falso e 43 de "Quem sou eu?";
-  - revisão espaçada, desafio do dia;
-  - **trilhas prontas**: "Ubatuba em 1 hora", "Para a prova de História", "Natureza para crianças" e "Cidadão de Ubatuba";
-  - **glossário com busca**.
-- **Minijogos:** Pares, Quem sou eu?, **Que bicho é este?**, Antes ou depois?, Verdadeiro ou falso, Ordem cronológica e Escreva a resposta.
-- **Acabamento:** tela de abertura, ícone novo, ícones por categoria, transições de ida e volta, celebração ao ganhar ★, contraste revisado no modo escuro e **tamanho da letra** nas Configurações.
+- **68 páginas de conteúdo**, cada uma com:
+  - pelo menos 8 perguntas (568 ao todo), mais 177 de verdadeiro ou falso e 43 de "Quem sou eu?";
+  - leitura Simples ou Completa e o botão "Ouvir esta página";
+  - selos de confiança ("confirmado", "segundo a tradição", "fontes divergem");
+  - fontes com link e data de consulta;
+  - "Para pensar" (perguntas abertas, sem resposta certa) em 36 páginas.
+- **História (17):** dos sambaquis e de Iperoig aos acontecimentos recentes. Inclui:
+  - os engenhos do século XVIII e a ordem de 1787;
+  - a escravidão e o tráfico ilegal, o porto do café e os japoneses;
+  - o presídio da Ilha Anchieta;
+  - o século XX: estância balneária, casas de veraneio e ditadura;
+  - as chuvas de 2023 e 2026 e a cassação da prefeita em 2023, depois suspensa pela Justiça.
+- **Natureza (13):** mata, bichos da mata e do mar, mais mamíferos, répteis e anfíbios, peixes e bichos do costão, abelhas e borboletas, árvores e frutas, costão, praia e restinga, manguezal, visitantes do mar, ameaças, áreas protegidas e um calendário da natureza.
+- **Cultura (17):** caiçaras e comunidades (Picinguaba, Almada, Ubatumirim, Puruba, Enseada, Perequê-Açu), a canoa caiçara passo a passo, fala caiçara, línguas, festas, fé e religiosidade, comida, plantas que curam, lendas, artesanato, arte, livros e museus, patrimônio, quilombos, Guarani e surfe.
+- **Geografia (12):** praias, regiões e bairros, números, ilhas e chuva, serra e rios, de onde vem a água, trilhas, economia, o mar e a erosão, clima em mudança e balneabilidade.
+- **Política (9):** prefeitos, como a cidade funciona, a Câmara por dentro, quem cuida de quê (Município, Estado e União), eleições, orçamento, linha do tempo das leis, como participar e "Dois lados" (9 debates).
+- **Mapa real** (Leaflet + OpenStreetMap), limitado a Ubatuba:
+  - 39 pins com filtros, lista do norte para o sul e a linha do Trópico de Capricórnio;
+  - pins com posição estimada vêm marcados como "aproximada";
+  - o fundo do mapa precisa de internet.
+- **Mapa-jogo 2.5D** com o Porto e 9 ilhas, minimapa e dia, noite e chuva.
+- **Torre da Memória** com 7 torres.
+- **Estudo:** revisão espaçada, desafio do dia, quiz, trilhas prontas, glossário, **Resumo para prova** e **Atividades fora do app** (visitas, entrevista, diário de campo, limpeza de praia).
+- **Minijogos:** Pares, Quem sou eu?, Que bicho é este?, **Onde fica?** (no mapa real), Antes ou depois?, Verdadeiro ou falso, Ordem cronológica e Escreva a resposta.
 
 As ilustrações são SVG desenhadas no app. **Fotos reais** dependem de liberar o acesso ao Wikimedia Commons no ambiente.
 
 **Limitações conhecidas:**
-- **Sem valor oficial publicado:** o total da LOA 2026, o percentual de esgoto coletado, a data do asfalto da SP-125 e a data da Lei Orgânica não foram encontrados nas fontes consultadas.
-- **Bairros:** não há lista oficial de bairros em ordem, por isso não existe a torre de bairros.
-- **Prefeitos:** as datas de 1964 a 1973 divergem entre as fontes. Os mandatos de 2009 a 2016 foram conferidos em documentos da Prefeitura, mas não no TSE.
+- **Sem valor oficial publicado:** total da LOA, percentual de esgoto, data da luz elétrica e do asfalto da SP-125, data da Lei Orgânica e o Censo de 1980.
+- **Listas incompletas:** não há lista oficial de bairros em ordem nem lista atual de secretarias; a lista nominal dos 10 vereadores está no TSE e não foi incluída.
+- **Prefeitos:** as datas de 1964 a 1973 divergem entre as fontes, e os mandatos de 2009 a 2016 não foram confirmados no TSE.
+- **Não confirmado em Ubatuba:** a presença do muriqui, as danças xiba e cana-verde, a Folia de Reis e combates da Revolução de 1932.
 - **Depoimentos de moradores:** não incluídos, porque não há gravações autorizadas.
 
 ## Como gerar

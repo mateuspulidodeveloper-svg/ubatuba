@@ -3,7 +3,7 @@
 var PILHA = [];
 var PAG_ATUAL = ['inicio', null];
 var ABAS = [['inicio', 'Início', 'casa'], ['estudar', 'Estudar', 'livro'], ['mapa', 'Mapa', 'ancora'], ['jogos', 'Jogos', 'jogo'], ['progresso', 'Progresso', 'grafico']];
-var ABA_DE = { mapareal: 'inicio', inicio: 'inicio', estudar: 'estudar', trilhas: 'estudar', glossario: 'estudar', categoria: 'estudar', linha: 'estudar', revisao: 'estudar', desafio: 'jogos', roteiro: 'estudar', mapa: 'mapa', jogos: 'jogos', quiz: 'jogos', jogo: 'jogos', torre: 'jogos', progresso: 'progresso', creditos: 'progresso', config: 'progresso' };
+var ABA_DE = { resumos: 'estudar', atividades: 'estudar', mapareal: 'inicio', inicio: 'inicio', estudar: 'estudar', trilhas: 'estudar', glossario: 'estudar', categoria: 'estudar', linha: 'estudar', revisao: 'estudar', desafio: 'jogos', roteiro: 'estudar', mapa: 'mapa', jogos: 'jogos', quiz: 'jogos', jogo: 'jogos', torre: 'jogos', progresso: 'progresso', creditos: 'progresso', config: 'progresso' };
 
 function valor(v, arg) { return typeof v === 'function' ? v(arg) : (v || ''); }
 function ir(id, arg, empilhar) {
