@@ -1,0 +1,112 @@
+/* ===== Rodada 7: compartilhar e melhorias de interface ===== */
+
+/* --- compartilhar --- */
+.sh-prev{display:flex;justify-content:center;margin:4px 0 12px}
+.sh-prev canvas{width:min(62vw,300px);aspect-ratio:9/16;height:auto;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#0f4c5c}
+.sh-lin{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.sh-cor{width:44px;height:44px;border-radius:50%;background:var(--c);border:3px solid var(--card);box-shadow:0 0 0 2px var(--linha)}
+.sh-cor.on{box-shadow:0 0 0 3px var(--ouro)}
+.sh-mods .chip{min-height:40px;border:0}
+.sh-mods .chip.on,.chip.on{background:var(--mar);color:#fff}
+.sh-bts{display:flex;gap:8px;flex-wrap:wrap}
+.sh-bts .btn{flex:1;min-width:96px}
+.sh-prog{height:6px;border-radius:6px;background:var(--linha);overflow:hidden;margin-top:12px;opacity:0;transition:opacity .2s}
+.sh-prog.on{opacity:1}
+.sh-prog i{display:block;height:100%;width:0;background:var(--ouro);transition:width .2s}
+.sh-pac{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.sh-pac img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;box-shadow:var(--som)}
+.sh-ic{width:52px;height:52px;flex:none;border-radius:14px;background:var(--mar-c);color:var(--mar);display:grid;place-items:center}
+.selo-share{display:inline-grid;place-items:center;width:34px;height:34px;margin-left:2px;vertical-align:middle;border-radius:50%;background:var(--mar-c);color:var(--mar)}
+.selo-share svg{width:18px;height:18px}
+.card.dia{display:flex;gap:12px;padding:0;overflow:hidden}
+.dia-f{width:34%;object-fit:cover;flex:none;min-height:170px}
+.dia-c{padding:12px 14px 12px 0;display:flex;flex-direction:column;gap:6px}
+.dia-c p{margin:0;font-weight:600}
+.dia-c .linha-btns{margin:4px 0 0}
+
+/* --- leitura --- */
+#lerBar{position:fixed;left:0;right:0;top:calc(var(--ins-t,0px) + var(--topo,58px));height:3px;z-index:6;pointer-events:none;opacity:0;transition:opacity .2s}
+#lerBar.on{opacity:1}
+#lerBar i{display:block;height:100%;width:0;background:var(--ouro)}
+.ler-info{margin-top:6px;font-size:13px;color:var(--tx2);display:flex;gap:10px;align-items:center}
+.ler-info svg{width:15px;height:15px;vertical-align:-2px}
+.bt-fav.on{background:var(--ouro-c,#fff3cf);color:#6b4a00}
+.sumario{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--card);border-radius:14px;padding:10px 12px;margin:0 0 14px;box-shadow:var(--som)}
+.sumario b{width:100%;font-size:13px;color:var(--tx2)}
+.sumario button{min-height:40px;padding:0 12px;border-radius:20px;background:var(--mar-c);color:var(--mar);font-weight:600;font-size:14px}
+.marcado{background:linear-gradient(transparent 8%,rgba(255,216,107,.45) 8%,rgba(255,216,107,.45) 92%,transparent 92%);border-radius:4px;box-shadow:-6px 0 0 rgba(255,216,107,.45),6px 0 0 rgba(255,216,107,.45)}
+.pg-in.vem-dir{animation:entraDir .26s ease-out}
+.pg-in.vem-esq{animation:entraEsq .26s ease-out}
+.item.continuar{border:2px solid var(--ouro)}
+.item.continuar .item-t span{color:var(--ouro-e,#9a6b00);font-weight:700}
+.card.meta{display:flex;gap:14px;align-items:center;text-align:left;width:100%}
+.card.meta h3{margin:0}
+.vazio-guia{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:22px 16px;color:var(--tx2);background:var(--card);border-radius:16px;border:2px dashed var(--linha);margin-bottom:14px}
+.vazio-guia svg{width:34px;height:34px;color:var(--mar)}
+.vazio-guia b{color:var(--tx)}
+.sug{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.sug .chip{min-height:40px;border:0;cursor:pointer}
+.sug svg{width:14px;height:14px;margin-right:4px;vertical-align:-2px}
+
+/* --- foto em tela cheia --- */
+.lbox-img{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
+.lbox-img img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center;transition:transform .12s}
+.lbox-n{position:absolute;top:45%;width:48px;height:64px;border-radius:14px;background:rgba(255,255,255,.14);color:#fff;font-size:34px}
+.lbox-n.ant{left:8px}.lbox-n.prox2{right:8px}
+
+/* --- avisos --- */
+#offBar{position:fixed;left:12px;right:12px;bottom:calc(var(--abas) + var(--ins-b,0px) + 14px);z-index:30;background:#3b2a00;color:#ffe6a3;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600;transform:translateY(calc(100% + 120px));transition:transform .25s;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+#offBar.on{transform:none}
+
+/* --- mapa-jogo --- */
+.toque-brilho{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:3px solid #fff7c2;box-shadow:0 0 18px #ffd86b;pointer-events:none;z-index:4;animation:brilho .55s ease-out forwards}
+@keyframes brilho{to{transform:scale(4.5);opacity:0}}
+.tut{position:absolute;inset:0;z-index:40;background:rgba(5,25,30,.55);display:flex;align-items:flex-end;padding:16px 16px 90px}
+.tut-b{background:var(--card);color:var(--tx);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:6px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:pula .3s ease-out}
+.tut-b b{font:800 22px "Playfair Display",Georgia,serif}
+.tut-b p{margin:0 0 6px}
+
+/* --- mapa real --- */
+.mr-grupo{width:40px;height:40px;border-radius:50%;background:#0f4c5c;color:#fff;font:800 16px Inter,sans-serif;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 0 0 6px rgba(15,76,92,.3),0 3px 8px rgba(0,0,0,.3)}
+.mr-perto{position:absolute;left:10px;bottom:130px;z-index:500;background:#fff;color:#0f4c5c;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+
+/* --- áreas de toque mínimas --- */
+.chip[data-q],.pr-f,.filtro,.sec-l,.seg button,.ccard-link,.gl-t{min-height:44px}
+.lbox-x,.arq-b{min-width:48px;min-height:48px}
+
+/* --- alto contraste --- */
+html.contraste{--tx:#000;--tx2:#1d1d1d;--linha:#555;--card:#fff;--bg:#fff;--mar:#003a4a}
+@media (prefers-color-scheme:dark){html.contraste:not([data-tema="claro"]){--tx:#fff;--tx2:#f0f0f0;--linha:#bbb;--card:#000;--bg:#000;--mar:#7fe3ff}}
+html.contraste[data-tema="escuro"]{--tx:#fff;--tx2:#f0f0f0;--linha:#bbb;--card:#000;--bg:#000;--mar:#7fe3ff}
+html.contraste .mut,html.contraste .item-t span{color:var(--tx2)}
+html.contraste .card,html.contraste .item,html.contraste .ccard{border:2px solid var(--linha)}
+html.contraste .foto figcaption{background:rgba(0,0,0,.85)}
+/* modo escuro normal: texto secundário mais legível */
+html[data-tema="escuro"] .mut{color:#b9c7c9}
+
+/* --- animações reduzidas --- */
+html.reduz *,html.reduz *::before,html.reduz *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+
+/* --- tablet e celular deitado --- */
+@media (min-width:720px){
+  .pg-in{max-width:980px;margin:0 auto}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .cards .ccard{margin:0}
+  .grade2{grid-template-columns:repeat(3,1fr)}
+  .lst{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .gal{grid-template-columns:repeat(4,1fr)}
+  .alb{grid-template-columns:repeat(5,1fr)}
+  .f-capa{aspect-ratio:21/9}
+  .sh-pac{grid-template-columns:repeat(5,1fr)}
+}
+@media (min-width:1100px){.cards{grid-template-columns:repeat(3,1fr)}.grade2{grid-template-columns:repeat(4,1fr)}}
+@media (orientation:landscape) and (max-height:520px){
+  .f-capa{aspect-ratio:3/1}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .sh-prev canvas{width:min(30vw,220px)}
+}
+/* letra grande: as linhas quebram em vez de vazar */
+.cfg-l{flex-wrap:wrap;padding:6px 0}
+.cfg-l .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
+.linha-btns .btn{flex:1 1 150px;min-width:0}
+.linha-btns .btn span{white-space:normal}

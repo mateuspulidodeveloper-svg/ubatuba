@@ -27,6 +27,13 @@ App Android de estudo sobre **Ubatuba (SP)** e o litoral norte paulista: histór
 - **As 102 praias** da Secretaria Municipal de Turismo, com busca, filtros (mar calmo, ondas, trilha, barco, região) e camada no mapa real.
 - **Páginas novas:** Aves de Ubatuba (417 espécies), Encontros na trilha, Mergulho, Frutas da Mata Atlântica, Guia das praias e a taxa ambiental (TPA).
 - **Com fotos:** Galeria, Álbum de figurinhas, "Parecidos, mas diferentes", "Ontem e hoje" e o jogo "Onde foi esta foto?".
+- **Compartilhar** fatos confirmados em animações curtas (formato de stories), como vídeo WebM, GIF ou imagem:
+  - 7 modelos: "Você sabia?", número que conta, linha do tempo, bicho ou planta do dia, praia no mapa, verdadeiro ou falso e "ontem e hoje";
+  - só entram fatos com fonte e sem selo de dúvida; a fonte e o crédito da foto aparecem no fim;
+  - card do dia na tela inicial, botão de compartilhar ao lado de cada selo "confirmado" e "Cards para aula" (até 10 imagens de uma página).
+- **Uso no dia a dia:** continuar de onde parou, barra e tempo de leitura, deslizar entre páginas, favoritos e trechos destacados, sumário da página, busca com sugestões e resultados em bichos, praias e lugares, meta semanal e seção "Para você".
+- **Fotos:** miniaturas leves nas listas, cor de fundo enquanto carregam, galeria com filtros e tela cheia com deslizar e zoom com pinça.
+- **Acessibilidade:** letra de P a GGG, alto contraste, animações reduzidas, descrições para leitor de tela e áreas de toque maiores.
 - **Mapa-jogo 2.5D** com o Porto e 9 ilhas, minimapa e dia, noite e chuva.
 - **Torre da Memória** com 7 torres.
 - **Estudo:** revisão espaçada, desafio do dia, quiz, trilhas prontas, glossário, **Resumo para prova** e **Atividades fora do app** (visitas, entrevista, diário de campo, limpeza de praia).

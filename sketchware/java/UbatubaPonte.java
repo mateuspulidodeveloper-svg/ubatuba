@@ -158,6 +158,68 @@ act.startActivity(android.content.Intent.createChooser(it, "Compartilhar"));
 } });
 }
 
+/* ---------- compartilhar arquivos gerados no app (vídeo WebM, GIF ou PNG) ----------
+   Android 10+: grava em Download/Ubatuba pelo MediaStore (sem permissão) e compartilha o content://.
+   Android 9 ou menos: grava no cache externo do app e compartilha o arquivo. */
+private android.net.Uri gravarArquivo(String base64, String mime, String nome) throws Exception {
+byte[] dados = android.util.Base64.decode(base64, android.util.Base64.DEFAULT);
+if (android.os.Build.VERSION.SDK_INT >= 29) {
+android.content.ContentValues cv = new android.content.ContentValues();
+cv.put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, nome);
+cv.put(android.provider.MediaStore.MediaColumns.MIME_TYPE, mime);
+cv.put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, "Download/Ubatuba");
+android.net.Uri u = act.getContentResolver().insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
+java.io.OutputStream os = act.getContentResolver().openOutputStream(u);
+os.write(dados); os.close();
+return u;
+}
+java.io.File pasta = new java.io.File(act.getExternalCacheDir(), "compartilhar");
+pasta.mkdirs();
+java.io.File f = new java.io.File(pasta, nome);
+java.io.FileOutputStream fo = new java.io.FileOutputStream(f);
+fo.write(dados); fo.close();
+try { android.os.StrictMode.setVmPolicy(new android.os.StrictMode.VmPolicy.Builder().build()); } catch (Throwable e) { }
+return android.net.Uri.fromFile(f);
+}
+
+@android.webkit.JavascriptInterface
+public void compartilharArquivo(final String base64, final String mime, final String nome, final String texto) {
+ui.post(new Runnable() { public void run() {
+try {
+android.net.Uri u = gravarArquivo(base64, mime, nome);
+android.content.Intent it = new android.content.Intent(android.content.Intent.ACTION_SEND);
+it.setType(mime);
+it.putExtra(android.content.Intent.EXTRA_STREAM, u);
+if (texto != null && texto.length() > 0) it.putExtra(android.content.Intent.EXTRA_TEXT, texto);
+it.addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
+act.startActivity(android.content.Intent.createChooser(it, "Compartilhar"));
+} catch (Throwable e) { aviso("Não foi possível compartilhar o arquivo"); }
+} });
+}
+
+/* vários arquivos de uma vez (pacote para aula): JSON [[base64, mime, nome], ...] */
+@android.webkit.JavascriptInterface
+public void compartilharVarios(final String json, final String texto) {
+ui.post(new Runnable() { public void run() {
+try {
+org.json.JSONArray a = new org.json.JSONArray(json);
+java.util.ArrayList<android.net.Uri> us = new java.util.ArrayList<android.net.Uri>();
+String tipo = null;
+for (int i = 0; i < a.length(); i++) {
+org.json.JSONArray x = a.getJSONArray(i);
+us.add(gravarArquivo(x.getString(0), x.getString(1), x.getString(2)));
+tipo = tipo == null ? x.getString(1) : (tipo.equals(x.getString(1)) ? tipo : "*/*");
+}
+android.content.Intent it = new android.content.Intent(android.content.Intent.ACTION_SEND_MULTIPLE);
+it.setType(tipo == null ? "image/png" : tipo);
+it.putParcelableArrayListExtra(android.content.Intent.EXTRA_STREAM, us);
+if (texto != null && texto.length() > 0) it.putExtra(android.content.Intent.EXTRA_TEXT, texto);
+it.addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
+act.startActivity(android.content.Intent.createChooser(it, "Compartilhar"));
+} catch (Throwable e) { aviso("Não foi possível compartilhar os arquivos"); }
+} });
+}
+
 @android.webkit.JavascriptInterface
 public void vibrar(int ms) {
 try {

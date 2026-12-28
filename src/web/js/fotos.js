@@ -90,7 +90,8 @@ function creditoFoto(k) { var F = FOTOS[k]; return F ? 'Foto: ' + F.a + ' · ' +
 function foto(k, cls, artePadrao) {
   var F = FOTOS[k];
   if (!F) return artePadrao ? arte(artePadrao) : '';
-  return '<figure class="foto ' + (cls || '') + '" data-foto="' + k + '"><img src="' + k + '.jpg" alt="' + esc(F.t) + '" loading="lazy" decoding="async"' +
+  var mini = /f-card|f-gal|f-faixa|f-alb|f-par|f-praia|f-pop/.test(cls || '');
+  return '<figure class="foto ' + (cls || '') + '" data-foto="' + k + '" style="background:' + (F.c || '') + '"><img src="' + k + (mini ? '_m' : '') + '.jpg" alt="' + esc(F.t) + '" loading="lazy" decoding="async"' +
     ' onerror="this.parentNode.classList.add(\'sem\')"><figcaption>' + esc(F.a) + ' · ' + esc(F.l) + '</figcaption></figure>';
 }
 
@@ -128,12 +129,12 @@ PAGINAS.galeria = {
   html: function () {
     var n = Object.keys(FOTOS).length;
     if (!n) return '<div class="vazio">Nenhuma foto neste pacote.</div>';
-    return '<p class="mut">' + n + ' fotos com licença livre do Wikimedia Commons. Toque numa foto para ampliar e ver o autor.</p>' +
+    return '<p class="mut">' + n + ' fotos com licença livre (Wikimedia Commons e iNaturalist). Toque numa foto para ampliar, deslize para ver as outras e use dois dedos para dar zoom.</p>' +
       GALERIA_GRUPOS.map(function (G) {
         var ks = G[1].filter(function (k) { return FOTOS[k]; });
         if (!ks.length) return '';
         return '<h2 class="gal-h">' + esc(G[0]) + '</h2><div class="gal">' + ks.map(function (k) {
-          return '<figure class="foto f-gal" data-foto="' + k + '"><img src="' + k + '.jpg" alt="' + esc(FOTOS[k].t) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'sem\')"><figcaption>' + esc(FOTOS[k].t) + '</figcaption></figure>';
+          return '<figure class="foto f-gal" data-foto="' + k + '" style="background:' + (FOTOS[k].c || '') + '"><img src="' + k + '_m.jpg" alt="' + esc(FOTOS[k].t) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'sem\')"><figcaption>' + esc(FOTOS[k].t) + '</figcaption></figure>';
         }).join('') + '</div>';
       }).join('');
   }
@@ -143,7 +144,7 @@ PAGINAS.galeria = {
 function creditosFotos() {
   var ks = Object.keys(FOTOS).sort(function (a, b) { return FOTOS[a].t.localeCompare(FOTOS[b].t); });
   if (!ks.length) return '';
-  return '<h2>Fotos</h2><p class="mut">Todas do Wikimedia Commons, reduzidas para o app. Licenças: domínio público, CC0, CC BY ou CC BY-SA (a obra derivada segue a mesma licença).</p><ul class="cred-fotos">' +
+  return '<h2>Fotos</h2><p class="mut">Do Wikimedia Commons e do iNaturalist, reduzidas para o app. Licenças: domínio público, CC0, CC BY ou CC BY-SA (a obra derivada segue a mesma licença).</p><ul class="cred-fotos">' +
     ks.map(function (k) { var F = FOTOS[k]; return '<li><b>' + esc(F.t) + '</b>: ' + esc(F.a) + ' · ' + esc(F.l) + ' — <a href="' + esc(F.u) + '" target="_blank" rel="noopener">ver no Commons</a></li>'; }).join('') + '</ul>';
 }
 
@@ -156,7 +157,7 @@ function faixaFotos() {
   Object.keys(FOTOS).forEach(function (k) { if (ks.indexOf(k) < 0 && ks.length < 12) ks.push(k); });
   if (ks.length < 3) return '';
   return sec('Ubatuba em fotos', ['galeria', 'Galeria']) + '<div class="faixa">' +
-    ks.map(function (k) { return '<figure class="foto f-faixa" data-foto="' + k + '"><img src="' + k + '.jpg" alt="' + esc(FOTOS[k].t) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'sem\')"><figcaption>' + esc(FOTOS[k].t) + '</figcaption></figure>'; }).join('') + '</div>';
+    ks.map(function (k) { return '<figure class="foto f-faixa" data-foto="' + k + '" style="background:' + (FOTOS[k].c || '') + '"><img src="' + k + '_m.jpg" alt="' + esc(FOTOS[k].t) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'sem\')"><figcaption>' + esc(FOTOS[k].t) + '</figcaption></figure>'; }).join('') + '</div>';
 }
 
 /* ---------- fotos no lugar das ilustrações ----------
@@ -165,7 +166,7 @@ function faixaFotos() {
 var _arteSVG = arte;
 arte = function (k, extra) {
   var f = chaveFoto(k);
-  if (f) return '<img class="arte foto-arte ' + (extra || '') + '" src="' + f + '.jpg" alt="' + esc(FOTOS[f].t) + '" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">';
+  if (f) return '<img class="arte foto-arte ' + (extra || '') + '" style="background:' + (FOTOS[f].c || '') + '" src="' + f + '_m.jpg" alt="' + esc(FOTOS[f].t) + '" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">';
   return _arteSVG(k, extra);
 };
 /* foto de um card de conteúdo: só a foto do próprio item (nunca a de outro item parecido) */

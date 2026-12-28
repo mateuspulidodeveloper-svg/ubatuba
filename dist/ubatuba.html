@@ -1085,6 +1085,121 @@ img.foto-arte{object-fit:cover;aspect-ratio:16/10;background:var(--card2)}
 .mr-praias.on{background:#2a9d8f;color:#fff}
 
 </style>
+<style>
+/* ===== Rodada 7: compartilhar e melhorias de interface ===== */
+
+/* --- compartilhar --- */
+.sh-prev{display:flex;justify-content:center;margin:4px 0 12px}
+.sh-prev canvas{width:min(62vw,300px);aspect-ratio:9/16;height:auto;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35);background:#0f4c5c}
+.sh-lin{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.sh-cor{width:44px;height:44px;border-radius:50%;background:var(--c);border:3px solid var(--card);box-shadow:0 0 0 2px var(--linha)}
+.sh-cor.on{box-shadow:0 0 0 3px var(--ouro)}
+.sh-mods .chip{min-height:40px;border:0}
+.sh-mods .chip.on,.chip.on{background:var(--mar);color:#fff}
+.sh-bts{display:flex;gap:8px;flex-wrap:wrap}
+.sh-bts .btn{flex:1;min-width:96px}
+.sh-prog{height:6px;border-radius:6px;background:var(--linha);overflow:hidden;margin-top:12px;opacity:0;transition:opacity .2s}
+.sh-prog.on{opacity:1}
+.sh-prog i{display:block;height:100%;width:0;background:var(--ouro);transition:width .2s}
+.sh-pac{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.sh-pac img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;box-shadow:var(--som)}
+.sh-ic{width:52px;height:52px;flex:none;border-radius:14px;background:var(--mar-c);color:var(--mar);display:grid;place-items:center}
+.selo-share{display:inline-grid;place-items:center;width:34px;height:34px;margin-left:2px;vertical-align:middle;border-radius:50%;background:var(--mar-c);color:var(--mar)}
+.selo-share svg{width:18px;height:18px}
+.card.dia{display:flex;gap:12px;padding:0;overflow:hidden}
+.dia-f{width:34%;object-fit:cover;flex:none;min-height:170px}
+.dia-c{padding:12px 14px 12px 0;display:flex;flex-direction:column;gap:6px}
+.dia-c p{margin:0;font-weight:600}
+.dia-c .linha-btns{margin:4px 0 0}
+
+/* --- leitura --- */
+#lerBar{position:fixed;left:0;right:0;top:calc(var(--ins-t,0px) + var(--topo,58px));height:3px;z-index:6;pointer-events:none;opacity:0;transition:opacity .2s}
+#lerBar.on{opacity:1}
+#lerBar i{display:block;height:100%;width:0;background:var(--ouro)}
+.ler-info{margin-top:6px;font-size:13px;color:var(--tx2);display:flex;gap:10px;align-items:center}
+.ler-info svg{width:15px;height:15px;vertical-align:-2px}
+.bt-fav.on{background:var(--ouro-c,#fff3cf);color:#6b4a00}
+.sumario{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--card);border-radius:14px;padding:10px 12px;margin:0 0 14px;box-shadow:var(--som)}
+.sumario b{width:100%;font-size:13px;color:var(--tx2)}
+.sumario button{min-height:40px;padding:0 12px;border-radius:20px;background:var(--mar-c);color:var(--mar);font-weight:600;font-size:14px}
+.marcado{background:linear-gradient(transparent 8%,rgba(255,216,107,.45) 8%,rgba(255,216,107,.45) 92%,transparent 92%);border-radius:4px;box-shadow:-6px 0 0 rgba(255,216,107,.45),6px 0 0 rgba(255,216,107,.45)}
+.pg-in.vem-dir{animation:entraDir .26s ease-out}
+.pg-in.vem-esq{animation:entraEsq .26s ease-out}
+.item.continuar{border:2px solid var(--ouro)}
+.item.continuar .item-t span{color:var(--ouro-e,#9a6b00);font-weight:700}
+.card.meta{display:flex;gap:14px;align-items:center;text-align:left;width:100%}
+.card.meta h3{margin:0}
+.vazio-guia{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:22px 16px;color:var(--tx2);background:var(--card);border-radius:16px;border:2px dashed var(--linha);margin-bottom:14px}
+.vazio-guia svg{width:34px;height:34px;color:var(--mar)}
+.vazio-guia b{color:var(--tx)}
+.sug{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.sug .chip{min-height:40px;border:0;cursor:pointer}
+.sug svg{width:14px;height:14px;margin-right:4px;vertical-align:-2px}
+
+/* --- foto em tela cheia --- */
+.lbox-img{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
+.lbox-img img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center;transition:transform .12s}
+.lbox-n{position:absolute;top:45%;width:48px;height:64px;border-radius:14px;background:rgba(255,255,255,.14);color:#fff;font-size:34px}
+.lbox-n.ant{left:8px}.lbox-n.prox2{right:8px}
+
+/* --- avisos --- */
+#offBar{position:fixed;left:12px;right:12px;bottom:calc(var(--abas) + var(--ins-b,0px) + 14px);z-index:30;background:#3b2a00;color:#ffe6a3;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600;transform:translateY(calc(100% + 120px));transition:transform .25s;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+#offBar.on{transform:none}
+
+/* --- mapa-jogo --- */
+.toque-brilho{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:3px solid #fff7c2;box-shadow:0 0 18px #ffd86b;pointer-events:none;z-index:4;animation:brilho .55s ease-out forwards}
+@keyframes brilho{to{transform:scale(4.5);opacity:0}}
+.tut{position:absolute;inset:0;z-index:40;background:rgba(5,25,30,.55);display:flex;align-items:flex-end;padding:16px 16px 90px}
+.tut-b{background:var(--card);color:var(--tx);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:6px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:pula .3s ease-out}
+.tut-b b{font:800 22px "Playfair Display",Georgia,serif}
+.tut-b p{margin:0 0 6px}
+
+/* --- mapa real --- */
+.mr-grupo{width:40px;height:40px;border-radius:50%;background:#0f4c5c;color:#fff;font:800 16px Inter,sans-serif;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 0 0 6px rgba(15,76,92,.3),0 3px 8px rgba(0,0,0,.3)}
+.mr-perto{position:absolute;left:10px;bottom:130px;z-index:500;background:#fff;color:#0f4c5c;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+
+/* --- áreas de toque mínimas --- */
+.chip[data-q],.pr-f,.filtro,.sec-l,.seg button,.ccard-link,.gl-t{min-height:44px}
+.lbox-x,.arq-b{min-width:48px;min-height:48px}
+
+/* --- alto contraste --- */
+html.contraste{--tx:#000;--tx2:#1d1d1d;--linha:#555;--card:#fff;--bg:#fff;--mar:#003a4a}
+@media (prefers-color-scheme:dark){html.contraste:not([data-tema="claro"]){--tx:#fff;--tx2:#f0f0f0;--linha:#bbb;--card:#000;--bg:#000;--mar:#7fe3ff}}
+html.contraste[data-tema="escuro"]{--tx:#fff;--tx2:#f0f0f0;--linha:#bbb;--card:#000;--bg:#000;--mar:#7fe3ff}
+html.contraste .mut,html.contraste .item-t span{color:var(--tx2)}
+html.contraste .card,html.contraste .item,html.contraste .ccard{border:2px solid var(--linha)}
+html.contraste .foto figcaption{background:rgba(0,0,0,.85)}
+/* modo escuro normal: texto secundário mais legível */
+html[data-tema="escuro"] .mut{color:#b9c7c9}
+
+/* --- animações reduzidas --- */
+html.reduz *,html.reduz *::before,html.reduz *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+
+/* --- tablet e celular deitado --- */
+@media (min-width:720px){
+  .pg-in{max-width:980px;margin:0 auto}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .cards .ccard{margin:0}
+  .grade2{grid-template-columns:repeat(3,1fr)}
+  .lst{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .gal{grid-template-columns:repeat(4,1fr)}
+  .alb{grid-template-columns:repeat(5,1fr)}
+  .f-capa{aspect-ratio:21/9}
+  .sh-pac{grid-template-columns:repeat(5,1fr)}
+}
+@media (min-width:1100px){.cards{grid-template-columns:repeat(3,1fr)}.grade2{grid-template-columns:repeat(4,1fr)}}
+@media (orientation:landscape) and (max-height:520px){
+  .f-capa{aspect-ratio:3/1}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .sh-prev canvas{width:min(30vw,220px)}
+}
+/* letra grande: as linhas quebram em vez de vazar */
+.cfg-l{flex-wrap:wrap;padding:6px 0}
+.cfg-l .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
+.linha-btns .btn{flex:1 1 150px;min-width:0}
+.linha-btns .btn span{white-space:normal}
+
+</style>
 </head>
 <body>
 <div id="app">
@@ -1600,6 +1715,7 @@ function initConteudo(pg, D) {
   $$('[data-som]', pg).forEach(function (x) { x.onclick = function () { SOM.fandango(x.getAttribute('data-som')); toast('Exemplo sintetizado, não é gravação'); }; });
   $$('[data-nivel]', pg).forEach(function (x) { x.onclick = function () { ST.cfg.nivel = x.getAttribute('data-nivel'); salvar('cfg'); ir(D.id, null, false); }; });
   montarTeste($('#teste', pg), D);
+  (window.POS_CONTEUDO || []).forEach(function (f) { try { f(pg, D); } catch (e) { } });
 }
 
 /* ---------- "Teste o que você leu": perguntas geradas do texto ---------- */
@@ -7557,805 +7673,939 @@ window.FOTOS_DADOS = {
 "t": "Praia da Almada",
 "a": "MATHIAS, M H from Guaratinguetá, Brasil",
 "l": "CC BY 2.0",
-"u": "https://commons.wikimedia.org/wiki/File:Praia_da_Almada,_Ubatuba,_Brasil_(14646027617).jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Praia_da_Almada,_Ubatuba,_Brasil_(14646027617).jpg",
+"c": "#5a5e5a"
 },
 "anchieta": {
 "t": "Padre José de Anchieta, por Benedito Calixto",
 "a": "Benedito Calixto",
 "l": "Public domain",
-"u": "https://commons.wikimedia.org/wiki/File:Benedito_Calixto_de_Jesus_-_Retrato_do_Padre_Jos%C3%A9_de_Anchieta,_Acervo_do_Museu_Paulista_da_USP.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Benedito_Calixto_de_Jesus_-_Retrato_do_Padre_Jos%C3%A9_de_Anchieta,_Acervo_do_Museu_Paulista_da_USP.jpg",
+"c": "#5a574f"
 },
 "aquario": {
 "t": "Aquário de Ubatuba",
 "a": "enioprado",
 "l": "CC BY-SA 3.0",
-"u": "https://commons.wikimedia.org/wiki/File:Aqu%C3%A1rio_de_Ubatuba_-_panoramio.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Aqu%C3%A1rio_de_Ubatuba_-_panoramio.jpg",
+"c": "#556a79"
 },
 "araca": {
 "t": "Araçá",
 "a": "Edson Luis Fabro Gasperin (iNaturalist)",
 "l": "CC BY-SA 4.0",
-"u": "https://www.inaturalist.org/observations/24975864"
+"u": "https://www.inaturalist.org/observations/24975864",
+"c": "#6c7c45"
 },
 "araponga": {
 "t": "Araponga (macho)",
 "a": "publicité",
 "l": "CC BY 2.0",
-"u": "https://commons.wikimedia.org/wiki/File:Procnias_nudicollis_-Barcelona_Zoo,_Barcelona,_Catalonia,_Spain-8a.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Procnias_nudicollis_-Barcelona_Zoo,_Barcelona,_Catalonia,_Spain-8a.jpg",
+"c": "#4e453b"
 },
 "armadeira": {
 "t": "Aranha-armadeira",
 "a": "Techuser",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Wandering_spider.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Wandering_spider.jpg",
+"c": "#877760"
 },
 "aroeira": {
 "t": "Aroeira-vermelha",
 "a": "Emma Walker (iNaturalist)",
 "l": "CC BY 4.0",
-"u": "https://www.inaturalist.org/observations/272198719"
+"u": "https://www.inaturalist.org/observations/272198719",
+"c": "#63674e"
 },
 "atoba": {
 "t": "Atobá-pardo com filhote",
 "a": "André Ganzarolli Martins",
 "l": "CC BY 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Casal_e_filhote_de_atob%C3%A1_(Sula_leucogaster)_nas_ilhas_Moleques_do_Sul,_sul_do_Brasil_2.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Casal_e_filhote_de_atob%C3%A1_(Sula_leucogaster)_nas_ilhas_Moleques_do_Sul,_sul_do_Brasil_2.jpg",
+"c": "#7a7162"
 },
 "beijaflor": {
 "t": "Beija-flor-de-fronte-violeta",
 "a": "Dario Sanches from SÃO PAULO, BRASIL",
 "l": "CC BY-SA 2.0",
-"u": "https://commons.wikimedia.org/wiki/File:ThaluraniaGlaucopis200805DarioSanches.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:ThaluraniaGlaucopis200805DarioSanches.jpg",
+"c": "#4b5a46"
 },
 "bemtevi": {
 "t": "Bem-te-vi",
 "a": "Rhododendrites",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Great_kiskadee_(70240).jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Great_kiskadee_(70240).jpg",
+"c": "#395122"
 },
 "borboletapeixe": {
 "t": "Peixe-borboleta",
 "a": "The original uploader was Aquaimages at English Wikipedia.",
 "l": "CC BY-SA 2.5",
-"u": "https://commons.wikimedia.org/wiki/File:Banded_Butterflyfish.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Banded_Butterflyfish.jpg",
+"c": "#979694"
 },
 "boto": {
 "t": "Boto-cinza",
 "a": "Archilider",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:DELFIN_DEL_ORINOCO2.JPG"
+"u": "https://commons.wikimedia.org/wiki/File:DELFIN_DEL_ORINOCO2.JPG",
+"c": "#76797c"
 },
 "brachycephalus": {
 "t": "Sapinho-pingo-de-ouro",
 "a": "Ariovaldo Giaretta",
 "l": "CC BY-SA 2.5",
-"u": "https://commons.wikimedia.org/wiki/File:Brachycephalus_ephippium02.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Brachycephalus_ephippium02.jpg",
+"c": "#7e5c44"
 },
 "bromelia": {
 "t": "Bromélia (Vriesea)",
 "a": "Autor desconhecido",
 "l": "CC BY-SA 3.0",
-"u": "https://commons.wikimedia.org/wiki/File:Vriesea_duvaliana_HabitusInflorescence_BotGardBln0906.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Vriesea_duvaliana_HabitusInflorescence_BotGardBln0906.jpg",
+"c": "#6d6b36"
 },
 "budiao": {
 "t": "Budião",
 "a": "LASZLO ILYES (laszlo-photo) from Cleveland, Ohio, USA",
 "l": "CC BY 2.0",
-"u": "https://commons.wikimedia.org/wiki/File:Sparisoma_viride.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Sparisoma_viride.jpg",
+"c": "#574a43"
 },
 "bugio": {
 "t": "Bugio-ruivo",
 "a": "Peter Schoen",
 "l": "CC BY-SA 2.0",
-"u": "https://commons.wikimedia.org/wiki/File:Brown_Howler_Monkey_6.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Brown_Howler_Monkey_6.jpg",
+"c": "#4d5539"
 },
 "cabecuda": {
 "t": "Tartaruga-cabeçuda",
 "a": "ukanda",
 "l": "CC BY 2.0",
-"u": "https://commons.wikimedia.org/wiki/File:Loggerhead_sea_turtle.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Loggerhead_sea_turtle.jpg",
+"c": "#516d70"
 },
 "cacandoca": {
 "t": "Caçandoca",
 "a": "Ícaro Gimenez",
 "l": "CC BY-SA 3.0",
-"u": "https://commons.wikimedia.org/wiki/File:Quilombo_da_Ca%C3%A7andoca_-_Ubatuba_-_panoramio.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Quilombo_da_Ca%C3%A7andoca_-_Ubatuba_-_panoramio.jpg",
+"c": "#5d7531"
 },
 "caicara": {
 "t": "Comunidade caiçara",
 "a": "manufaturadeideias",
 "l": "CC BY-SA 2.0",
-"u": "https://commons.wikimedia.org/wiki/File:Comunidade_Cai%C3%A7ara_-_Ilha_do_Cardoso.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Comunidade_Cai%C3%A7ara_-_Ilha_do_Cardoso.jpg",
+"c": "#7c6d61"
 },
 "cambuca": {
 "t": "Cambucá",
 "a": "Luciano Azzolioni",
 "l": "Public domain",
-"u": "https://commons.wikimedia.org/wiki/File:P_edulis_01.JPG"
+"u": "https://commons.wikimedia.org/wiki/File:P_edulis_01.JPG",
+"c": "#5f502e"
 },
 "cambucifruta": {
 "t": "Cambuci (fruta)",
 "a": "Webysther Nunes",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Webysther_20190219235610_-_Fruta_do_cambuci_(Campomanesia_phaea)-_na_esquerda-direita_%C3%A9_o_fruto_maduro_e_no_centro_%C3%A9_o_fruto_verde.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Webysther_20190219235610_-_Fruta_do_cambuci_(Campomanesia_phaea)-_na_esquerda-direita_%C3%A9_o_fruto_maduro_e_no_centro_%C3%A9_o_fruto_verde.jpg",
+"c": "#2e2d16"
 },
 "canoa": {
 "t": "Canoa caiçara",
 "a": "Adriano Perna",
 "l": "CC BY-SA 3.0",
-"u": "https://commons.wikimedia.org/wiki/File:Canoa_Cai%C3%A7ara.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Canoa_Cai%C3%A7ara.jpg",
+"c": "#273e3a"
 },
 "casafarinha": {
 "t": "Casa de farinha",
 "a": "Cícero R. C. Omena",
 "l": "CC BY 2.0",
-"u": "https://commons.wikimedia.org/wiki/File:Casa_de_farinha_(9481254053).jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Casa_de_farinha_(9481254053).jpg",
+"c": "#6a6557"
 },
 "cavalo": {
 "t": "Cavalo-marinho (Hippocampus reidi)",
 "a": "Liné1",
 "l": "CC BY-SA 3.0",
-"u": "https://commons.wikimedia.org/wiki/File:Hippocampus_reidi_by_Line1.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Hippocampus_reidi_by_Line1.jpg",
+"c": "#586c3c"
 },
 "cedro": {
 "t": "Praia do Cedro",
 "a": "Tatiane Aparecida Domingues da Silva",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Praia_do_Cedro_por_Tatiane_Domingues_01.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Praia_do_Cedro_por_Tatiane_Domingues_01.jpg",
+"c": "#556671"
 },
 "cestaria": {
 "t": "Cestaria indígena",
 "a": "Dornicke",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Cestaria_ind%C3%ADgena_MN_01.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Cestaria_ind%C3%ADgena_MN_01.jpg",
+"c": "#716557"
 },
 "congada": {
 "t": "Rei e rainha do Congo (congada)",
 "a": "Alberto Lefèvre",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Rei_e_Rainha_do_Congo.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Rei_e_Rainha_do_Congo.jpg",
+"c": "#2e3033"
 },
 "coralcerebro": {
 "t": "Coral-cérebro",
 "a": "João D'Andretta (iNaturalist)",
 "l": "CC BY 4.0",
-"u": "https://www.inaturalist.org/observations/137420980"
+"u": "https://www.inaturalist.org/observations/137420980",
+"c": "#343829"
 },
 "coralcobra": {
 "t": "Cobra-coral-verdadeira",
 "a": "Gsanjuan",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Coral_(Microrus_coralinnus.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Coral_(Microrus_coralinnus.jpg",
+"c": "#69362b"
 },
 "coralsol": {
 "t": "Coral-sol, espécie invasora",
 "a": "Diego Delso",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Coral_sol_(Tubastraea_coccinea),_Cabo_Pulmo,_Baja_California,_M%C3%A9xico,_2024-12-19,_DD_22.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Coral_sol_(Tubastraea_coccinea),_Cabo_Pulmo,_Baja_California,_M%C3%A9xico,_2024-12-19,_DD_22.jpg",
+"c": "#726949"
 },
 "costao": {
 "t": "Costão rochoso no litoral norte",
 "a": "João D'Andretta",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:%C3%81rea_de_Prote%C3%A7%C3%A3o_Ambiental_Marinha_do_Litoral_Norte_-_Jo%C3%A3o_Paulo_Marques_DAndretta_(6).jpg"
+"u": "https://commons.wikimedia.org/wiki/File:%C3%81rea_de_Prote%C3%A7%C3%A3o_Ambiental_Marinha_do_Litoral_Norte_-_Jo%C3%A3o_Paulo_Marques_DAndretta_(6).jpg",
+"c": "#566955"
 },
 "couves": {
 "t": "Ilha das Couves",
 "a": "Fabiane Pereira",
 "l": "CC BY 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:6_ILHA_DAS_COUVES_-_UBATUBA.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:6_ILHA_DAS_COUVES_-_UBATUBA.jpg",
+"c": "#29667b"
 },
 "cruzeiro": {
 "t": "Praia do Cruzeiro (Iperoig)",
 "a": "Deyves Martins",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Praia-do-cruzeiro-iperoig-ubatuba-170708-009.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Praia-do-cruzeiro-iperoig-ubatuba-170708-009.jpg",
+"c": "#597993"
 },
 "cunhambebe": {
 "t": "Cunhambebe (\"Quoniambec\") em gravura francesa do século XVI",
 "a": "André Thévet",
 "l": "Public domain",
-"u": "https://commons.wikimedia.org/wiki/File:Quoniambec.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Quoniambec.jpg",
+"c": "#716647"
 },
 "depente": {
 "t": "Tartaruga-de-pente",
 "a": "Hoffryan at English Wikipedia",
 "l": "Public domain",
-"u": "https://commons.wikimedia.org/wiki/File:Hawksbill_Turtle.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Hawksbill_Turtle.jpg",
+"c": "#024c93"
 },
 "domingas": {
 "t": "Praia Domingas Dias",
 "a": "Rafael Vianna Croffi from São Paulo, Brazil",
 "l": "CC BY 2.0",
-"u": "https://commons.wikimedia.org/wiki/File:Praia_Domingas_Dias_(22672540005).jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Praia_Domingas_Dias_(22672540005).jpg",
+"c": "#554938"
 },
 "dura": {
 "t": "Praia Dura",
 "a": "Ícaro Gimenez",
 "l": "CC BY-SA 3.0",
-"u": "https://commons.wikimedia.org/wiki/File:Praia_Dura_-_Ubatuba_-_panoramio.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Praia_Dura_-_Ubatuba_-_panoramio.jpg",
+"c": "#526166"
 },
 "embauba": {
 "t": "Embaúba",
 "a": "Victor Farjalla Pontes (iNaturalist)",
 "l": "CC BY 4.0",
-"u": "https://www.inaturalist.org/observations/89464322"
+"u": "https://www.inaturalist.org/observations/89464322",
+"c": "#757671"
 },
 "enseada": {
 "t": "Praia da Enseada, Ubatuba",
 "a": "Deyves Martins",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Praia-da-enseada-ubatuba-180522-001.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Praia-da-enseada-ubatuba-180522-001.jpg",
+"c": "#4b595d"
 },
 "estrela": {
 "t": "Estrela-do-mar",
 "a": "Lucas Rodrigues (iNaturalist)",
 "l": "CC0",
-"u": "https://www.inaturalist.org/observations/206054423"
+"u": "https://www.inaturalist.org/observations/206054423",
+"c": "#735953"
 },
 "fazenda": {
 "t": "Praia da Fazenda",
 "a": "Marco Mello",
 "l": "CC BY-SA 2.0",
-"u": "https://commons.wikimedia.org/wiki/File:Praia_da_Fazenda,_Picinguaba.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Praia_da_Fazenda,_Picinguaba.jpg",
+"c": "#788d9b"
 },
 "felix": {
 "t": "Praia do Félix",
 "a": "oscar fava",
 "l": "CC BY 3.0",
-"u": "https://commons.wikimedia.org/wiki/File:Praia_do_F%C3%A9lix_(Praia_do_L%C3%BAcio),_Ubatuba_-_SP,_Brazil_-_panoramio.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Praia_do_F%C3%A9lix_(Praia_do_L%C3%BAcio),_Ubatuba_-_SP,_Brazil_-_panoramio.jpg",
+"c": "#4f6c73"
 },
 "filipe": {
 "t": "Filipe Toledo, surfista de Ubatuba",
 "a": "Marcelo Martins",
 "l": "CC BY 2.0",
-"u": "https://commons.wikimedia.org/wiki/File:Filipe_Toledo_(2015).jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Filipe_Toledo_(2015).jpg",
+"c": "#784846"
 },
 "flamengo": {
 "t": "Praia do Flamengo",
 "a": "Stela Madruga",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Praia_do_Flamengo_-_Ubatuba.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Praia_do_Flamengo_-_Ubatuba.jpg",
+"c": "#5a7c97"
 },
 "fortaleza": {
 "t": "Praia da Fortaleza",
 "a": "Bianca Manuela Lúcio Arcanjo",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Praia_da_Fortaleza_e_Pico_do_Corcovado.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Praia_da_Fortaleza_e_Pico_do_Corcovado.jpg",
+"c": "#606560"
 },
 "frade": {
 "t": "Peixe-frade",
 "a": "Donald Davesne (iNaturalist)",
 "l": "CC BY 4.0",
-"u": "https://www.inaturalist.org/observations/386220991"
+"u": "https://www.inaturalist.org/observations/386220991",
+"c": "#2c3d38"
 },
 "fragata": {
 "t": "Tesourão (fragata)",
 "a": "E. Kirdler",
 "l": "Public domain",
-"u": "https://commons.wikimedia.org/wiki/File:Fregata_magnificens1.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Fregata_magnificens1.jpg",
+"c": "#4a5022"
 },
 "gaivota": {
 "t": "Gaivotão",
 "a": "Godot13",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:SouthShetland-2016-Livingston_Island_(Hannah_Point)%E2%80%93Kelp_gull_(Larus_dominicanus).jpg"
+"u": "https://commons.wikimedia.org/wiki/File:SouthShetland-2016-Livingston_Island_(Hannah_Point)%E2%80%93Kelp_gull_(Larus_dominicanus).jpg",
+"c": "#888d8b"
 },
 "garca": {
 "t": "Garça-branca-grande",
 "a": "Chuck Homler (FocusOnWildlife.Me)",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Great_Egret_(Ardea_alba)_in_Breeding_Plumage,_Cape_May_County,_New_Jersey,_USA.png"
+"u": "https://commons.wikimedia.org/wiki/File:Great_Egret_(Ardea_alba)_in_Breeding_Plumage,_Cape_May_County,_New_Jersey,_USA.png",
+"c": "#272b17"
 },
 "garoupa": {
 "t": "Garoupa",
 "a": "Fábio Olmos (iNaturalist)",
 "l": "CC BY 4.0",
-"u": "https://www.inaturalist.org/observations/47162116"
+"u": "https://www.inaturalist.org/observations/47162116",
+"c": "#239180"
 },
 "grumixama": {
 "t": "Grumixama",
 "a": "No machine-readable author provided. B.navez assumed (based on copy...",
 "l": "CC BY-SA 3.0",
-"u": "https://commons.wikimedia.org/wiki/File:Eugenia_brasiliensis.JPG"
+"u": "https://commons.wikimedia.org/wiki/File:Eugenia_brasiliensis.JPG",
+"c": "#3a411b"
 },
 "guaiamum": {
 "t": "Guaiamum",
 "a": "Hans Hillewaert",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Cardisoma_guanhumi.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Cardisoma_guanhumi.jpg",
+"c": "#524931"
 },
 "guapuruvu": {
 "t": "Guapuruvu",
 "a": "Bageense",
 "l": "CC BY 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Guapuruvu_(nome_tupi)_em_Bag%C3%A9,_Rio_Grande_do_Sul.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Guapuruvu_(nome_tupi)_em_Bag%C3%A9,_Rio_Grande_do_Sul.jpg",
+"c": "#5a5844"
 },
 "ilhaprumirim": {
 "t": "Ilha do Prumirim",
 "a": "Tatiane Aparecida Domingues da Silva",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Ilha_do_Prumirim,_Ubatuba_-_SP_por_Tatiane_Domingues.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Ilha_do_Prumirim,_Ubatuba_-_SP_por_Tatiane_Domingues.jpg",
+"c": "#778aa0"
 },
 "ipe": {
 "t": "Ipê-branco florido",
 "a": "Sérgio Valle Duarte .mw-parser-output .messagebox{margin:4px 0;widt...",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Ip%C3%AA_Branco.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Ip%C3%AA_Branco.jpg",
+"c": "#5d5144"
 },
 "itagua": {
 "t": "Praia do Itaguá",
 "a": "Junior Oliva",
 "l": "CC BY-SA 3.0",
-"u": "https://commons.wikimedia.org/wiki/File:Praia_Do_Itagu%C3%A1_-_Ubatuba..JPG"
+"u": "https://commons.wikimedia.org/wiki/File:Praia_Do_Itagu%C3%A1_-_Ubatuba..JPG",
+"c": "#555a4e"
 },
 "itamambuca": {
 "t": "Praia de Itamambuca",
 "a": "Deyves Martins / Ubatuba Guide",
 "l": "CC BY-SA 2.0",
-"u": "https://commons.wikimedia.org/wiki/File:Praia_de_Itamambuca_1.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Praia_de_Itamambuca_1.jpg",
+"c": "#72663e"
 },
 "jacuacu": {
 "t": "Jacuaçu",
 "a": "Dario Sanches from SÃO PAULO, BRASIL",
 "l": "CC BY-SA 2.0",
-"u": "https://commons.wikimedia.org/wiki/File:Penelope_obscura3.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Penelope_obscura3.jpg",
+"c": "#53583e"
 },
 "jaguatirica": {
 "t": "Jaguatirica",
 "a": "Giles Laurent",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:016_Ocelot_in_Encontro_das_%C3%81guas_State_Park_Photo_by_Giles_Laurent.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:016_Ocelot_in_Encontro_das_%C3%81guas_State_Park_Photo_by_Giles_Laurent.jpg",
+"c": "#5e6352"
 },
 "jararaca": {
 "t": "Jararaca",
 "a": "Pedro Alvaro Neves (iNaturalist)",
 "l": "CC BY 4.0",
-"u": "https://www.inaturalist.org/observations/196328139"
+"u": "https://www.inaturalist.org/observations/196328139",
+"c": "#4f3e27"
 },
 "jatai": {
 "t": "Abelha jataí",
 "a": "Demeter",
 "l": "Public domain",
-"u": "https://commons.wikimedia.org/wiki/File:Abelha-jatai.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Abelha-jatai.jpg",
+"c": "#373d28"
 },
 "jequitiba": {
 "t": "Jequitibá-rosa",
 "a": "Carlos Otávio Gussoni (iNaturalist)",
 "l": "CC BY 4.0",
-"u": "https://www.inaturalist.org/observations/38344656"
+"u": "https://www.inaturalist.org/observations/38344656",
+"c": "#666d6b"
 },
 "jiboia": {
 "t": "Jiboia",
 "a": "Reuber Brandão (iNaturalist)",
 "l": "CC BY 4.0",
-"u": "https://www.inaturalist.org/observations/336694663"
+"u": "https://www.inaturalist.org/observations/336694663",
+"c": "#5f5a57"
 },
 "jubarte": {
 "t": "Baleia-jubarte",
 "a": "Autor desconhecido",
 "l": "Public domain",
-"u": "https://commons.wikimedia.org/wiki/File:Humpback_Whale_underwater_shot.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Humpback_Whale_underwater_shot.jpg",
+"c": "#0160a7"
 },
 "jucara": {
 "t": "Palmeira juçara",
 "a": "Albasmalko",
 "l": "Public domain",
-"u": "https://commons.wikimedia.org/wiki/File:Palmera_palmito_Parque_nacional_Iguaz%C3%BA.JPG"
+"u": "https://commons.wikimedia.org/wiki/File:Palmera_palmito_Parque_nacional_Iguaz%C3%BA.JPG",
+"c": "#4f4f4b"
 },
 "lagoinha": {
 "t": "Ruínas da Lagoinha",
 "a": "Photograph by Mike Peel (www.mikepeel.net).",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Ruinas_da_Lagoinha_2017_29.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Ruinas_da_Lagoinha_2017_29.jpg",
+"c": "#555a4a"
 },
 "lazaro": {
 "t": "Praia do Lázaro",
 "a": "Adelano Lázaro",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:111_Praia_do_Le%C3%A3o_02.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:111_Praia_do_Le%C3%A3o_02.jpg",
+"c": "#656c72"
 },
 "lontra": {
 "t": "Lontra-neotropical",
 "a": "© 2006 Carla Antonini",
 "l": "CC BY-SA 2.5 ar",
-"u": "https://commons.wikimedia.org/wiki/File:Lontra_longicaudis_2.jpeg"
+"u": "https://commons.wikimedia.org/wiki/File:Lontra_longicaudis_2.jpeg",
+"c": "#4f4432"
 },
 "manaca": {
 "t": "Flor do manacá-da-serra",
 "a": "Bageense",
 "l": "CC BY 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Flor_do_manac%C3%A1-da-serra_(do_tupi_manak%C3%A1)_01.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Flor_do_manac%C3%A1-da-serra_(do_tupi_manak%C3%A1)_01.jpg",
+"c": "#53523a"
 },
 "mandioca": {
 "t": "Mandioca",
 "a": "Diogo Luiz (iNaturalist)",
 "l": "CC BY 4.0",
-"u": "https://www.inaturalist.org/observations/32789851"
+"u": "https://www.inaturalist.org/observations/32789851",
+"c": "#5a6256"
 },
 "mangue": {
 "t": "Mangue-vermelho",
 "a": "Tauʻolunga",
 "l": "CC BY-SA 3.0",
-"u": "https://commons.wikimedia.org/wiki/File:Rhizophora_mangle.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Rhizophora_mangle.jpg",
+"c": "#4a6129"
 },
 "maranduba": {
 "t": "Praia da Maranduba",
 "a": "Ícaro Gimenez",
 "l": "CC BY-SA 3.0",
-"u": "https://commons.wikimedia.org/wiki/File:Praia_da_Maranduba_-_Ubatuba_-_panoramio.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Praia_da_Maranduba_-_Ubatuba_-_panoramio.jpg",
+"c": "#5b6e68"
 },
 "maritaca": {
 "t": "Maitaca-verde",
 "a": "Donald Davesne (iNaturalist)",
 "l": "CC BY 4.0",
-"u": "https://www.inaturalist.org/observations/405790388"
+"u": "https://www.inaturalist.org/observations/405790388",
+"c": "#71869b"
 },
 "martim": {
 "t": "Martim-pescador-grande",
 "a": "Dario Sanches",
 "l": "CC BY-SA 2.0",
-"u": "https://commons.wikimedia.org/wiki/File:MARTIM-PESCADOR-GRANDE_(Megaceryle_torquata).jpg"
+"u": "https://commons.wikimedia.org/wiki/File:MARTIM-PESCADOR-GRANDE_(Megaceryle_torquata).jpg",
+"c": "#577cb5"
 },
 "mataatlantica": {
 "t": "Mata Atlântica na Serra do Mar (Paraná)",
 "a": "Victor Oliveira Sartório",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Serra_da_Graciosa,_de_Curitiba_a_Morretes.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Serra_da_Graciosa,_de_Curitiba_a_Morretes.jpg",
+"c": "#2a3b46"
 },
 "matriz": {
 "t": "Igreja Matriz e o Cruzeiro, no Centro",
 "a": "Ricardosdag",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Cruzeiro_e_Igreja_Matriz_de_Ubatuba_e_Cruzeiro_-_Ubatuba_-_20240104113523.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Cruzeiro_e_Igreja_Matriz_de_Ubatuba_e_Cruzeiro_-_Ubatuba_-_20240104113523.jpg",
+"c": "#616b6c"
 },
 "mero": {
 "t": "Mero",
 "a": "Albert kok",
 "l": "CC BY-SA 3.0",
-"u": "https://commons.wikimedia.org/wiki/File:Itajara.JPG"
+"u": "https://commons.wikimedia.org/wiki/File:Itajara.JPG",
+"c": "#1b515a"
 },
 "morcego": {
 "t": "Morcego-fruteiro",
 "a": "Paulo Mascaretti (iNaturalist)",
 "l": "CC0",
-"u": "https://www.inaturalist.org/observations/277016400"
+"u": "https://www.inaturalist.org/observations/277016400",
+"c": "#242322"
 },
 "morpho": {
 "t": "Borboleta Morpho helenor",
 "a": "Didier Descouens",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Morpho_helenor_helenor_MHNT_dos.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Morpho_helenor_helenor_MHNT_dos.jpg",
+"c": "#878b86"
 },
 "muriqui": {
 "t": "Muriqui",
 "a": "Sinara Conessa",
 "l": "CC BY 2.0",
-"u": "https://commons.wikimedia.org/wiki/File:Brachyteles_arachnoides.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Brachyteles_arachnoides.jpg",
+"c": "#555428"
 },
 "museuwashington": {
 "t": "Museu Washington de Oliveira",
 "a": "Joalpe",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Museu_Hist%C3%B3rico_Washington_de_Oliveira_13.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Museu_Hist%C3%B3rico_Washington_de_Oliveira_13.jpg",
+"c": "#664722"
 },
 "nobrega": {
 "t": "Padre Manuel da Nóbrega",
 "a": "Rapha Souza",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Padre_Manoel_da_Nobrega.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Padre_Manoel_da_Nobrega.jpg",
+"c": "#85847d"
 },
 "orquidea": {
 "t": "Orquídea (Cattleya)",
 "a": "Rosario Douglas (iNaturalist)",
 "l": "CC BY 4.0",
-"u": "https://www.inaturalist.org/observations/335975225"
+"u": "https://www.inaturalist.org/observations/335975225",
+"c": "#59623e"
 },
 "ourico": {
 "t": "Ouriço-do-mar",
 "a": "João D'Andretta (iNaturalist)",
 "l": "CC BY 4.0",
-"u": "https://www.inaturalist.org/observations/66663092"
+"u": "https://www.inaturalist.org/observations/66663092",
+"c": "#1c1711"
 },
 "paca": {
 "t": "Paca",
 "a": "Garst, Warren, 1922-2016, photographer",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Paca_walking_in_grass_close_up_-_DPLA_-_826590946052c7217e313ec0a53c7f17.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Paca_walking_in_grass_close_up_-_DPLA_-_826590946052c7217e313ec0a53c7f17.jpg",
+"c": "#53565a"
 },
 "paco": {
 "t": "Paço da Nóbrega",
 "a": "Joalpe",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Pa%C3%A7o_N%C3%B3brega_Ubatuba_01.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Pa%C3%A7o_N%C3%B3brega_Ubatuba_01.jpg",
+"c": "#545e71"
 },
 "pereque_mirim": {
 "t": "Praia do Perequê-Mirim",
 "a": "Glauco Umbelino",
 "l": "CC BY 2.0",
-"u": "https://commons.wikimedia.org/wiki/File:Perequ%C3%AA_Mirim_-_Ubatuba_SP_(1366410107).jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Perequ%C3%AA_Mirim_-_Ubatuba_SP_(1366410107).jpg",
+"c": "#6e8c9b"
 },
 "perequeacu": {
 "t": "Praia do Perequê-Açu",
 "a": "HelenCampos",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Praia_do_Perequ%C3%AA-A%C3%A7u_em_Ubatuba_-_SP.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Praia_do_Perequ%C3%AA-A%C3%A7u_em_Ubatuba_-_SP.jpg",
+"c": "#5e6d79"
 },
 "perereca": {
 "t": "Perereca-de-bromélia",
 "a": "Giovanna Roque de Castro (iNaturalist)",
 "l": "CC BY-SA 4.0",
-"u": "https://www.inaturalist.org/observations/231319042"
+"u": "https://www.inaturalist.org/observations/231319042",
+"c": "#747c1c"
 },
 "picinguaba": {
 "t": "Vila de pescadores de Picinguaba",
 "a": "Ricardosdag",
 "l": "CC BY-SA 3.0",
-"u": "https://commons.wikimedia.org/wiki/File:Vila_de_Pescadores_de_Picinguaba.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Vila_de_Pescadores_de_Picinguaba.jpg",
+"c": "#556053"
 },
 "pinguim": {
 "t": "Pinguim-de-magalhães",
 "a": "Jim Ross, NASA",
 "l": "Public domain",
-"u": "https://commons.wikimedia.org/wiki/File:Magellanic-penguin.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Magellanic-penguin.jpg",
+"c": "#474445"
 },
 "pitanga": {
 "t": "Pitanga",
 "a": "Bageense",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Pitanga_(do_tupi_%27ybapytanga)_no_pampa_ga%C3%BAcho_01.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Pitanga_(do_tupi_%27ybapytanga)_no_pampa_ga%C3%BAcho_01.jpg",
+"c": "#565b27"
 },
 "polvo": {
 "t": "Polvo-comum",
 "a": "Diego Delso",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Pulpo_com%C3%BAn_(Octopus_vulgaris),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2020-07-21,_DD_35.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Pulpo_com%C3%BAn_(Octopus_vulgaris),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2020-07-21,_DD_35.jpg",
+"c": "#3e3d33"
 },
 "praiagrande": {
 "t": "Praia Grande, Ubatuba",
 "a": "DeyvesMartins",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Praia_Grande_Ubatuba_04.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Praia_Grande_Ubatuba_04.jpg",
+"c": "#39737e"
 },
 "preguica": {
 "t": "Preguiça-de-três-dedos",
 "a": "Stefan Laube (Tauchgurke)",
 "l": "Public domain",
-"u": "https://commons.wikimedia.org/wiki/File:Bradypus.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Bradypus.jpg",
+"c": "#717058"
 },
 "presidio": {
 "t": "Ilha Anchieta vista do alto",
 "a": "João Paulo Marques D'Andretta",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9ra_da_Ilha_Anchieta.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9ra_da_Ilha_Anchieta.jpg",
+"c": "#437e8f"
 },
 "presidiopraia": {
 "t": "Praia do Presídio, Ilha Anchieta",
 "a": "Marcos Simanovic",
 "l": "CC BY-SA 3.0",
-"u": "https://commons.wikimedia.org/wiki/File:Praia_do_Pres%C3%ADdio_no_Parque_Estadual_da_Ilha_Anchieta.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Praia_do_Pres%C3%ADdio_no_Parque_Estadual_da_Ilha_Anchieta.jpg",
+"c": "#5a5a58"
 },
 "prumirimcach": {
 "t": "Cachoeira do Prumirim",
 "a": "Ícaro Gimenez",
 "l": "CC BY-SA 3.0",
-"u": "https://commons.wikimedia.org/wiki/File:Cachoeira_do_Prumirim_-_Ubatuba_-_panoramio.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Cachoeira_do_Prumirim_-_Ubatuba_-_panoramio.jpg",
+"c": "#5e6159"
 },
 "puruba": {
 "t": "Praia do Puruba",
 "a": "MTur Destinos",
 "l": "Public domain",
-"u": "https://commons.wikimedia.org/wiki/File:ROGERIO_CASSIMIRO_praia_do_puruba_UBATUBA_SP_(40698076255).jpg"
+"u": "https://commons.wikimedia.org/wiki/File:ROGERIO_CASSIMIRO_praia_do_puruba_UBATUBA_SP_(40698076255).jpg",
+"c": "#696b70"
 },
 "quaresmeira": {
 "t": "Quaresmeira florida",
 "a": "Mauroguanandi",
 "l": "Public domain",
-"u": "https://commons.wikimedia.org/wiki/File:Quaresmeirasbicolores.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Quaresmeirasbicolores.jpg",
+"c": "#726961"
 },
 "quati": {
 "t": "Quati",
 "a": "Rodrigo Paiva Lázaro (iNaturalist)",
 "l": "CC BY 4.0",
-"u": "https://www.inaturalist.org/observations/143679941"
+"u": "https://www.inaturalist.org/observations/143679941",
+"c": "#7c6c56"
 },
 "restinga": {
 "t": "Restinga na Juréia, litoral sul de SP",
 "a": "LucianoFaustino",
 "l": "CC BY-SA 3.0",
-"u": "https://commons.wikimedia.org/wiki/File:Praia_da_Jureia_bairro_Barra_do_Ribeira_municipio_Iguape_SP.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Praia_da_Jureia_bairro_Barra_do_Ribeira_municipio_Iguape_SP.jpg",
+"c": "#6e7d7a"
 },
 "ribeira": {
 "t": "Saco da Ribeira",
 "a": "ROBINSONROY",
 "l": "CC BY-SA 3.0",
-"u": "https://commons.wikimedia.org/wiki/File:Saco_da_Ribeira_Ubatuba_SP_-_panoramio.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Saco_da_Ribeira_Ubatuba_SP_-_panoramio.jpg",
+"c": "#605c4a"
 },
 "robalo": {
 "t": "Robalo",
 "a": "Giovanni Marques de Castro (iNaturalist)",
 "l": "CC BY-SA 4.0",
-"u": "https://www.inaturalist.org/observations/19551685"
+"u": "https://www.inaturalist.org/observations/19551685",
+"c": "#514f44"
 },
 "sabiauna": {
 "t": "Sabiá-una",
 "a": "Alastair Rae from London, United Kingdom",
 "l": "CC BY-SA 2.0",
-"u": "https://commons.wikimedia.org/wiki/File:Yellow-legged_Thrush_(17594966420).jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Yellow-legged_Thrush_(17594966420).jpg",
+"c": "#59633b"
 },
 "saira": {
 "t": "Saíra-sete-cores em Itamambuca",
 "a": "Dario Sanches",
 "l": "CC BY-SA 2.0",
-"u": "https://commons.wikimedia.org/wiki/File:Tangara_seledon_Itamambuca_Eco_Resort.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Tangara_seledon_Itamambuca_Eco_Resort.jpg",
+"c": "#526434"
 },
 "santarita": {
 "t": "Praia de Santa Rita",
 "a": "Deyves Martins",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Praia-da-santa-rita-ubatuba-DSC6393.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Praia-da-santa-rita-ubatuba-DSC6393.jpg",
+"c": "#667071"
 },
 "sargentinho": {
 "t": "Sargentinho",
 "a": "JeffreyGammon",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:SergeantMajor_Icon.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:SergeantMajor_Icon.jpg",
+"c": "#2b7089"
 },
 "serra": {
 "t": "Serra do Mar em Ubatuba",
 "a": "Matheus Faria",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Serra_do_mar_(Ubatuba)_5.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Serra_do_mar_(Ubatuba)_5.jpg",
+"c": "#5c6a5a"
 },
 "sobrado": {
 "t": "Sobradão do Porto, à noite",
 "a": "Joalpe",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Sobrado_do_Porto,_noite.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Sobrado_do_Porto,_noite.jpg",
+"c": "#2d231c"
 },
 "staden": {
 "t": "Hans Staden (gravura antiga)",
 "a": "H. J. Winkelmann",
 "l": "Public domain",
-"u": "https://commons.wikimedia.org/wiki/File:Hans_Staden.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Hans_Staden.jpg",
+"c": "#949599"
 },
 "sununga": {
 "t": "Praia da Sununga",
 "a": "enioprado",
 "l": "CC BY-SA 3.0",
-"u": "https://commons.wikimedia.org/wiki/File:Praia_Sununga_-_panoramio.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Praia_Sununga_-_panoramio.jpg",
+"c": "#6e6c64"
 },
 "taboa": {
 "t": "Taboa",
 "a": "javier martin",
 "l": "Public domain",
-"u": "https://commons.wikimedia.org/wiki/File:Typha_domingensis_Habitus_CampodeCalatrava.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Typha_domingensis_Habitus_CampodeCalatrava.jpg",
+"c": "#5f6158"
 },
 "tainha": {
 "t": "Tainhas jovens",
 "a": "Diogo Luiz (iNaturalist)",
 "l": "CC BY 4.0",
-"u": "https://www.inaturalist.org/observations/29802065"
+"u": "https://www.inaturalist.org/observations/29802065",
+"c": "#3a3d38"
 },
 "tainhaassada": {
 "t": "Tainha assada",
 "a": "Marcelo Träsel from Porto Alegre, Brasil",
 "l": "CC BY-SA 2.0",
-"u": "https://commons.wikimedia.org/wiki/File:Tainha_assada_(4377197792).jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Tainha_assada_(4377197792).jpg",
+"c": "#776a55"
 },
 "tamar": {
 "t": "Projeto TAMAR (base do Espírito Santo)",
 "a": "Joalpe",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Projeto_Tamar_ES_01_(cropped).jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Projeto_Tamar_ES_01_(cropped).jpg",
+"c": "#6a7067"
 },
 "tangara": {
 "t": "Tangará",
 "a": "Dario Sanches from São Paulo, Brazil",
 "l": "CC BY-SA 2.0",
-"u": "https://commons.wikimedia.org/wiki/File:Chiroxiphia_caudata_-Piraju,_Sao_Paulo,_Brazil_-male-8_(1).jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Chiroxiphia_caudata_-Piraju,_Sao_Paulo,_Brazil_-male-8_(1).jpg",
+"c": "#6a6f60"
 },
 "tartaruga": {
 "t": "Tartaruga-verde",
 "a": "Autor desconhecido",
 "l": "Copyrighted free use",
-"u": "https://commons.wikimedia.org/wiki/File:Chelonia_mydas_(Hawaiian_variety).jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Chelonia_mydas_(Hawaiian_variety).jpg",
+"c": "#595f64"
 },
 "teiu": {
 "t": "Teiú",
 "a": "Donald Davesne (iNaturalist)",
 "l": "CC BY 4.0",
-"u": "https://www.inaturalist.org/observations/338764676"
+"u": "https://www.inaturalist.org/observations/338764676",
+"c": "#565d3b"
 },
 "tenorio": {
 "t": "Praia do Tenório",
 "a": "Tatiane Aparecida Domingues da Silva",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Praia_do_Ten%C3%B3rio_por_Tatiane_Domingues.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Praia_do_Ten%C3%B3rio_por_Tatiane_Domingues.jpg",
+"c": "#607484"
 },
 "tiesangue": {
 "t": "Tiê-sangue",
 "a": "Dario Sanches from São Paulo, Brazil",
 "l": "CC BY-SA 2.0",
-"u": "https://commons.wikimedia.org/wiki/File:Ramphocelus_bresilius_-Sao_Paulo_Bagre,_Cananeia,_Sao_Paulo,_Brasil_-male-8.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Ramphocelus_bresilius_-Sao_Paulo_Bagre,_Cananeia,_Sao_Paulo,_Brasil_-male-8.jpg",
+"c": "#484134"
 },
 "toninhas": {
 "t": "Praia das Toninhas",
 "a": "Themium",
 "l": "CC0",
-"u": "https://commons.wikimedia.org/wiki/File:Praia_das_Toninhas,_Ubatuba_1.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Praia_das_Toninhas,_Ubatuba_1.jpg",
+"c": "#79889b"
 },
 "trintareis": {
 "t": "Trinta-réis-de-bico-vermelho",
 "a": "Chris Pearson from Leuchars, Scotland",
 "l": "CC BY 2.0",
-"u": "https://commons.wikimedia.org/wiki/File:SternaHirundinacea.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:SternaHirundinacea.jpg",
+"c": "#4c688a"
 },
 "tucano": {
 "t": "Tucano-de-bico-verde",
 "a": "Dario Sanches",
 "l": "CC BY-SA 2.0",
-"u": "https://commons.wikimedia.org/wiki/File:Ramphastos_dicolorus_-S%C3%A3o_Paulo-SP,_Brasil-8.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Ramphastos_dicolorus_-S%C3%A3o_Paulo-SP,_Brasil-8.jpg",
+"c": "#565238"
 },
 "tupinamba": {
 "t": "Tupinambás, gravura de Theodor de Bry (relato de Hans Staden)",
 "a": "Theodor de Bry",
 "l": "Public domain",
-"u": "https://commons.wikimedia.org/wiki/File:Theodore_de_Bry_-_Tupinamba_Indians_observed_by_Hans_Staden_during_his_voyage_to_Brazil_1552_from_Newe_Welt_und_Americanische_Historien_by_Johann_Ludwig_Gottfried_published_by_Mattaeus_Merian_Frankfurt_1631.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Theodore_de_Bry_-_Tupinamba_Indians_observed_by_Hans_Staden_during_his_voyage_to_Brazil_1552_from_Newe_Welt_und_Americanische_Historien_by_Johann_Ludwig_Gottfried_published_by_Mattaeus_Merian_Frankfurt_1631.jpg",
+"c": "#8a8a8a"
 },
 "ubatubacentro": {
 "t": "Centro histórico de Ubatuba",
 "a": "Joalpe",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:20230725_084402.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:20230725_084402.jpg",
+"c": "#597082"
 },
 "ubatubavista": {
 "t": "Ubatuba vista do alto",
 "a": "Bruno Amir",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_de_Ubatuba.png"
+"u": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_de_Ubatuba.png",
+"c": "#295977"
 },
 "ubatumirim": {
 "t": "Praia de Ubatumirim",
 "a": "Felipe Fonseca",
 "l": "CC BY-SA 2.0",
-"u": "https://commons.wikimedia.org/wiki/File:Panor%C3%A2mica_de_Ubatumirim_e_Estaleiro.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Panor%C3%A2mica_de_Ubatumirim_e_Estaleiro.jpg",
+"c": "#576774"
 },
 "uca": {
 "t": "Caranguejo-uçá",
 "a": "Pancrat",
 "l": "CC BY-SA 3.0",
-"u": "https://commons.wikimedia.org/wiki/File:Ucides_cordatus_Martinique.JPG"
+"u": "https://commons.wikimedia.org/wiki/File:Ucides_cordatus_Martinique.JPG",
+"c": "#6c5e55"
 },
 "urucu": {
 "t": "Entrada do ninho da abelha mandaçaia (Melipona)",
 "a": "Bruno Henrique Aranda (iNaturalist)",
 "l": "CC BY 4.0",
-"u": "https://www.inaturalist.org/observations/70399113"
+"u": "https://www.inaturalist.org/observations/70399113",
+"c": "#666055"
 },
 "uvaia": {
 "t": "Uvaia",
 "a": "Divinomar Severino",
 "l": "Public domain",
-"u": "https://commons.wikimedia.org/wiki/File:Uvaia_Fruto1.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Uvaia_Fruto1.jpg",
+"c": "#6b6e42"
 },
 "vermelha": {
 "t": "Praia Vermelha do Norte",
 "a": "enioprado",
 "l": "CC BY-SA 3.0",
-"u": "https://commons.wikimedia.org/wiki/File:Praia_vermelha_do_norte_-_panoramio.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Praia_vermelha_do_norte_-_panoramio.jpg",
+"c": "#637178"
 },
 "vermelhacentro": {
 "t": "Praia Vermelha do Centro",
 "a": "Deyves Martins",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Praia-vermelha-do-centro-ubatuba-170716-151.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Praia-vermelha-do-centro-ubatuba-170716-151.jpg",
+"c": "#6d8697"
 },
 "xaxim": {
 "t": "Xaxim na mata",
 "a": "Walter Henrique Pedron Moschen",
 "l": "CC BY-SA 3.0",
-"u": "https://commons.wikimedia.org/wiki/File:Dicksonia_sellowiana_in_a_Brasilian_Forest.jpg"
+"u": "https://commons.wikimedia.org/wiki/File:Dicksonia_sellowiana_in_a_Brasilian_Forest.jpg",
+"c": "#44503a"
 }
 };
 
@@ -8453,7 +8703,8 @@ function creditoFoto(k) { var F = FOTOS[k]; return F ? 'Foto: ' + F.a + ' · ' +
 function foto(k, cls, artePadrao) {
   var F = FOTOS[k];
   if (!F) return artePadrao ? arte(artePadrao) : '';
-  return '<figure class="foto ' + (cls || '') + '" data-foto="' + k + '"><img src="' + k + '.jpg" alt="' + esc(F.t) + '" loading="lazy" decoding="async"' +
+  var mini = /f-card|f-gal|f-faixa|f-alb|f-par|f-praia|f-pop/.test(cls || '');
+  return '<figure class="foto ' + (cls || '') + '" data-foto="' + k + '" style="background:' + (F.c || '') + '"><img src="' + k + (mini ? '_m' : '') + '.jpg" alt="' + esc(F.t) + '" loading="lazy" decoding="async"' +
     ' onerror="this.parentNode.classList.add(\'sem\')"><figcaption>' + esc(F.a) + ' · ' + esc(F.l) + '</figcaption></figure>';
 }
 
@@ -8491,12 +8742,12 @@ PAGINAS.galeria = {
   html: function () {
     var n = Object.keys(FOTOS).length;
     if (!n) return '<div class="vazio">Nenhuma foto neste pacote.</div>';
-    return '<p class="mut">' + n + ' fotos com licença livre do Wikimedia Commons. Toque numa foto para ampliar e ver o autor.</p>' +
+    return '<p class="mut">' + n + ' fotos com licença livre (Wikimedia Commons e iNaturalist). Toque numa foto para ampliar, deslize para ver as outras e use dois dedos para dar zoom.</p>' +
       GALERIA_GRUPOS.map(function (G) {
         var ks = G[1].filter(function (k) { return FOTOS[k]; });
         if (!ks.length) return '';
         return '<h2 class="gal-h">' + esc(G[0]) + '</h2><div class="gal">' + ks.map(function (k) {
-          return '<figure class="foto f-gal" data-foto="' + k + '"><img src="' + k + '.jpg" alt="' + esc(FOTOS[k].t) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'sem\')"><figcaption>' + esc(FOTOS[k].t) + '</figcaption></figure>';
+          return '<figure class="foto f-gal" data-foto="' + k + '" style="background:' + (FOTOS[k].c || '') + '"><img src="' + k + '_m.jpg" alt="' + esc(FOTOS[k].t) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'sem\')"><figcaption>' + esc(FOTOS[k].t) + '</figcaption></figure>';
         }).join('') + '</div>';
       }).join('');
   }
@@ -8506,7 +8757,7 @@ PAGINAS.galeria = {
 function creditosFotos() {
   var ks = Object.keys(FOTOS).sort(function (a, b) { return FOTOS[a].t.localeCompare(FOTOS[b].t); });
   if (!ks.length) return '';
-  return '<h2>Fotos</h2><p class="mut">Todas do Wikimedia Commons, reduzidas para o app. Licenças: domínio público, CC0, CC BY ou CC BY-SA (a obra derivada segue a mesma licença).</p><ul class="cred-fotos">' +
+  return '<h2>Fotos</h2><p class="mut">Do Wikimedia Commons e do iNaturalist, reduzidas para o app. Licenças: domínio público, CC0, CC BY ou CC BY-SA (a obra derivada segue a mesma licença).</p><ul class="cred-fotos">' +
     ks.map(function (k) { var F = FOTOS[k]; return '<li><b>' + esc(F.t) + '</b>: ' + esc(F.a) + ' · ' + esc(F.l) + ' — <a href="' + esc(F.u) + '" target="_blank" rel="noopener">ver no Commons</a></li>'; }).join('') + '</ul>';
 }
 
@@ -8519,7 +8770,7 @@ function faixaFotos() {
   Object.keys(FOTOS).forEach(function (k) { if (ks.indexOf(k) < 0 && ks.length < 12) ks.push(k); });
   if (ks.length < 3) return '';
   return sec('Ubatuba em fotos', ['galeria', 'Galeria']) + '<div class="faixa">' +
-    ks.map(function (k) { return '<figure class="foto f-faixa" data-foto="' + k + '"><img src="' + k + '.jpg" alt="' + esc(FOTOS[k].t) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'sem\')"><figcaption>' + esc(FOTOS[k].t) + '</figcaption></figure>'; }).join('') + '</div>';
+    ks.map(function (k) { return '<figure class="foto f-faixa" data-foto="' + k + '" style="background:' + (FOTOS[k].c || '') + '"><img src="' + k + '_m.jpg" alt="' + esc(FOTOS[k].t) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'sem\')"><figcaption>' + esc(FOTOS[k].t) + '</figcaption></figure>'; }).join('') + '</div>';
 }
 
 /* ---------- fotos no lugar das ilustrações ----------
@@ -8528,7 +8779,7 @@ function faixaFotos() {
 var _arteSVG = arte;
 arte = function (k, extra) {
   var f = chaveFoto(k);
-  if (f) return '<img class="arte foto-arte ' + (extra || '') + '" src="' + f + '.jpg" alt="' + esc(FOTOS[f].t) + '" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">';
+  if (f) return '<img class="arte foto-arte ' + (extra || '') + '" style="background:' + (FOTOS[f].c || '') + '" src="' + f + '_m.jpg" alt="' + esc(FOTOS[f].t) + '" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">';
   return _arteSVG(k, extra);
 };
 /* foto de um card de conteúdo: só a foto do próprio item (nunca a de outro item parecido) */
@@ -8630,7 +8881,7 @@ PAGINAS.album = {
     return '<div class="card alb-cab">' + anel(100 * tem / L.length) + '<div><h2 style="margin:0">' + tem + ' de ' + L.length + '</h2><div class="mut">Termine o teste de uma página (★) para colar as figurinhas dela.</div></div></div>' +
       '<div class="alb">' + L.map(function (x, i) {
         var ok = ST.pgOk[x.pg];
-        return ok ? '<figure class="foto f-alb" data-foto="' + x.k + '"><img src="' + x.k + '.jpg" alt="' + esc(FOTOS[x.k].t) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'sem\')"><figcaption>' + (i + 1) + '. ' + esc(FOTOS[x.k].t) + '</figcaption></figure>'
+        return ok ? '<figure class="foto f-alb" data-foto="' + x.k + '" style="background:' + (FOTOS[x.k].c || '') + '"><img src="' + x.k + '_m.jpg" alt="' + esc(FOTOS[x.k].t) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'sem\')"><figcaption>' + (i + 1) + '. ' + esc(FOTOS[x.k].t) + '</figcaption></figure>'
           : '<button class="alb-vazia" data-go="' + x.pg + '" data-push="1"><b>' + (i + 1) + '</b><span>' + esc(CONTEUDOS[x.pg].tit) + '</span></button>';
       }).join('') + '</div>';
   }
@@ -8681,6 +8932,592 @@ PAGINAS.ontem = {
     }).join('');
   }
 };
+
+</script>
+<script>
+'use strict';
+/* ===== Compartilhar fatos confirmados em animações curtas =====
+   Só entra o que tem fonte e não tem selo de dúvida ("segundo a tradição" ou "fontes divergem").
+   As animações são desenhadas num <canvas> 720x1280 (formato de stories) e exportadas como
+   vídeo WebM (MediaRecorder), GIF (codificador próprio, abaixo) ou imagem PNG. */
+
+/* ---------- fatos confirmados, com fonte ---------- */
+var FATOS_OK = [
+  { id: 'vila1637', curto: 'Ubatuba vira vila (28 de outubro).', t: 'Ubatuba virou vila em 28 de outubro de 1637, por uma provisão do governo da capitania.', n: 1637, rot: 'o ano em que Ubatuba virou vila', ano: 1637, pg: 'h_fundacao', fonte: 'IBGE — histórico do município', foto: 'matriz' },
+  { id: 'staden', curto: 'Hans Staden é capturado pelos Tupinambá.', t: 'Em 1554, o alemão Hans Staden foi capturado pelos Tupinambá e levado para a região de Ubatuba. Contou tudo num livro de 1557.', ano: 1554, pg: 'h_staden', fonte: 'Hans Staden, "Duas viagens ao Brasil" (1557)', foto: 'tupinamba' },
+  { id: 'anchieta', curto: 'Anchieta fica em Iperoig como refém, na negociação de paz.', t: 'Em 1563, José de Anchieta ficou em Iperoig como refém durante a negociação de paz, até 14 de setembro.', ano: 1563, pg: 'h_iperoig', fonte: 'Estudo sobre a estadia de Anchieta em Iperoig (ULPGC)', foto: 'anchieta' },
+  { id: 'cafe', curto: 'O café faz Ubatuba crescer.', t: 'Na primeira metade do século XIX, o café foi o grande responsável pelo crescimento de Ubatuba.', ano: 1830, rotAno: 'séc. XIX', pg: 'h_cafe', fonte: 'IBGE — histórico do município', foto: 'sobrado' },
+  { id: 'sobrado', curto: 'É construído o Sobradão do Porto.', t: 'O Sobradão do Porto é de 1846, do tempo do café. É tombado e, desde 1987, é a sede da Fundart.', ano: 1846, pg: 'h_cafe', fonte: 'Condephaat — Sobrado do Porto', foto: 'sobrado' },
+  { id: 'paco', curto: 'O Paço da Nóbrega vira Câmara Municipal.', t: 'O Paço da Nóbrega foi Câmara Municipal a partir de 1864 e é tombado desde 1985.', ano: 1864, pg: 'c_patrimonio', fonte: 'Condephaat — Edifício Paço da Nóbrega', foto: 'paco' },
+  { id: 'lagoinha', t: 'As Ruínas da Lagoinha são de um engenho de 1828 e foram tombadas em 1985. Lembram o trabalho escravizado.', ano: 1828, pg: 'h_escravidao', fonte: 'Condephaat — Res. 69/1985', foto: 'lagoinha' },
+  { id: 'rebeliao', curto: 'Rebelião no presídio da Ilha Anchieta (20 de junho).', t: 'Em 20 de junho de 1952, presos se rebelaram no presídio da Ilha Anchieta, num dos episódios mais marcantes da história da cidade.', ano: 1952, pg: 'h_ilha_anchieta', fonte: 'Revista de História (USP) — Rebelião da Ilha Anchieta em 1952', foto: 'presidio' },
+  { id: 'parque', curto: 'A Ilha Anchieta vira Parque Estadual.', t: 'A Ilha Anchieta é Parque Estadual desde 1977.', ano: 1977, pg: 'h_ilha_anchieta', fonte: 'Decreto estadual nº 9.629/1977', foto: 'presidio' },
+  { id: 'tamar', curto: 'O Projeto TAMAR começa em Ubatuba.', t: 'O Projeto TAMAR trabalha em Ubatuba desde 1991, na primeira base em área de alimentação de tartarugas.', ano: 1991, pg: 'h_ciencia', fonte: 'Projeto TAMAR — base de Ubatuba', foto: 'tartaruga' },
+  { id: 'aves', t: 'Um estudo científico documentou 417 espécies de aves em Ubatuba; 60 estão ameaçadas ou quase ameaçadas no Estado.', n: 417, rot: 'espécies de aves documentadas', pg: 'n_aves_ubatuba', fonte: 'Simpson, Cavarzere e Simpson (2012), Papéis Avulsos de Zoologia', foto: 'saira' },
+  { id: 'praias', t: 'A Secretaria Municipal de Turismo lista 102 praias em Ubatuba, do Camburi (norte) às Galhetas (sul).', n: 102, rot: 'praias, segundo a Prefeitura', pg: 'g_praias', fonte: 'Secretaria Municipal de Turismo de Ubatuba', foto: 'couves' },
+  { id: 'cerco', t: 'O cerco flutuante chegou a Ilhabela em 1920, com imigrantes japoneses. Em Ubatuba, o primeiro registro é de 1942.', ano: 1942, pg: 'c_pesca', fonte: 'Projeto TAMAR — cercos flutuantes em Ubatuba', foto: 'canoa' },
+  { id: 'guarani', curto: 'É homologada a TI Boa Vista (Guarani Mbya).', t: 'A Terra Indígena Boa Vista do Sertão do Promirim, dos Guarani Mbya, foi homologada em 14 de abril de 1987.', ano: 1987, pg: 'c_guarani', fonte: 'Decreto nº 94.220/1987', foto: 'cestaria' },
+  { id: 'tpa', curto: 'Começa a cobrança da taxa ambiental.', t: 'A taxa ambiental (TPA) foi criada por lei em 2017 e começou a ser cobrada de veículos de visitantes em fevereiro de 2023.', ano: 2023, pg: 'p_tpa', fonte: 'Lei municipal nº 4.049/2017', foto: 'ubatubavista' },
+  { id: 'mero', t: 'O mero, peixe gigante dos costões, tem a pesca proibida no Brasil.', pg: 'n_bichos_mar', fonte: 'ICMBio — Livro Vermelho da Fauna Ameaçada', foto: 'mero' },
+  { id: 'jararaca', t: 'A jararaca é a principal causa de acidentes com cobras no Sudeste. Em caso de picada: hospital, nunca torniquete.', pg: 'n_trilha_bichos', fonte: 'Ministério da Saúde — acidentes ofídicos', foto: 'jararaca' },
+  { id: 'filipe', t: 'Filipe Toledo, surfista de Ubatuba, foi campeão mundial de surfe em 2022.', ano: 2022, pg: 'h_personagens', fonte: 'Correio Braziliense — título mundial de 2022', foto: 'filipe' },
+  { id: 'tropico', t: 'O Trópico de Capricórnio passa por Ubatuba, perto de 23° 26′ de latitude sul.', pg: 'g_numeros', fonte: 'IBGE Cidades@ — Ubatuba', foto: 'ubatubavista' }
+];
+/* verdadeiro ou falso, só com afirmações conferidas */
+var VF_OK = [
+  { id: 'vf1', p: 'Ubatuba virou vila em 1637.', r: true, x: 'Provisão de 28 de outubro de 1637.', fonte: 'IBGE', foto: 'matriz', pg: 'h_fundacao' },
+  { id: 'vf2', p: 'A Ilha Anchieta é parque estadual desde 1977.', r: true, x: 'Decreto estadual nº 9.629/1977.', fonte: 'Decreto estadual nº 9.629/1977', foto: 'presidio', pg: 'h_ilha_anchieta' },
+  { id: 'vf3', p: 'O Sobradão do Porto foi construído em 1946.', r: false, x: 'É de 1846, do tempo do café.', fonte: 'Condephaat', foto: 'sobrado', pg: 'h_cafe' },
+  { id: 'vf4', p: 'Ubatuba tem menos de 50 praias.', r: false, x: 'A Prefeitura lista 102 praias.', fonte: 'Secretaria Municipal de Turismo', foto: 'praiagrande', pg: 'g_praias' },
+  { id: 'vf5', p: 'É permitido pescar mero no Brasil.', r: false, x: 'A pesca do mero é proibida.', fonte: 'ICMBio', foto: 'mero', pg: 'n_bichos_mar' },
+  { id: 'vf6', p: 'O TAMAR trabalha em Ubatuba desde 1991.', r: true, x: 'Primeira base em área de alimentação.', fonte: 'Projeto TAMAR', foto: 'tartaruga', pg: 'h_ciencia' },
+  { id: 'vf7', p: 'Torniquete ajuda em picada de cobra.', r: false, x: 'Piora a lesão. O certo é ir rápido ao hospital.', fonte: 'Ministério da Saúde', foto: 'jararaca', pg: 'n_trilha_bichos' }
+];
+var LINHAS_OK = [
+  { id: 'linha1', tit: 'Ubatuba em 5 datas', ids: ['staden', 'anchieta', 'vila1637', 'sobrado', 'parque'] },
+  { id: 'linha2', tit: 'Do café ao turismo', ids: ['cafe', 'sobrado', 'paco', 'rebeliao', 'tpa'] },
+  { id: 'linha3', tit: 'Natureza protegida', ids: ['parque', 'guarani', 'tamar', 'tpa'] }
+];
+var NUMEROS_OK = FATOS_OK.filter(function (f) { return f.n; });
+
+/* fontes de uma página (primeira) */
+function fontePg(pg) { var D = CONTEUDOS[pg]; var f = D && D.fontes && D.fontes[0]; return f ? (typeof f === 'string' ? f : f[0]) : ''; }
+
+/* frases com selo "confirmado" dentro dos textos das páginas */
+function confirmadosDaPagina(id) {
+  var D = CONTEUDOS[id], out = [];
+  if (!D) return out;
+  function pega(s, prefixo) {
+    /* a frase inteira que contém o selo (o selo pode estar no meio da frase) */
+    var marcado = String(s).replace(/\s*\[\[ok\]\]/g, '§');
+    if (marcado.indexOf('§') < 0) return;
+    var frases = limpo(marcado).split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ"(])/);
+    frases.forEach(function (fr, k) {
+      if (fr.indexOf('§') < 0) return;
+      fr = fr.replace(/§/g, '').trim();
+      /* frase que depende da anterior ("Dali, ...", "É a ...", "Em 1554, foi ..."): junta a anterior */
+      if (k > 0 && /^(Mas|Dali|Daí|Dessas|Desses|Disso|Isso|Essa|Esse|Ela|Ele|Lá|Ali|A área|Também|É |Em \d{4}, (foi|ficou|era|conseguiu))/.test(fr)) fr = frases[k - 1].replace(/§/g, '').trim() + ' ' + fr;
+      if (prefixo) fr = prefixo + ': ' + fr;
+      if (fr.length < 60 && frases[k + 1]) fr += ' ' + frases[k + 1].replace(/§/g, '').trim();
+      if (!/[.!?]$/.test(fr)) fr += '.';
+      if (fr.length > 40) out.push({ id: 'pg:' + id + ':' + out.length, t: fr, pg: id, fonte: fontePg(id), foto: (D.foto || (window.FOTO_PAGINA && FOTO_PAGINA[id])) });
+    });
+  }
+  if (D.intro) pega(D.intro);
+  (D.blocos || []).forEach(function (b) {
+    if (typeof b[1] === 'string') pega(b[1]);
+    else if (b[0] === 'cards') b[1].forEach(function (c) { if (c.d) pega(c.d, c.t); });
+    else if (b[0] === 'lista' && Array.isArray(b[1])) b[1].forEach(function (x) { if (typeof x === 'string') pega(x); });
+    else if (b[0] === 'linha' && Array.isArray(b[1])) b[1].forEach(function (x) { if (x && typeof x[1] === 'string') pega(x[1]); });
+  });
+  return out;
+}
+/* bichos e plantas com foto, nome científico e descrição sem selo de dúvida */
+function especiesOk() {
+  var L = [], vis = {};
+  ORDEM.forEach(function (id) {
+    var D = CONTEUDOS[id]; if (D.cat !== 'natureza' || !(D.fontes || []).length) return;
+    (D.blocos || []).forEach(function (b) {
+      if (b[0] !== 'cards') return;
+      b[1].forEach(function (c) {
+        var f = window.fotoDoCard ? fotoDoCard(c) : null;
+        if (!f || !c.sci || !c.d || /\[\[(trad|div)\]\]/.test(c.d) || vis[c.t]) return;
+        vis[c.t] = 1;
+        var fr = limpo(c.d).split(/(?<=[.!?])\s+/).slice(0, 2).join(' ');
+        L.push({ id: 'esp:' + c.t, nome: c.t, sci: c.sci, t: fr, pg: id, fonte: fontePg(id), foto: f, planta: /plant|arvore|fruta/.test(id) });
+      });
+    });
+  });
+  return L;
+}
+function todosFatos() {
+  var L = FATOS_OK.slice();
+  ORDEM.forEach(function (id) { confirmadosDaPagina(id).forEach(function (f) { L.push(f); }); });
+  return L;
+}
+/* fato do dia: muda a cada dia, igual para todo mundo */
+function fatoDoDia() {
+  var L = todosFatos(), d = new Date(), n = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5) + d.getFullYear() * 7;
+  return L[n % L.length];
+}
+
+/* ---------- paletas ---------- */
+var PALETAS = {
+  mar: { n: 'Mar', bg: '#0f4c5c', bg2: '#0a2f3a', ac: '#ffd86b', tx: '#ffffff', sub: '#cfe6ea' },
+  mata: { n: 'Mata', bg: '#1f4d2b', bg2: '#11301a', ac: '#f2c14e', tx: '#ffffff', sub: '#d6ead9' },
+  sol: { n: 'Pôr do sol', bg: '#6b2d2a', bg2: '#3b1614', ac: '#ffb347', tx: '#ffffff', sub: '#f3d9cf' },
+  areia: { n: 'Areia', bg: '#f4ead5', bg2: '#e3d3b0', ac: '#0f4c5c', tx: '#1b2a2f', sub: '#55666b' }
+};
+var MODELOS = {
+  sabia: { n: 'Você sabia?', d: 'Foto com zoom lento e o fato frase a frase', dur: 9 },
+  numero: { n: 'Número que conta', d: 'O número sobe até o valor', dur: 7 },
+  linha: { n: 'Linha do tempo', d: 'Datas confirmadas em sequência', dur: 10 },
+  especie: { n: 'Bicho ou planta do dia', d: 'Foto, nome e uma curiosidade', dur: 8 },
+  praia: { n: 'Praia no mapa', d: 'O ponto da praia aparece na costa', dur: 8 },
+  vf: { n: 'Verdadeiro ou falso?', d: 'Pergunta, suspense e resposta', dur: 9 },
+  ontem: { n: 'Ontem e hoje', d: 'Da gravura antiga à foto de hoje', dur: 8 }
+};
+var CW = 720, CH = 1280;
+
+/* ---------- utilidades de desenho ---------- */
+var _IMGS = {};
+function carregarImg(k) {
+  return new Promise(function (ok) {
+    if (!k || !window.FOTOS || !FOTOS[k]) return ok(null);
+    if (_IMGS[k]) return ok(_IMGS[k]);
+    var im = new Image(); im.onload = function () { _IMGS[k] = im; ok(im); }; im.onerror = function () { ok(null); }; im.src = k + '.jpg';
+  });
+}
+function ease(x) { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 3); }
+function fadeIn(t, ini, dur) { return Math.max(0, Math.min(1, (t - ini) / (dur || .5))); }
+function cobrir(g, im, x, y, w, h, zoom, px, py) {
+  if (!im) return false;
+  var s = Math.max(w / im.width, h / im.height) * (zoom || 1), iw = im.width * s, ih = im.height * s;
+  g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+  g.drawImage(im, x + (w - iw) * (px == null ? .5 : px), y + (h - ih) * (py == null ? .5 : py), iw, ih);
+  g.restore(); return true;
+}
+function quebrar(g, txt, larg) {
+  var ps = String(txt).split(/\s+/), L = [], l = '';
+  ps.forEach(function (p) { var t = l ? l + ' ' + p : p; if (g.measureText(t).width > larg && l) { L.push(l); l = p; } else l = t; });
+  if (l) L.push(l); return L;
+}
+/* linha com números/anos destacados na cor de acento */
+function linhaRica(g, s, x, y, cor, ac, alinhar) {
+  var ps = s.split(/(\s+)/), w = g.measureText(s).width, cx = alinhar === 'center' ? x - w / 2 : x;
+  ps.forEach(function (p) { g.fillStyle = /\d/.test(p) ? ac : cor; g.fillText(p, cx, y); cx += g.measureText(p).width; });
+}
+function fundoGradiente(g, P) {
+  var gr = g.createLinearGradient(0, 0, 0, CH); gr.addColorStop(0, P.bg); gr.addColorStop(1, P.bg2);
+  g.fillStyle = gr; g.fillRect(0, 0, CW, CH);
+}
+function veu(g, de, ate, a0, a1) {
+  var gr = g.createLinearGradient(0, de, 0, ate); gr.addColorStop(0, 'rgba(0,0,0,' + a0 + ')'); gr.addColorStop(1, 'rgba(0,0,0,' + a1 + ')');
+  g.fillStyle = gr; g.fillRect(0, de, CW, ate - de);
+}
+function chip(g, txt, x, y, P, a) {
+  g.save(); g.globalAlpha = a; g.font = '800 30px Inter, sans-serif';
+  var w = g.measureText(txt).width + 44; g.fillStyle = P.ac; roundRect(g, x, y - 36, w, 52, 26); g.fill();
+  g.fillStyle = P.tx === '#ffffff' ? '#1b2a2f' : '#ffffff'; g.fillText(txt, x + 22, y); g.restore();
+}
+function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function rodape(g, P, fonte, fotos, a, escuro) {
+  g.save(); g.globalAlpha = a;
+  var cor = escuro ? 'rgba(255,255,255,.82)' : P.sub;
+  g.font = '500 22px Inter, sans-serif'; g.fillStyle = cor;
+  var y = CH - 92;
+  if (fonte) quebrar(g, 'Fonte: ' + fonte, CW - 80).slice(0, 2).forEach(function (l, i) { g.fillText(l, 40, y + i * 28); });
+  var cred = (fotos || []).filter(function (k) { return k && FOTOS[k]; }).map(function (k) { return FOTOS[k].a + ' · ' + FOTOS[k].l; }).join(' | ');
+  g.font = '400 18px Inter, sans-serif';
+  if (cred) g.fillText(('Foto: ' + cred).slice(0, 78), 40, CH - 34);
+  g.font = '800 24px "Playfair Display", Georgia, serif'; g.fillStyle = escuro ? '#ffd86b' : P.ac; g.textAlign = 'right';
+  g.fillText('Ubatuba: História', CW - 40, 70); g.textAlign = 'left'; g.restore();
+}
+
+/* ---------- os 7 modelos: desenhar(g, t, dados, P, imgs) ---------- */
+var DESENHO = {
+  sabia: function (g, t, D, P, I) {
+    var tem = cobrir(g, I[0], 0, 0, CW, CH, 1 + .12 * Math.min(1, t / 9), .5, .4);
+    if (!tem) fundoGradiente(g, P);
+    veu(g, 300, CH, 0, tem ? .86 : .3);
+    chip(g, 'VOCÊ SABIA?', 40, 640 - 40 * (1 - ease(t / .7)), P, fadeIn(t, 0, .6));
+    g.font = '700 46px Inter, sans-serif'; var L = quebrar(g, D.t, CW - 80);
+    var y0 = Math.max(700, 1100 - L.length * 60);
+    L.forEach(function (l, i) { g.save(); g.globalAlpha = fadeIn(t, .9 + i * .45, .5); linhaRica(g, l, 40, y0 + i * 60 + 12 * (1 - fadeIn(t, .9 + i * .45, .5)), '#fff', '#ffd86b'); g.restore(); });
+    rodape(g, P, D.fonte, [D.foto], fadeIn(t, 1.2 + L.length * .45, .6), true);
+  },
+  numero: function (g, t, D, P, I) {
+    var tem = cobrir(g, I[0], 0, 0, CW, CH, 1.05 + .05 * t / 7);
+    if (tem) { g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(0, 0, CW, CH); } else fundoGradiente(g, P);
+    var de = D.ano ? D.n - 60 : 0, v = Math.round(de + (D.n - de) * ease((t - .4) / 2.6));
+    if (t < .4) v = de;
+    var pulso = t > 3 && t < 3.4 ? 1 + .06 * Math.sin((t - 3) / .4 * Math.PI) : 1;
+    g.save(); g.translate(CW / 2, 600); g.scale(pulso, pulso); g.textAlign = 'center';
+    g.font = '800 230px "Playfair Display", Georgia, serif'; g.fillStyle = '#ffd86b'; g.fillText(String(v), 0, 0); g.restore();
+    g.textAlign = 'center'; g.font = '700 48px Inter, sans-serif'; g.fillStyle = '#fff';
+    quebrar(g, D.rot, CW - 120).forEach(function (l, i) { g.globalAlpha = fadeIn(t, 2.8 + i * .3); g.fillText(l, CW / 2, 720 + i * 60); });
+    g.font = '500 32px Inter, sans-serif'; g.fillStyle = 'rgba(255,255,255,.85)';
+    quebrar(g, D.t, CW - 140).slice(0, 4).forEach(function (l, i) { g.globalAlpha = fadeIn(t, 3.8 + i * .25); g.fillText(l, CW / 2, 900 + i * 44); });
+    g.globalAlpha = 1; g.textAlign = 'left';
+    rodape(g, P, D.fonte, [D.foto], fadeIn(t, 4.6), true);
+  },
+  linha: function (g, t, D, P) {
+    fundoGradiente(g, P);
+    g.fillStyle = P.tx; g.font = '800 60px "Playfair Display", Georgia, serif'; g.globalAlpha = fadeIn(t, 0, .6);
+    quebrar(g, D.tit, CW - 80).forEach(function (l, i) { g.fillText(l, 40, 200 + i * 68); });
+    g.globalAlpha = 1;
+    var n = D.itens.length, passo = Math.min(1.5, 7.5 / n), alto = 160 + (n - 1) * 175;
+    g.strokeStyle = P.ac; g.lineWidth = 6; g.beginPath(); g.moveTo(90, 330); g.lineTo(90, 330 + alto * ease(t / (n * passo + .5))); g.stroke();
+    D.itens.forEach(function (it, i) {
+      var a = fadeIn(t, .6 + i * passo, .5), y = 360 + i * 175;
+      if (a <= 0) return;
+      g.save(); g.globalAlpha = a; g.translate(14 * (1 - a), 0);
+      g.fillStyle = P.ac; g.beginPath(); g.arc(90, y, 16, 0, 7); g.fill();
+      g.font = '800 54px "Playfair Display", Georgia, serif'; g.fillText(it.rotAno || String(it.ano), 130, y + 18);
+      g.fillStyle = P.tx; g.font = '500 30px Inter, sans-serif';
+      quebrar(g, it.curto || it.t, CW - 180).slice(0, 3).forEach(function (l, j) { g.fillText(l, 130, y + 62 + j * 36); });
+      g.restore();
+    });
+    rodape(g, P, D.fonte, [], fadeIn(t, n * passo + .6));
+  },
+  especie: function (g, t, D, P, I) {
+    g.fillStyle = P.bg; g.fillRect(0, 0, CW, CH);
+    if (!cobrir(g, I[0], 0, 0, CW, 760, 1.02 + .1 * t / 8)) fundoGradiente(g, P);
+    veu(g, 560, 760, 0, .35);
+    chip(g, D.planta ? 'PLANTA DO DIA' : 'BICHO DO DIA', 40, 120, P, fadeIn(t, .2));
+    var a = ease((t - .6) / .7);
+    g.save(); g.translate(0, 60 * (1 - a)); g.globalAlpha = a;
+    g.fillStyle = P.tx; g.font = '800 64px "Playfair Display", Georgia, serif';
+    var L = quebrar(g, D.nome, CW - 80); L.forEach(function (l, i) { g.fillText(l, 40, 850 + i * 70); });
+    var y = 850 + L.length * 70;
+    g.font = 'italic 400 34px Inter, sans-serif'; g.fillStyle = P.ac; g.fillText(D.sci, 40, y);
+    g.restore();
+    g.font = '500 32px Inter, sans-serif'; g.fillStyle = P.sub;
+    quebrar(g, D.t, CW - 80).slice(0, 4).forEach(function (l, i) { g.globalAlpha = fadeIn(t, 1.6 + i * .35); g.fillText(l, 40, y + 60 + i * 42); });
+    g.globalAlpha = 1;
+    rodape(g, P, D.fonte, [D.foto], fadeIn(t, 3));
+  },
+  praia: function (g, t, D, P, I) {
+    var gr = g.createLinearGradient(0, 0, 0, CH); gr.addColorStop(0, '#1683a8'); gr.addColorStop(1, '#0b4f66'); g.fillStyle = gr; g.fillRect(0, 0, CW, CH);
+    /* costa de Ubatuba (pontos das praias, do norte ao sul) projetada no quadro */
+    var C = COSTA_UBA, la0 = -23.30, la1 = -23.62, lo0 = -45.30, lo1 = -44.74;
+    function px(ll) { return [40 + (ll[1] - lo0) / (lo1 - lo0) * (CW - 80), 180 + (ll[0] - la0) / (la1 - la0) * 620]; }
+    var k = ease(t / 2), np = Math.max(2, Math.round(C.length * k));
+    g.strokeStyle = '#e8cf98'; g.lineWidth = 14; g.lineJoin = 'round'; g.lineCap = 'round'; g.beginPath();
+    C.slice(0, np).forEach(function (ll, i) { var p = px(ll); if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); }); g.stroke();
+    g.strokeStyle = '#3f8a55'; g.lineWidth = 5; g.stroke();
+    g.fillStyle = 'rgba(255,255,255,' + (.55 * ease((t - 1.4) / .6)) + ')';
+    PRAIAS_TODAS.forEach(function (pr) { if (!pr.ll) return; var q2 = px(pr.ll); g.beginPath(); g.arc(q2[0], q2[1], 4, 0, 7); g.fill(); });
+    g.fillStyle = 'rgba(255,255,255,.8)'; g.font = '700 26px Inter, sans-serif'; g.fillText('N ↑', CW - 100, 230);
+    g.font = '600 24px Inter, sans-serif'; g.fillText('Oceano Atlântico', 60, 760);
+    if (D.ll) {
+      var p = px(D.ll), q = ease((t - 2) / .6), queda = (1 - q) * -120, b = t > 2.6 ? Math.sin((t - 2.6) * 3) * 4 * Math.max(0, 1 - (t - 2.6)) : 0;
+      if (t > 2) {
+        var r = ((t - 2.6) % 1.4) / 1.4; if (t > 2.6) { g.strokeStyle = 'rgba(255,216,107,' + (1 - r) + ')'; g.lineWidth = 4; g.beginPath(); g.arc(p[0], p[1], 16 + r * 60, 0, 7); g.stroke(); }
+        g.fillStyle = '#d8402a'; g.beginPath(); g.arc(p[0], p[1] + queda + b - 34, 22, 0, 7); g.fill();
+        g.beginPath(); g.moveTo(p[0] - 14, p[1] + queda + b - 24); g.lineTo(p[0] + 14, p[1] + queda + b - 24); g.lineTo(p[0], p[1] + queda + b); g.fill();
+        g.fillStyle = '#fff'; g.beginPath(); g.arc(p[0], p[1] + queda + b - 34, 8, 0, 7); g.fill();
+      }
+    }
+    var a = ease((t - 2.8) / .7); g.save(); g.translate(0, 120 * (1 - a)); g.globalAlpha = a;
+    g.fillStyle = 'rgba(255,255,255,.96)'; roundRect(g, 30, 800, CW - 60, 350, 30); g.fill();
+    var tx = 60;
+    if (I[0]) { g.save(); roundRect(g, 54, 824, 240, 302, 20); g.clip(); cobrir(g, I[0], 54, 824, 240, 302); g.restore(); tx = 320; }
+    g.fillStyle = '#0f4c5c'; g.font = '800 44px "Playfair Display", Georgia, serif';
+    var L = quebrar(g, D.n, CW - tx - 60); L.slice(0, 2).forEach(function (l, i) { g.fillText(l, tx, 874 + i * 50); });
+    var y = 874 + Math.min(2, L.length) * 50;
+    g.font = '600 26px Inter, sans-serif'; g.fillStyle = '#1b2a2f'; var yy = y + 6;
+    [D.r ? 'Região: ' + D.r : '', D.mar, D.ac].filter(Boolean).forEach(function (l) { quebrar(g, l, CW - tx - 60).slice(0, 3).forEach(function (s2) { if (yy < 1130) g.fillText(s2, tx, yy); yy += 32; }); yy += 10; });
+    g.restore();
+    rodape(g, P, 'Secretaria Municipal de Turismo de Ubatuba', [D.foto], fadeIn(t, 3.6), true);
+  },
+  vf: function (g, t, D, P, I) {
+    var tem = cobrir(g, I[0], 0, 0, CW, CH, 1.08);
+    if (tem) { g.fillStyle = 'rgba(0,0,0,.66)'; g.fillRect(0, 0, CW, CH); } else fundoGradiente(g, P);
+    g.textAlign = 'center';
+    g.globalAlpha = fadeIn(t, 0); g.font = '800 52px "Playfair Display", Georgia, serif'; g.fillStyle = '#ffd86b'; g.fillText('Verdadeiro ou falso?', CW / 2, 240);
+    g.font = '700 50px Inter, sans-serif'; g.fillStyle = '#fff';
+    quebrar(g, D.p, CW - 120).forEach(function (l, i) { g.globalAlpha = fadeIn(t, .5 + i * .2); g.fillText(l, CW / 2, 440 + i * 64); });
+    g.globalAlpha = 1;
+    if (t > 2 && t < 5) {
+      var s = Math.ceil(5 - t), f = (5 - t) % 1;
+      g.strokeStyle = 'rgba(255,255,255,.3)'; g.lineWidth = 12; g.beginPath(); g.arc(CW / 2, 820, 90, 0, 7); g.stroke();
+      g.strokeStyle = '#ffd86b'; g.beginPath(); g.arc(CW / 2, 820, 90, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * f); g.stroke();
+      g.font = '800 100px Inter, sans-serif'; g.fillStyle = '#fff'; g.fillText(String(s), CW / 2, 855);
+    }
+    if (t >= 5) {
+      var q = ease((t - 5) / .4), esc2 = .6 + .4 * q + (t < 5.6 ? .08 * Math.sin((t - 5) / .6 * Math.PI) : 0);
+      g.save(); g.translate(CW / 2, 830); g.scale(esc2, esc2); g.globalAlpha = q;
+      g.fillStyle = D.r ? '#2a9d5c' : '#d8402a'; roundRect(g, -260, -80, 520, 130, 65); g.fill();
+      g.fillStyle = '#fff'; g.font = '800 64px Inter, sans-serif'; g.fillText(D.r ? 'VERDADEIRO' : 'FALSO', 0, 8); g.restore();
+      g.font = '500 36px Inter, sans-serif'; g.fillStyle = '#fff';
+      quebrar(g, D.x, CW - 140).forEach(function (l, i) { g.globalAlpha = fadeIn(t, 5.6 + i * .2); g.fillText(l, CW / 2, 1000 + i * 48); });
+    }
+    g.globalAlpha = 1; g.textAlign = 'left';
+    rodape(g, P, D.fonte, [D.foto], fadeIn(t, 6), true);
+  },
+  ontem: function (g, t, D, P, I) {
+    var A = I[0], B = I[1], cx = CW * (1 - ease((t - 2.4) / 2.2));
+    if (!cobrir(g, B, 0, 0, CW, CH, 1.04)) fundoGradiente(g, P);
+    g.save(); g.beginPath(); g.rect(0, 0, cx, CH); g.clip();
+    if (A) { cobrir(g, A, 0, 0, CW, CH, 1.04 + .04 * Math.min(1, t / 2.4)); } g.restore();
+    if (t > 2.4 && t < 4.8) { g.fillStyle = '#fff'; g.fillRect(cx - 3, 0, 6, CH); }
+    veu(g, 700, CH, 0, .85);
+    chip(g, t < 3.5 ? 'ONTEM' : 'HOJE', 40, 140, P, 1);
+    g.font = '800 52px "Playfair Display", Georgia, serif'; g.fillStyle = '#fff';
+    var L = quebrar(g, D.tit, CW - 80); L.forEach(function (l, i) { g.globalAlpha = fadeIn(t, .3); g.fillText(l, 40, 900 + i * 60); });
+    g.font = '500 30px Inter, sans-serif'; g.fillStyle = 'rgba(255,255,255,.9)';
+    quebrar(g, D.t, CW - 80).slice(0, 4).forEach(function (l, i) { g.globalAlpha = fadeIn(t, 4.6 + i * .25); g.fillText(l, 40, 920 + L.length * 60 + i * 40); });
+    g.globalAlpha = 1;
+    rodape(g, P, D.fonte, [D.fa, D.fb], fadeIn(t, 5), true);
+  }
+};
+/* contorno da costa (mesmo usado no mapa real) */
+var COSTA_UBA = [[-23.3703, -44.7854], [-23.3763, -44.8389], [-23.3611, -44.8887], [-23.3360, -44.8975], [-23.3551, -44.9365], [-23.3796, -44.9571], [-23.3889, -44.9708], [-23.4019, -45.0023], [-23.4170, -45.0362], [-23.4216, -45.0623], [-23.4325, -45.0690], [-23.4727, -45.0665], [-23.4926, -45.0905], [-23.5028, -45.1363], [-23.5293, -45.1658], [-23.5199, -45.1993], [-23.5419, -45.2292], [-23.5621, -45.2183], [-23.5819, -45.2769]];
+
+/* ---------- montar os dados de cada modelo ---------- */
+function dadosModelo(modelo, ref) {
+  if (modelo === 'linha') {
+    var Lb = LINHAS_OK.filter(function (x) { return x.id === ref; })[0] || LINHAS_OK[0];
+    var itens = Lb.ids.map(function (i) { return FATOS_OK.filter(function (f) { return f.id === i; })[0]; }).filter(Boolean)
+      .map(function (f) { return { ano: f.ano, rotAno: f.rotAno, t: f.t, curto: f.curto || f.t }; });
+    return { tit: Lb.tit, itens: itens, fonte: 'IBGE, Condephaat, Projeto TAMAR e outras (ver no app)', fotos: [] };
+  }
+  if (modelo === 'vf') { var v = VF_OK.filter(function (x) { return x.id === ref; })[0] || VF_OK[0]; return Object.assign({ fotos: [v.foto] }, v); }
+  if (modelo === 'especie') { var E = especiesOk(), e = E.filter(function (x) { return x.id === ref; })[0] || E[0]; return Object.assign({ fotos: [e.foto] }, e); }
+  if (modelo === 'praia') {
+    var i = +String(ref || '').replace('praia', ''), p = PRAIAS_TODAS[isNaN(i) ? 0 : i] || PRAIAS_TODAS[0];
+    var fk = window.FOTO_PRAIA && FOTO_PRAIA[p.n] && FOTOS[FOTO_PRAIA[p.n]] ? FOTO_PRAIA[p.n] : null;
+    return { n: p.n, r: p.r, ll: p.ll, mar: PR_MAR[p.m], ac: PR_AC[p.a] + (p.ad ? ': ' + p.ad : ''), foto: fk, fotos: [fk], t: p.n + ' — ' + PR_MAR[p.m] + '. ' + PR_AC[p.a] + '.', fonte: 'Secretaria Municipal de Turismo de Ubatuba' };
+  }
+  if (modelo === 'ontem') {
+    var o = (window.ONTEM_HOJE || []).filter(function (x) { return FOTOS[x.a] && FOTOS[x.b]; });
+    var x2 = o.filter(function (x) { return x.a === ref; })[0] || o[0];
+    if (!x2) return null;
+    return { tit: x2.t, t: x2.d, fa: x2.a, fb: x2.b, fotos: [x2.a, x2.b], fonte: fontePg(x2.pg), pg: x2.pg };
+  }
+  var F = todosFatos().filter(function (f) { return f.id === ref; })[0] || FATOS_OK[0];
+  if (modelo === 'numero' && !F.n) F = NUMEROS_OK[0];
+  return Object.assign({ fotos: [F.foto] }, F);
+}
+function textoCompartilhar(D) {
+  return (D.p ? D.p + ' ' + (D.r ? 'Verdadeiro' : 'Falso') + '. ' + (D.x || '') : (D.nome ? D.nome + ' (' + D.sci + '). ' : '') + (D.t || '')) +
+    (D.fonte ? '\nFonte: ' + D.fonte : '') + '\n— app Ubatuba: História';
+}
+
+/* ---------- reprodução e exportação ---------- */
+function Animacao(canvas, modelo, D, paleta) {
+  this.c = canvas; this.g = canvas.getContext('2d'); this.m = modelo; this.D = D; this.P = PALETAS[paleta] || PALETAS.mar;
+  this.dur = MODELOS[modelo].dur; this.imgs = []; this.semFoto = false;
+}
+Animacao.prototype.preparar = function () {
+  var s = this;
+  return Promise.all([document.fonts ? document.fonts.ready : null].concat((s.D.fotos || []).map(carregarImg))).then(function (r) { s.imgs = r.slice(1); return s; });
+};
+Animacao.prototype.quadro = function (t, g) {
+  g = g || this.g; g.save(); g.clearRect(0, 0, CW, CH); g.textBaseline = 'alphabetic';
+  DESENHO[this.m](g, t, this.D, this.P, this.semFoto ? [] : this.imgs); g.restore();
+};
+Animacao.prototype.tocar = function () {
+  var s = this, t0 = performance.now(); s.ativo = true;
+  (function f(agora) {
+    if (!s.ativo) return;
+    var t = ((agora - t0) / 1000) % (s.dur + 1.2);
+    s.quadro(Math.min(t, s.dur));
+    requestAnimationFrame(f);
+  })(t0);
+};
+Animacao.prototype.parar = function () { this.ativo = false; };
+/* o canvas fica "sujo" se uma foto vier de outra origem; nesse caso exporta sem foto */
+function canvasLimpo(cv) { try { cv.getContext('2d').getImageData(0, 0, 1, 1); return true; } catch (e) { return false; } }
+
+function exportarPNG(an) {
+  var cv = document.createElement('canvas'); cv.width = CW; cv.height = CH;
+  an.quadro(an.dur - .3, cv.getContext('2d'));
+  if (!canvasLimpo(cv)) { an.semFoto = true; an.quadro(an.dur - .3, cv.getContext('2d')); }
+  return new Promise(function (ok) { cv.toBlob(function (b) { ok(b); }, 'image/png'); });
+}
+function podeVideo() { return !!(window.MediaRecorder && HTMLCanvasElement.prototype.captureStream); }
+function exportarVideo(an, progresso) {
+  return new Promise(function (ok, erro) {
+    var cv = document.createElement('canvas'); cv.width = CW; cv.height = CH; var g = cv.getContext('2d');
+    an.quadro(0, g); if (!canvasLimpo(cv)) an.semFoto = true;
+    var tipos = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'], tipo = tipos.filter(function (x) { return MediaRecorder.isTypeSupported(x); })[0];
+    if (!tipo) return erro(new Error('sem webm'));
+    var st = cv.captureStream(30), rec = new MediaRecorder(st, { mimeType: tipo, videoBitsPerSecond: 3500000 }), partes = [];
+    rec.ondataavailable = function (e) { if (e.data && e.data.size) partes.push(e.data); };
+    rec.onstop = function () { ok(new Blob(partes, { type: 'video/webm' })); };
+    var t0 = performance.now(), total = an.dur + 1;
+    rec.start(250);
+    (function f() {
+      var t = (performance.now() - t0) / 1000;
+      an.quadro(Math.min(t, an.dur), g); if (progresso) progresso(Math.min(1, t / total));
+      if (t < total) requestAnimationFrame(f); else rec.stop();
+    })();
+  });
+}
+/* GIF: 360x640, 8 quadros por segundo, paleta fixa de 252 cores (6x7x6) */
+function exportarGIF(an, progresso) {
+  return new Promise(function (ok) {
+    var W = 360, H = 640, fps = 8, n = Math.round((an.dur + .8) * fps), cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var g = cv.getContext('2d'); g.scale(W / CW, H / CH);
+    an.quadro(0, g); if (!canvasLimpo(cv)) an.semFoto = true;
+    var gif = new GifSimples(W, H), i = 0;
+    (function passo() {
+      var fim = Math.min(n, i + 4);
+      for (; i < fim; i++) { an.quadro(Math.min(i / fps, an.dur), g); gif.quadro(g.getImageData(0, 0, W, H).data, i === n - 1 ? 250 : Math.round(100 / fps)); }
+      if (progresso) progresso(i / n);
+      if (i < n) setTimeout(passo, 0); else ok(new Blob([gif.fim()], { type: 'image/gif' }));
+    })();
+  });
+}
+function GifSimples(w, h) {
+  this.w = w; this.h = h; this.b = [];
+  var B = this.b, p = function (x) { B.push(x & 255); }, p2 = function (x) { p(x); p(x >> 8); };
+  'GIF89a'.split('').forEach(function (c) { p(c.charCodeAt(0)); });
+  p2(w); p2(h); p(0xF7); p(0); p(0);
+  for (var r = 0; r < 6; r++) for (var gg = 0; gg < 7; gg++) for (var bb = 0; bb < 6; bb++) { p(Math.round(r * 51)); p(Math.round(gg * 42.5)); p(Math.round(bb * 51)); }
+  for (var k = 252; k < 256; k++) { p(0); p(0); p(0); }
+  p(0x21); p(0xFF); p(11); 'NETSCAPE2.0'.split('').forEach(function (c) { p(c.charCodeAt(0)); }); p(3); p(1); p2(0); p(0);
+  this.p = p; this.p2 = p2;
+}
+GifSimples.prototype.quadro = function (px, atraso) {
+  var p = this.p, p2 = this.p2, n = this.w * this.h, idx = new Uint8Array(n);
+  for (var i = 0, j = 0; i < n; i++, j += 4) {
+    /* pontilhado ordenado 2x2 para suavizar degradês */
+    var x = i % this.w, y = (i / this.w) | 0, d = ((x & 1) * 2 + (y & 1) * 3) % 4 - 1.5;
+    var r = Math.min(5, Math.max(0, Math.round((px[j] + d * 10) / 51))), gg = Math.min(6, Math.max(0, Math.round((px[j + 1] + d * 9) / 42.5))), b = Math.min(5, Math.max(0, Math.round((px[j + 2] + d * 10) / 51)));
+    idx[i] = r * 42 + gg * 6 + b;
+  }
+  p(0x21); p(0xF9); p(4); p(0x04); p2(atraso); p(0); p(0);
+  p(0x2C); p2(0); p2(0); p2(this.w); p2(this.h); p(0);
+  lzwGif(idx, 8, this.b);
+};
+GifSimples.prototype.fim = function () { this.b.push(0x3B); return new Uint8Array(this.b); };
+function lzwGif(idx, minBits, out) {
+  out.push(minBits);
+  var clear = 1 << minBits, eoi = clear + 1, bits = minBits + 1, prox = eoi + 1, dic = new Map(), acc = 0, nb = 0, bloco = [];
+  function emit(c) { acc |= c << nb; nb += bits; while (nb >= 8) { bloco.push(acc & 255); acc >>= 8; nb -= 8; if (bloco.length === 255) { out.push(255); for (var i = 0; i < 255; i++) out.push(bloco[i]); bloco = []; } } }
+  emit(clear);
+  var w = idx[0];
+  for (var i = 1; i < idx.length; i++) {
+    var k = idx[i], ch = w * 4096 + k, v = dic.get(ch);
+    if (v !== undefined) { w = v; continue; }
+    emit(w);
+    if (prox < 4096) { dic.set(ch, prox++); if (prox > (1 << bits) && bits < 12) bits++; }
+    else { emit(clear); dic.clear(); bits = minBits + 1; prox = eoi + 1; }
+    w = k;
+  }
+  emit(w); emit(eoi);
+  if (nb > 0) bloco.push(acc & 255);
+  if (bloco.length) { out.push(bloco.length); for (var j = 0; j < bloco.length; j++) out.push(bloco[j]); }
+  out.push(0);
+}
+
+/* entregar o arquivo: Android (ponte), navegador com compartilhamento, ou download */
+function blobBase64(b) { return new Promise(function (ok) { var r = new FileReader(); r.onload = function () { ok(String(r.result).split(',')[1]); }; r.readAsDataURL(b); }); }
+function entregarArquivos(lista, texto) {
+  /* lista: [{blob, nome}] */
+  var p = ponte();
+  if (p && p.compartilharArquivo) {
+    if (lista.length === 1) return blobBase64(lista[0].blob).then(function (b) { p.compartilharArquivo(b, lista[0].blob.type, lista[0].nome, texto); });
+    return Promise.all(lista.map(function (x) { return blobBase64(x.blob); })).then(function (bs) { p.compartilharVarios(JSON.stringify(bs.map(function (b, i) { return [b, lista[i].blob.type, lista[i].nome]; })), texto); });
+  }
+  try {
+    var files = lista.map(function (x) { return new File([x.blob], x.nome, { type: x.blob.type }); });
+    if (navigator.canShare && navigator.canShare({ files: files })) return navigator.share({ files: files, text: texto }).catch(function () { });
+  } catch (e) { }
+  lista.forEach(function (x, i) {
+    setTimeout(function () { var a = document.createElement('a'); a.href = URL.createObjectURL(x.blob); a.download = x.nome; document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 500); }, i * 400);
+  });
+  toast(lista.length > 1 ? lista.length + ' arquivos baixados' : 'Arquivo baixado');
+  return Promise.resolve();
+}
+
+/* ---------- tela de criação (folha) ---------- */
+var _AN = null;
+function abrirCriador(modelo, ref, paleta) {
+  var D = dadosModelo(modelo, ref);
+  if (!D) { toast('Sem fotos para este modelo neste pacote'); return; }
+  paleta = paleta || lsGet('shPal', 'mar');
+  var h = '<h2>' + ic('partilha') + ' ' + esc(MODELOS[modelo].n) + '</h2><div class="sh-prev"><canvas id="shCv" width="' + CW + '" height="' + CH + '" aria-label="Pré-visualização da animação"></canvas></div>' +
+    '<div class="sh-lin"><span class="mut">Cor:</span>' + Object.keys(PALETAS).map(function (k) { return '<button class="sh-cor' + (k === paleta ? ' on' : '') + '" data-pal="' + k + '" style="--c:' + PALETAS[k].bg + '" aria-label="' + PALETAS[k].n + '"></button>'; }).join('') + '</div>' +
+    '<div class="sh-lin sh-mods">' + Object.keys(MODELOS).filter(function (m) { return trocaModelo(m, D); }).map(function (m) { return '<button class="chip' + (m === modelo ? ' on' : '') + '" data-mod="' + m + '">' + esc(MODELOS[m].n) + '</button>'; }).join('') + '</div>' +
+    '<p class="mut" style="font-size:13px">Só fatos com fonte e sem selo de dúvida. A fonte e o crédito da foto aparecem no fim.</p>' +
+    '<div class="sh-bts">' + (podeVideo() ? '<button class="btn" data-exp="video">' + ic('play') + 'Vídeo</button>' : '') +
+    '<button class="btn sec2" data-exp="gif">GIF</button><button class="btn sec2" data-exp="png">Imagem</button></div><div class="sh-prog" id="shProg"><i></i></div>';
+  if (_AN) _AN.parar();
+  abrirSheet(h, function () { if (_AN) _AN.parar(); });
+  var an = _AN = new Animacao($('#shCv'), modelo, D, paleta);
+  an.preparar().then(function () { an.tocar(); });
+  $$('[data-pal]').forEach(function (b) { b.onclick = function () { lsSet('shPal', b.getAttribute('data-pal')); an.P = PALETAS[b.getAttribute('data-pal')]; $$('[data-pal]').forEach(function (x) { x.classList.toggle('on', x === b); }); }; });
+  $$('[data-mod]').forEach(function (b) { b.onclick = function () { var m = b.getAttribute('data-mod'); abrirCriador(m, refPara(m, D, ref), lsGet('shPal', 'mar')); }; });
+  $$('[data-exp]').forEach(function (b) {
+    b.onclick = function () {
+      var tipo = b.getAttribute('data-exp'), pr = $('#shProg'), nome = 'ubatuba-' + modelo + '-' + Date.now();
+      $$('[data-exp]').forEach(function (x) { x.disabled = true; }); pr.classList.add('on');
+      var prog = function (f) { pr.firstChild.style.width = Math.round(f * 100) + '%'; };
+      var exp = new Animacao(document.createElement('canvas'), modelo, D, Object.keys(PALETAS).filter(function (k) { return PALETAS[k] === an.P; })[0]);
+      exp.imgs = an.imgs;
+      var job = tipo === 'video' ? exportarVideo(exp, prog).then(function (bl) { return { blob: bl, nome: nome + '.webm' }; })
+        : tipo === 'gif' ? exportarGIF(exp, prog).then(function (bl) { return { blob: bl, nome: nome + '.gif' }; })
+          : exportarPNG(exp).then(function (bl) { prog(1); return { blob: bl, nome: nome + '.png' }; });
+      job.then(function (arq) { lsSet('shFeitos', lsGet('shFeitos', 0) + 1); return entregarArquivos([arq], textoCompartilhar(D)); })
+        .catch(function () { toast('Não foi possível gerar o arquivo neste aparelho'); })
+        .then(function () { $$('[data-exp]').forEach(function (x) { x.disabled = false; }); pr.classList.remove('on'); prog(0); });
+    };
+  });
+}
+/* que modelos fazem sentido para o mesmo conteúdo */
+function trocaModelo(m, D) {
+  if (m === 'sabia') return !!D.t && !D.p;
+  if (m === 'numero') return !!D.n;
+  return false;
+}
+function refPara(m, D, ref) { return ref; }
+
+/* ---------- página "Compartilhar" ---------- */
+PAGINAS.compartilhar = {
+  tit: 'Compartilhar', sub: 'Animações curtas com fatos confirmados',
+  html: function () {
+    var F = fatoDoDia(), E = especiesOk(), praias = PRAIAS_TODAS.map(function (p, i) { return [p, i]; }).filter(function (x) { return window.FOTO_PRAIA && FOTO_PRAIA[x[0].n] && FOTOS[FOTO_PRAIA[x[0].n]]; });
+    function bt(m, ref, t, s, foto) { return '<button class="item sh-it" data-sh="' + m + '|' + esc(ref) + '">' + (foto && FOTOS[foto] ? '<img class="arte foto-arte" style="background:' + (FOTOS[foto].c || '') + '" src="' + foto + '_m.jpg" alt="" loading="lazy">' : '<span class="sh-ic">' + ic('partilha') + '</span>') + '<div class="item-t"><b>' + esc(t) + '</b><span>' + esc(s) + '</span></div>' + ic('seta') + '</button>'; }
+    var h = '<div class="destaque">Escolha um fato e gere um <b>vídeo curto</b>, um <b>GIF</b> ou uma <b>imagem</b> no formato de stories. Só entram fatos com fonte e sem selo de dúvida; a fonte e o crédito da foto vão junto.</div>';
+    h += sec('Card do dia') + bt('sabia', F.id, F.t.slice(0, 70) + (F.t.length > 70 ? '…' : ''), 'Você sabia? · ' + (F.fonte || ''), F.foto);
+    h += sec('Números') + '<div class="lst">' + NUMEROS_OK.map(function (f) { return bt('numero', f.id, f.n + ' ' + f.rot, 'Número que conta', f.foto); }).join('') + '</div>';
+    h += sec('Linhas do tempo') + '<div class="lst">' + LINHAS_OK.map(function (l) { return bt('linha', l.id, l.tit, l.ids.length + ' datas confirmadas'); }).join('') + '</div>';
+    h += sec('Verdadeiro ou falso?') + '<div class="lst">' + VF_OK.map(function (v) { return bt('vf', v.id, v.p, 'Com suspense e resposta', v.foto); }).join('') + '</div>';
+    h += sec('Bichos e plantas') + '<div class="lst">' + E.slice(0, 40).map(function (e) { return bt('especie', e.id, e.nome, e.sci, e.foto); }).join('') + '</div>';
+    if (praias.length) h += sec('Praias no mapa') + '<div class="lst">' + praias.map(function (x) { return bt('praia', 'praia' + x[1], x[0].n, x[0].r + ' · ' + PR_MAR[x[0].m], FOTO_PRAIA[x[0].n]); }).join('') + '</div>';
+    var o = (window.ONTEM_HOJE || []).filter(function (x) { return FOTOS[x.a] && FOTOS[x.b]; });
+    if (o.length) h += sec('Ontem e hoje') + '<div class="lst">' + o.map(function (x) { return bt('ontem', x.a, x.t, 'Da imagem antiga à de hoje', x.b); }).join('') + '</div>';
+    h += sec('Todos os fatos confirmados') + '<div class="lst">' + todosFatos().map(function (f) { return bt('sabia', f.id, f.t.slice(0, 80) + (f.t.length > 80 ? '…' : ''), f.fonte || 'Você sabia?', f.foto); }).join('') + '</div>';
+    return h;
+  },
+  init: function (pg) { $$('[data-sh]', pg).forEach(function (b) { b.onclick = function () { var x = b.getAttribute('data-sh').split('|'); abrirCriador(x[0], x[1]); }; }); }
+};
+
+/* ---------- pacote para aula: até 10 imagens de uma página ---------- */
+function itensDaPagina(id) {
+  var L = [];
+  FATOS_OK.filter(function (f) { return f.pg === id; }).forEach(function (f) { L.push(['sabia', f.id]); });
+  /* evita repetir o mesmo fato: se já há um fato curado com os mesmos anos, pula o da página */
+  var anos = function (t) { return (String(t).match(/\b1[5-9]\d\d\b|\b20\d\d\b/g) || []).join(','); };
+  var ja = FATOS_OK.filter(function (f) { return f.pg === id; }).map(function (f) { return anos(f.t); });
+  confirmadosDaPagina(id).forEach(function (f) { var a = anos(f.t); if (!a || ja.indexOf(a) < 0 && !ja.some(function (x) { return x && a.indexOf(x.split(',')[0]) >= 0; })) L.push(['sabia', f.id]); });
+  VF_OK.filter(function (v) { return v.pg === id; }).forEach(function (v) { L.push(['vf', v.id]); });
+  especiesOk().filter(function (e) { return e.pg === id; }).forEach(function (e) { L.push(['especie', e.id]); });
+  return L.slice(0, 10);
+}
+function pacoteAula(id) {
+  var L = itensDaPagina(id);
+  if (!L.length) { toast('Esta página ainda não tem fatos confirmados para compartilhar'); return; }
+  abrirSheet('<h2>' + ic('partilha') + ' Cards para aula</h2><p class="mut">' + L.length + ' imagens da página "' + esc(CONTEUDOS[id].tit) + '", com fonte e crédito.</p><div class="sh-pac" id="shPac"></div><div class="sh-prog on" id="shProg"><i></i></div><button class="btn bloco" id="shPacOk" disabled>' + ic('partilha') + 'Compartilhar todas</button>');
+  var arqs = [], i = 0, pal = lsGet('shPal', 'mar');
+  (function proximo() {
+    if (i >= L.length) { $('#shProg').classList.remove('on'); var b = $('#shPacOk'); b.disabled = false; b.onclick = function () { entregarArquivos(arqs, 'Cards sobre "' + CONTEUDOS[id].tit + '" — app Ubatuba: História'); }; return; }
+    var D = dadosModelo(L[i][0], L[i][1]), an = new Animacao(document.createElement('canvas'), L[i][0], D, pal);
+    an.preparar().then(function () { return exportarPNG(an); }).then(function (bl) {
+      arqs.push({ blob: bl, nome: 'ubatuba-' + id + '-' + (i + 1) + '.png' });
+      var im = document.createElement('img'); im.src = URL.createObjectURL(bl); im.alt = 'Card ' + (i + 1); $('#shPac').appendChild(im);
+      i++; $('#shProg').firstChild.style.width = Math.round(i / L.length * 100) + '%'; setTimeout(proximo, 0);
+    });
+  })();
+}
+
+/* ---------- selo "confirmado" vira botão de compartilhar; botões nas páginas ---------- */
+document.addEventListener('click', function (e) {
+  var s = e.target.closest && e.target.closest('.selo-share');
+  if (s) { e.preventDefault(); abrirCriador('sabia', s.getAttribute('data-fato')); }
+});
+function ligarSelosConfirmados(pg, id) {
+  var fatos = confirmadosDaPagina(id), k = 0;
+  $$('.selo.ok', pg).forEach(function (el) {
+    if (k >= fatos.length) return;
+    var b = document.createElement('button'); b.className = 'selo-share'; b.setAttribute('data-fato', fatos[k].id); b.setAttribute('aria-label', 'Compartilhar este fato confirmado');
+    b.innerHTML = ic('partilha'); el.insertAdjacentElement('afterend', b); k++;
+  });
+}
 
 </script>
 <script>
@@ -8916,6 +9753,484 @@ function boasVindas() {
   boasVindas();
   setTimeout(function () { var s = $('#splash'); if (s) { s.classList.add('sai'); setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 500); } }, lsGet('semSplash', 0) ? 0 : 650);
 })();
+
+</script>
+<script>
+'use strict';
+/* ===== Rodada 7: melhorias de interface e uso =====
+   Carregado DEPOIS do app.js: troca algumas funções globais (ir, abrirBusca, abrirFoto)
+   por versões com mais recursos e redesenha a página atual no fim. */
+
+/* ---------- registro de leitura (para "continuar", metas e início personalizado) ---------- */
+function semanaId(d) { d = d || new Date(); var x = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); var dia = x.getUTCDay() || 7; x.setUTCDate(x.getUTCDate() + 4 - dia); var a = new Date(Date.UTC(x.getUTCFullYear(), 0, 1)); return x.getUTCFullYear() + '-' + Math.ceil(((x - a) / 864e5 + 1) / 7); }
+function registrarLeitura(id) {
+  var L = lsGet('lidasSem', {}), s = semanaId();
+  if (!L[s]) L = (function () { var n = {}; n[s] = []; return n; })();
+  if (L[s].indexOf(id) < 0) L[s].push(id);
+  lsSet('lidasSem', L);
+}
+function lidasNaSemana() { var L = lsGet('lidasSem', {}); return (L[semanaId()] || []).length; }
+
+/* ---------- roteador com: posição de leitura, barra de progresso, confirmação ao sair de jogo ---------- */
+var _irBase = ir, JOGO_ATIVO = false, _rolT = 0;
+ir = function (id, arg, empilhar, forcar) {
+  if (arg == null && typeof id === 'string' && id.indexOf(':') > 0) { var p = id.split(':'); id = p[0]; arg = p.slice(1).join(':'); }
+  if (JOGO_ATIVO && !forcar && (PAG_ATUAL[0] === 'jogo' || PAG_ATUAL[0] === 'quiz' || PAG_ATUAL[0] === 'desafio') && !(id === PAG_ATUAL[0] && arg === PAG_ATUAL[1])) {
+    confirmarSaida(function () { JOGO_ATIVO = false; ir(id, arg, empilhar, true); });
+    return;
+  }
+  JOGO_ATIVO = false;
+  _irBase(id, arg, empilhar);
+  if (CONTEUDOS[id]) { lsSet('ultima', { id: id, y: 0, t: Date.now() }); registrarLeitura(id); }
+  atualizarBarraLeitura();
+};
+App.ir = ir;
+function confirmarSaida(sair) {
+  abrirSheet('<h2>Sair do jogo?</h2><p>A partida ainda não terminou. Se sair agora, os pontos desta rodada não contam.</p><div class="sh-bts"><button class="btn" id="cfFica">Continuar jogando</button><button class="btn sec2" id="cfSai">Sair</button></div>');
+  $('#cfFica').onclick = fecharSheet;
+  $('#cfSai').onclick = function () { fecharSheet(); setTimeout(sair, 60); };
+}
+var _voltarBase = App.voltar;
+App.voltar = function () {
+  if (!sheetAberta() && !window.FECHAR_FOTO && JOGO_ATIVO && PILHA.length > 1) { confirmarSaida(function () { JOGO_ATIVO = false; _voltarBase(); }); return; }
+  _voltarBase();
+};
+window.App = App;
+/* jogo "em andamento" a partir da primeira resposta; termina em fimJogo */
+var _ligarPerguntaBase = ligarPergunta;
+ligarPergunta = function (el, q, cb) {
+  return _ligarPerguntaBase(el, q, function (ok) {
+    if (PAG_ATUAL[0] === 'jogo' || PAG_ATUAL[0] === 'quiz' || PAG_ATUAL[0] === 'desafio') JOGO_ATIVO = true;
+    vibrar(ok ? 12 : 40);
+    if (cb) cb(ok);
+  });
+};
+/* qualquer resposta dentro de um jogo (botões de opção, pares, ordem...) marca a partida como em andamento */
+$('#pg').addEventListener('click', function (e) {
+  if (!/^(jogo|quiz|desafio)$/.test(PAG_ATUAL[0])) return;
+  var b = e.target.closest('button'); if (!b || b.hasAttribute('data-go') || b.closest('.qz-fim, .fim-jogo')) return;
+  if (b.closest('.op, .par, .ops, .od, .ad, [data-i], [data-op], [data-v], [data-n]') && !/de novo|jogar|voltar/i.test(b.textContent)) JOGO_ATIVO = true;
+}, true);
+var _fimJogoBase = fimJogo;
+fimJogo = function () { JOGO_ATIVO = false; return _fimJogoBase.apply(this, arguments); };
+
+/* barra fina de progresso de leitura, abaixo do topo */
+function atualizarBarraLeitura() {
+  var b = $('#lerBar'); if (!b) { b = document.createElement('div'); b.id = 'lerBar'; b.innerHTML = '<i></i>'; document.body.appendChild(b); }
+  var pg = $('#pg'), on = !!CONTEUDOS[PAG_ATUAL[0]];
+  b.classList.toggle('on', on);
+  if (!on) return;
+  var max = pg.scrollHeight - pg.clientHeight, f = max > 0 ? pg.scrollTop / max : 0;
+  b.firstChild.style.width = Math.round(f * 100) + '%';
+}
+$('#pg').addEventListener('scroll', function () {
+  atualizarBarraLeitura();
+  var id = PAG_ATUAL[0];
+  if (CONTEUDOS[id]) { clearTimeout(_rolT); _rolT = setTimeout(function () { lsSet('ultima', { id: id, y: $('#pg').scrollTop, t: Date.now() }); }, 300); }
+}, { passive: true });
+
+/* ---------- página de conteúdo: tempo de leitura, sumário, favoritos, destaques, compartilhar, deslizar ---------- */
+var FAVS = lsGet('favs', {}), DESTAQUES = lsGet('destq', {});
+var POS_CONTEUDO = window.POS_CONTEUDO || [];
+window.POS_CONTEUDO = POS_CONTEUDO;
+POS_CONTEUDO.push(function (pg, D) {
+  var cab = $('.cont-cab', pg), palavras = String(D.texto || '').split(/\s+/).length, min = Math.max(1, Math.round(palavras / 180));
+  if (cab) {
+    var info = document.createElement('div'); info.className = 'ler-info';
+    info.innerHTML = '<span>' + ic('relogio') + ' ' + min + ' min de leitura</span>';
+    (cab.querySelector('div:last-child') || cab).appendChild(info);
+  }
+  /* botões: favoritar, compartilhar, cards para aula */
+  var lb = $('.linha-btns.ouvir', pg);
+  if (lb) {
+    var fav = document.createElement('button'); fav.className = 'btn sec2 bt-fav' + (FAVS[D.id] ? ' on' : ''); fav.setAttribute('aria-pressed', FAVS[D.id] ? 'true' : 'false');
+    fav.innerHTML = ic('estrela') + '<span>' + (FAVS[D.id] ? 'Favorita' : 'Favoritar') + '</span>';
+    fav.onclick = function () {
+      if (FAVS[D.id]) delete FAVS[D.id]; else FAVS[D.id] = Date.now();
+      lsSet('favs', FAVS); var on = !!FAVS[D.id]; fav.classList.toggle('on', on); fav.setAttribute('aria-pressed', on ? 'true' : 'false');
+      fav.querySelector('span').textContent = on ? 'Favorita' : 'Favoritar'; vibrar(10); toast(on ? 'Página salva nos favoritos' : 'Removida dos favoritos');
+    };
+    lb.appendChild(fav);
+    if (window.itensDaPagina && itensDaPagina(D.id).length) {
+      var sh = document.createElement('button'); sh.className = 'btn sec2'; sh.innerHTML = ic('partilha') + '<span>Cards para aula</span>';
+      sh.onclick = function () { pacoteAula(D.id); }; lb.appendChild(sh);
+    }
+  }
+  /* selos "confirmado" ganham botão de compartilhar */
+  if (window.ligarSelosConfirmados) ligarSelosConfirmados(pg, D.id);
+  /* sumário: seções da página + "Teste" + "Fontes" */
+  var hs = $$('.cont h2', pg).filter(function (h) { return !h.closest('#teste') && !h.closest('.ccard') && !h.closest('.card'); });
+  var alvos = hs.map(function (h) { return [h, h.textContent]; });
+  var tst = $('#teste', pg), fts = $$('.cont .nota', pg).filter(function (n) { return /^Fontes/.test(n.textContent); })[0];
+  if (tst) alvos.push([tst, 'Teste']);
+  if (fts) alvos.push([fts, 'Fontes']);
+  if (alvos.length >= 3 && lb) {
+    var sm = document.createElement('nav'); sm.className = 'sumario'; sm.setAttribute('aria-label', 'Nesta página');
+    sm.innerHTML = '<b>Nesta página</b>' + alvos.map(function (a, i) { a[0].setAttribute('data-alvo', i); return '<button data-sec="' + i + '">' + esc(a[1]) + '</button>'; }).join('');
+    lb.insertAdjacentElement('afterend', sm);
+    $$('[data-sec]', sm).forEach(function (b) { b.onclick = function () { var h = $('[data-alvo="' + b.getAttribute('data-sec') + '"]', pg); $('#pg').scrollTo({ top: h.offsetTop - 70, behavior: movimentoReduzido() ? 'auto' : 'smooth' }); }; });
+  }
+  /* destaques: toque longo num parágrafo marca ou desmarca */
+  var ps = $$('.cont > p, .cont .cont-intro, .cont .destaque', pg), marc = DESTAQUES[D.id] || [];
+  ps.forEach(function (p, i) {
+    p.setAttribute('data-pi', i); if (marc.indexOf(i) >= 0) p.classList.add('marcado');
+    var tm = null, x0 = 0, y0 = 0;
+    p.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; tm = setTimeout(function () { alternarDestaque(D.id, i, p); }, 650); }, { passive: true });
+    p.addEventListener('touchmove', function (e) { if (Math.abs(e.touches[0].clientX - x0) + Math.abs(e.touches[0].clientY - y0) > 10) clearTimeout(tm); }, { passive: true });
+    p.addEventListener('touchend', function () { clearTimeout(tm); }, { passive: true });
+    p.addEventListener('contextmenu', function (e) { e.preventDefault(); alternarDestaque(D.id, i, p); });
+  });
+  if (ps.length && !lsGet('dicaDestq', 0)) { lsSet('dicaDestq', 1); setTimeout(function () { toast('Dica: toque e segure num parágrafo para destacá-lo'); }, 1500); }
+  /* posição salva: "continuar de onde parei" */
+  if (window._RESTAURAR && _RESTAURAR.id === D.id) { var y = _RESTAURAR.y; window._RESTAURAR = null; setTimeout(function () { $('#pg').scrollTop = y; atualizarBarraLeitura(); }, 60); }
+});
+function alternarDestaque(id, i, p) {
+  var L = DESTAQUES[id] || [], k = L.indexOf(i);
+  if (k >= 0) L.splice(k, 1); else L.push(i);
+  DESTAQUES[id] = L; if (!L.length) delete DESTAQUES[id]; lsSet('destq', DESTAQUES);
+  p.classList.toggle('marcado', k < 0); vibrar(20); toast(k < 0 ? 'Trecho destacado (veja em Favoritos)' : 'Destaque removido');
+}
+/* deslizar para os lados: anterior / próxima página do mesmo assunto */
+(function () {
+  var x0 = null, y0 = 0, t0 = 0, pg = $('#pg');
+  pg.addEventListener('touchstart', function (e) {
+    x0 = null;
+    if (!CONTEUDOS[PAG_ATUAL[0]] || e.touches.length > 1) return;
+    if (e.target.closest('.faixa, .tab, table, canvas, .leaflet-container, .sumario, .pr-filtros, input, .seg')) return;
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now();
+  }, { passive: true });
+  pg.addEventListener('touchend', function (e) {
+    if (x0 == null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) < 90 || Math.abs(dy) > 45 || Date.now() - t0 > 600) return;
+    var id = PAG_ATUAL[0], cat = CONTEUDOS[id].cat, L = ORDEM.filter(function (x) { return CONTEUDOS[x].cat === cat; }), i = L.indexOf(id), alvo = L[i + (dx < 0 ? 1 : -1)];
+    if (!alvo) { toast(dx < 0 ? 'Última página deste assunto' : 'Primeira página deste assunto'); return; }
+    vibrar(8); ir(alvo, null, false);
+    var pi = $('.pg-in'); if (pi && !movimentoReduzido()) { pi.classList.add(dx < 0 ? 'vem-dir' : 'vem-esq'); }
+  }, { passive: true });
+})();
+
+/* ---------- página de favoritos e destaques ---------- */
+PAGINAS.favoritos = {
+  tit: 'Favoritos', sub: 'Páginas salvas e trechos destacados',
+  html: function () {
+    var ids = Object.keys(FAVS).filter(function (id) { return CONTEUDOS[id]; }).sort(function (a, b) { return FAVS[b] - FAVS[a]; });
+    var h = sec('Páginas favoritas');
+    h += ids.length ? '<div class="lst">' + ids.map(itemPagina).join('') + '</div>' : vazioGuia('estrela', 'Nenhuma página favorita ainda', 'Abra uma página e toque em "Favoritar" para guardá-la aqui.', 'estudar', 'Ir para Estudar');
+    var ds = Object.keys(DESTAQUES).filter(function (id) { return CONTEUDOS[id]; });
+    h += sec('Trechos destacados');
+    if (!ds.length) h += vazioGuia('lista', 'Nenhum trecho destacado', 'Numa página, toque e segure um parágrafo para destacá-lo.');
+    else ds.forEach(function (id) {
+      var D = CONTEUDOS[id], tx = [];
+      if (D.intro) tx.push(D.intro);
+      (D.blocos || []).forEach(function (b) { if (b[0] === 'p' || b[0] === 'destaque') tx.push(b[1]); });
+      h += '<div class="card"><button class="sec-l" data-go="' + id + '" data-push="1">' + esc(D.tit) + ' ›</button>' + DESTAQUES[id].map(function (i) { return tx[i] ? '<p class="marcado">' + fmt(tx[i]) + '</p>' : ''; }).join('') + '</div>';
+    });
+    return h;
+  }
+};
+function vazioGuia(icone, t, d, go, rot) {
+  return '<div class="vazio-guia">' + ic(icone) + '<b>' + esc(t) + '</b><span>' + esc(d) + '</span>' + (go ? '<button class="btn sec2" data-go="' + go + '">' + esc(rot) + '</button>' : '') + '</div>';
+}
+
+/* ---------- tela inicial: continuar, card do dia, meta da semana, para você ---------- */
+var _inicioBase = PAGINAS.inicio.html;
+PAGINAS.inicio.html = function () {
+  var h = _inicioBase(), extra = '';
+  var u = lsGet('ultima', null);
+  if (u && CONTEUDOS[u.id] && !ST.pgOk[u.id]) {
+    var D = CONTEUDOS[u.id], fk = D.foto || (window.FOTO_PAGINA && FOTO_PAGINA[D.id]);
+    extra += '<button class="item continuar" id="btContinuar">' + (fk && FOTOS[fk] ? '<img class="arte foto-arte" src="' + fk + '_m.jpg" alt="" style="background:' + (FOTOS[fk].c || '') + '">' : arte(D.arte)) +
+      '<div class="item-t"><span>Continuar de onde parei</span><b>' + esc(D.tit) + '</b></div>' + ic('seta') + '</button>';
+  }
+  if (window.fatoDoDia) {
+    var F = fatoDoDia();
+    extra += '<div class="card dia">' + (F.foto && FOTOS[F.foto] ? '<img src="' + F.foto + '_m.jpg" alt="" class="dia-f" style="background:' + (FOTOS[F.foto].c || '') + '">' : '') +
+      '<div class="dia-c"><span class="chip ouro">Card do dia</span><p>' + esc(F.t) + '</p><span class="mut">Fonte: ' + esc(F.fonte || '') + '</span>' +
+      '<div class="linha-btns"><button class="btn" id="btDia">' + ic('partilha') + '<span>Compartilhar</span></button><button class="btn sec2" data-go="compartilhar" data-push="1">Mais animações</button></div></div></div>';
+  }
+  var meta = ST.cfg.meta || 5, feitas = lidasNaSemana();
+  extra += '<button class="card meta" data-go="metas" data-push="1">' + anel(Math.min(100, 100 * feitas / meta)) + '<div><h3>Meta da semana</h3><div class="mut">' + feitas + ' de ' + meta + ' páginas lidas' + (feitas >= meta ? ' · meta cumprida! 🎉' : '') + '</div></div></button>';
+  var pv = paraVoce();
+  if (pv.ids.length) extra += sec('Para você: ' + CATS[pv.cat].n) + '<div class="lst">' + pv.ids.map(itemPagina).join('') + '</div>';
+  var i = h.indexOf('<button class="item mr-card"');
+  return i > 0 ? h.slice(0, i) + extra + h.slice(i) : extra + h;
+};
+PAGINAS.inicio.init = function (pg) {
+  var c = $('#btContinuar', pg);
+  if (c) c.onclick = function () { var u = lsGet('ultima', null); window._RESTAURAR = u; ir(u.id, null, true); };
+  var d = $('#btDia', pg); if (d) d.onclick = function () { abrirCriador('sabia', fatoDoDia().id); };
+  lembreteMeta();
+};
+/* categoria mais lida -> próximas páginas ainda sem ★ */
+function paraVoce() {
+  var cont = {};
+  Object.keys(ST.visitas).forEach(function (id) { if (CONTEUDOS[id]) cont[CONTEUDOS[id].cat] = (cont[CONTEUDOS[id].cat] || 0) + ST.visitas[id]; });
+  var cat = Object.keys(cont).sort(function (a, b) { return cont[b] - cont[a]; })[0];
+  if (!cat) return { cat: null, ids: [] };
+  return { cat: cat, ids: ORDEM.filter(function (id) { return CONTEUDOS[id].cat === cat && !ST.pgOk[id]; }).slice(0, 3) };
+}
+
+/* ---------- metas semanais ---------- */
+PAGINAS.metas = {
+  tit: 'Meta da semana', sub: 'Páginas lidas de segunda a domingo',
+  html: function () {
+    var meta = ST.cfg.meta || 5, feitas = lidasNaSemana(), hist = lsGet('lidasSem', {});
+    return '<div class="card" style="text-align:center">' + anel(Math.min(100, 100 * feitas / meta)) + '<h2>' + feitas + ' de ' + meta + '</h2><p class="mut">páginas diferentes lidas nesta semana</p></div>' +
+      '<div class="card"><div class="cfg-l" style="border:0"><b>Minha meta</b><div class="seg" id="mtSeg">' + [3, 5, 10, 15].map(function (n) { return '<button data-v="' + n + '" class="' + (n === meta ? 'on' : '') + '">' + n + '</button>'; }).join('') + '</div></div>' +
+      '<div class="cfg-l" style="border:0"><b>Lembrete ao abrir o app</b><div class="seg" id="mtLem"><button data-v="1" class="' + (ST.cfg.lembrete !== 0 ? 'on' : '') + '">Ligado</button><button data-v="0" class="' + (ST.cfg.lembrete === 0 ? 'on' : '') + '">Desligado</button></div></div>' +
+      '<p class="mut" style="font-size:13px">O lembrete aparece dentro do app, a partir de quinta-feira, se a meta ainda não foi cumprida.</p></div>' +
+      (Object.keys(hist).length ? '' : vazioGuia('livro', 'Comece a semana lendo uma página', 'Cada página diferente que você abre conta para a meta.', 'estudar', 'Escolher uma página'));
+  },
+  init: function (pg) {
+    $$('#mtSeg button', pg).forEach(function (b) { b.onclick = function () { ST.cfg.meta = +b.getAttribute('data-v'); salvar('cfg'); ir('metas', null, false); }; });
+    $$('#mtLem button', pg).forEach(function (b) { b.onclick = function () { ST.cfg.lembrete = +b.getAttribute('data-v'); salvar('cfg'); ir('metas', null, false); }; });
+  }
+};
+function lembreteMeta() {
+  if (ST.cfg.lembrete === 0) return;
+  var hoje2 = new Date(), dia = hoje2.getDay() || 7, chave = semanaId() + ':' + dia;
+  if (dia < 4 || lsGet('lembrou', '') === chave) return;
+  var meta = ST.cfg.meta || 5, f = lidasNaSemana();
+  if (f >= meta) return;
+  lsSet('lembrou', chave);
+  setTimeout(function () { toast('Faltam ' + (meta - f) + ' página(s) para a meta da semana'); }, 1200);
+}
+
+/* ---------- busca: sugestões, recentes e resultados em bichos, praias, pessoas e lugares ---------- */
+abrirBusca = function () {
+  var c = abrirSheet('<h2>' + ic('busca') + ' Buscar</h2><input class="busca-in" id="bIn" type="search" placeholder="Ex.: Anchieta, tartaruga, Félix, quilombo" autocomplete="off" aria-label="Buscar no app"><div id="bRes" style="margin-top:12px"></div>');
+  var inp = $('#bIn', c), res = $('#bRes', c), rec = lsGet('buscasRec', []);
+  setTimeout(function () { try { inp.focus(); } catch (e) { } }, 250);
+  function inicio() {
+    var sug = ['Anchieta', 'Tartaruga', 'Café', 'Quilombo', 'Praia do Félix', 'Saíra', 'Ilha Anchieta', 'Caiçara'];
+    res.innerHTML = (rec.length ? '<b class="mut">Buscas recentes</b><div class="sug">' + rec.map(function (r) { return '<button class="chip" data-q="' + esc(r) + '">' + ic('repetir') + esc(r) + '</button>'; }).join('') + '</div>' : '') +
+      '<b class="mut">Sugestões</b><div class="sug">' + sug.map(function (r) { return '<button class="chip" data-q="' + esc(r) + '">' + esc(r) + '</button>'; }).join('') + '</div>';
+    $$('[data-q]', res).forEach(function (b) { b.onclick = function () { inp.value = b.getAttribute('data-q'); inp.oninput(); }; });
+  }
+  function guardar(q) { rec = [q].concat(rec.filter(function (x) { return x !== q; })).slice(0, 6); lsSet('buscasRec', rec); }
+  var tm = null;
+  inp.oninput = function () {
+    var bruto = inp.value.trim(), q = norm(bruto); if (q.length < 2) { inicio(); return; }
+    clearTimeout(tm); tm = setTimeout(function () { guardar(bruto); }, 1500);
+    var r = [];
+    function add(peso, html) { r.push([peso, html]); }
+    ORDEM.forEach(function (id) {
+      var D = CONTEUDOS[id], t = norm(D.texto), i = t.indexOf(q); if (i < 0) return;
+      add(norm(D.tit).indexOf(q) >= 0 ? 0 : 3, '<button class="item" data-go="' + id + '" data-push="1">' + arte(D.arte) + '<div class="item-t"><b>' + esc(D.tit) + '</b><span>…' + esc(D.texto.substr(Math.max(0, i - 40), 120)) + '…</span></div></button>');
+      (D.blocos || []).forEach(function (b) {
+        if (b[0] !== 'cards') return;
+        b[1].forEach(function (cd) {
+          if (norm(cd.t).indexOf(q) < 0 && norm(cd.sci || '').indexOf(q) < 0) return;
+          var tipo = D.cat === 'natureza' ? 'Bicho ou planta' : id === 'h_personagens' ? 'Pessoa' : 'Destaque';
+          var fk = window.fotoDoCard ? fotoDoCard(cd) : null;
+          add(1, '<button class="item" data-go="' + id + '" data-push="1">' + (fk ? '<img class="arte foto-arte" src="' + fk + '_m.jpg" alt="" style="background:' + (FOTOS[fk].c || '') + '">' : arte(cd.arte || D.arte)) + '<div class="item-t"><b>' + esc(cd.t) + '</b><span>' + tipo + (cd.sci ? ' · ' + esc(cd.sci) : '') + ' · ' + esc(D.tit) + '</span></div></button>');
+        });
+      });
+    });
+    PRAIAS_TODAS.forEach(function (p, i) { if (norm(p.n).indexOf(q) >= 0) add(1, '<button class="item" data-go="mapareal:praia' + i + '" data-push="1"><span class="pr-dot" style="background:' + PR_COR[p.m] + ';margin:0 8px"></span><div class="item-t"><b>' + esc(p.n) + '</b><span>Praia · ' + esc(p.r) + ' · ' + esc(PR_MAR[p.m]) + '</span></div></button>'); });
+    PINS.forEach(function (P) { if (norm(P.n).indexOf(q) >= 0) add(1, '<button class="item" data-go="mapareal:' + P.id + '" data-push="1"><span class="chip">' + ic('alvo') + '</span><div class="item-t"><b>' + esc(P.n) + '</b><span>No mapa real · ' + esc(P.k) + '</span></div></button>'); });
+    GLOSSARIO.forEach(function (g) { if (norm(g.t).indexOf(q) >= 0) add(0, '<button class="item" data-go="' + g.pg + '" data-push="1"><span class="chip ouro">termo</span><div class="item-t"><b>' + esc(g.t) + '</b><span>' + esc(g.d) + '</span></div></button>'); });
+    r.sort(function (a, b) { return a[0] - b[0]; });
+    var vis = {}; r = r.filter(function (x) { if (vis[x[1]]) return false; vis[x[1]] = 1; return true; });
+    res.innerHTML = r.length ? '<div class="mut" style="margin-bottom:6px">' + r.length + ' resultado(s)</div><div class="lst">' + r.slice(0, 30).map(function (x) { return x[1]; }).join('') + '</div>' : vazioGuia('busca', 'Nada encontrado para "' + bruto + '"', 'Tente outra palavra, sem acento ou só o começo do nome.');
+  };
+  inicio();
+};
+$('#bBusca').onclick = abrirBusca;
+$('#bBusca').setAttribute('aria-label', 'Buscar');
+$('#bVoltar').setAttribute('aria-label', 'Voltar');
+
+/* ---------- foto em tela cheia: deslizar entre fotos e zoom com pinça ---------- */
+abrirFoto = function (k, lista) {
+  if (!FOTOS[k]) return;
+  lista = lista || $$('figure.foto[data-foto]', $('#pg')).map(function (f) { return f.getAttribute('data-foto'); }).filter(function (x, i, a) { return a.indexOf(x) === i; });
+  if (lista.indexOf(k) < 0) lista = [k];
+  var i = lista.indexOf(k), d = document.createElement('div'); d.className = 'lbox'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Foto em tela cheia');
+  d.innerHTML = '<div class="lbox-img"><img alt=""></div><div class="lbox-c"></div>' +
+    (lista.length > 1 ? '<button class="lbox-n ant" aria-label="Foto anterior">‹</button><button class="lbox-n prox2" aria-label="Próxima foto">›</button>' : '') +
+    '<button class="lbox-x" aria-label="Fechar">✕</button>';
+  var im = $('img', d), cap = $('.lbox-c', d), z = { s: 1, x: 0, y: 0 };
+  function aplicar() { im.style.transform = 'translate(' + z.x + 'px,' + z.y + 'px) scale(' + z.s + ')'; }
+  function mostrar(j) {
+    i = (j + lista.length) % lista.length; var F = FOTOS[lista[i]];
+    im.src = lista[i] + '.jpg'; im.alt = F.t; im.parentNode.style.background = F.c || '#000'; z = { s: 1, x: 0, y: 0 }; aplicar();
+    var origem = /inaturalist/.test(F.u || '') ? 'iNaturalist' : 'Wikimedia Commons';
+    cap.innerHTML = '<b>' + esc(F.t) + '</b><span>' + esc(F.a) + ' · ' + esc(F.l) + '</span><span class="mut">' + origem + (lista.length > 1 ? ' · ' + (i + 1) + ' de ' + lista.length : '') + '</span>';
+  }
+  function fechar() { d.classList.remove('on'); setTimeout(function () { d.remove(); }, 220); FECHAR_FOTO = null; }
+  $('.lbox-x', d).onclick = fechar;
+  if (lista.length > 1) { $('.ant', d).onclick = function (e) { e.stopPropagation(); mostrar(i - 1); }; $('.prox2', d).onclick = function (e) { e.stopPropagation(); mostrar(i + 1); }; }
+  /* gestos: 1 dedo desliza (troca de foto ou move a foto ampliada); 2 dedos = pinça; toque duplo = zoom */
+  var t0 = null, pin = null, ultimoToque = 0;
+  d.addEventListener('touchstart', function (e) {
+    if (e.touches.length === 2) { var a = e.touches[0], b = e.touches[1]; pin = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), s: z.s }; t0 = null; }
+    else { t0 = { x: e.touches[0].clientX, y: e.touches[0].clientY, zx: z.x, zy: z.y }; }
+  }, { passive: true });
+  d.addEventListener('touchmove', function (e) {
+    if (pin && e.touches.length === 2) { var a = e.touches[0], b = e.touches[1]; z.s = Math.max(1, Math.min(5, pin.s * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / pin.d)); aplicar(); }
+    else if (t0 && z.s > 1) { z.x = t0.zx + e.touches[0].clientX - t0.x; z.y = t0.zy + e.touches[0].clientY - t0.y; aplicar(); }
+  }, { passive: true });
+  d.addEventListener('touchend', function (e) {
+    if (pin) { if (e.touches.length < 2) pin = null; if (z.s <= 1.02) { z = { s: 1, x: 0, y: 0 }; aplicar(); } return; }
+    if (!t0) return;
+    var dx = e.changedTouches[0].clientX - t0.x, dy = e.changedTouches[0].clientY - t0.y;
+    if (z.s === 1 && Math.abs(dx) > 60 && Math.abs(dy) < 60 && lista.length > 1) mostrar(i + (dx < 0 ? 1 : -1));
+    else if (z.s === 1 && dy > 110 && Math.abs(dx) < 60) fechar();
+    else if (Math.abs(dx) + Math.abs(dy) < 10) {
+      if (Date.now() - ultimoToque < 300) { z = z.s > 1 ? { s: 1, x: 0, y: 0 } : { s: 2.5, x: 0, y: 0 }; aplicar(); ultimoToque = 0; }
+      else ultimoToque = Date.now();
+    }
+    t0 = null;
+  }, { passive: true });
+  d.addEventListener('dblclick', function () { z = z.s > 1 ? { s: 1, x: 0, y: 0 } : { s: 2.5, x: 0, y: 0 }; aplicar(); });
+  document.body.appendChild(d); mostrar(i);
+  requestAnimationFrame(function () { d.classList.add('on'); });
+  FECHAR_FOTO = fechar;
+};
+
+/* ---------- galeria com filtros ---------- */
+var _galBase = PAGINAS.galeria.html;
+PAGINAS.galeria.html = function () {
+  var f = [['tudo', 'Todas']].concat(GALERIA_GRUPOS.map(function (g, i) { return ['g' + i, g[0]]; }));
+  return '<div class="pr-filtros gal-f">' + f.map(function (x, i) { return '<button class="chip pr-f' + (i ? '' : ' on') + '" data-gf="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>' + _galBase();
+};
+PAGINAS.galeria.init = function (pg) {
+  var hs = $$('.gal-h', pg), gs = $$('.gal', pg);
+  $$('[data-gf]', pg).forEach(function (b) {
+    b.onclick = function () {
+      var v = b.getAttribute('data-gf');
+      $$('[data-gf]', pg).forEach(function (x) { x.classList.toggle('on', x === b); });
+      hs.forEach(function (h, i) { var nome = h.textContent, gi = GALERIA_GRUPOS.map(function (g) { return g[0]; }).indexOf(nome), on = v === 'tudo' || v === 'g' + gi; h.style.display = on ? '' : 'none'; if (gs[i]) gs[i].style.display = on ? '' : 'none'; });
+    };
+  });
+};
+
+/* ---------- configurações: tamanho da letra, contraste, movimento ---------- */
+var _cfgHtml = PAGINAS.config.html;
+PAGINAS.config.html = function () {
+  var c = ST.cfg, h = _cfgHtml();
+  function seg(k, ops) { return '<div class="seg" data-k="' + k + '">' + ops.map(function (o) { return '<button data-v="' + o[0] + '" class="' + (String(c[k] == null ? o[2] : c[k]) === String(o[0]) ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') + '</div>'; }
+  h = h.replace(/<div class="cfg-l" style="border:0"><b>Tamanho da letra<\/b>[\s\S]*?<\/div><\/div><\/div>/, '<div class="cfg-l"><b>Tamanho da letra</b>' + seg('fonte', [[0.9, 'P'], [1, 'M', 1], [1.15, 'G'], [1.3, 'GG'], [1.45, 'GGG']]) + '</div>' +
+    '<div class="cfg-l"><b>Alto contraste</b>' + seg('contraste', [[0, 'Não', 0], [1, 'Sim']]) + '</div>' +
+    '<div class="cfg-l" style="border:0"><b>Animações</b>' + seg('movimento', [[0, 'Normais', 0], [1, 'Reduzidas']]) + '</div></div>');
+  return h;
+};
+var _cfgInit = PAGINAS.config.init;
+PAGINAS.config.init = function (pg) { _cfgInit(pg); $$('.seg button', pg).forEach(function (b) { var o = b.onclick; b.onclick = function () { o.call(b); aplicarAcessibilidade(); }; }); };
+function movimentoReduzido() { return ST.cfg.movimento === 1 || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+function aplicarAcessibilidade() {
+  var r = document.documentElement;
+  r.classList.toggle('contraste', ST.cfg.contraste === 1);
+  r.classList.toggle('reduz', movimentoReduzido());
+}
+aplicarAcessibilidade();
+var _toast = $('#toast'); if (_toast) { _toast.setAttribute('role', 'status'); _toast.setAttribute('aria-live', 'polite'); }
+
+/* ---------- retorno ao usuário: vibração nos sons de acerto, erro e moeda ---------- */
+['acerto', 'erro', 'moeda'].forEach(function (k) { var f = SOM[k]; SOM[k] = function () { vibrar(k === 'erro' ? 45 : k === 'moeda' ? 15 : 12); return f.apply(SOM, arguments); }; });
+
+/* ---------- aviso de sem internet ---------- */
+function avisoRede() {
+  var b = $('#offBar'); if (!b) { b = document.createElement('div'); b.id = 'offBar'; b.setAttribute('role', 'status'); document.body.appendChild(b); }
+  var off = navigator.onLine === false;
+  b.textContent = 'Sem internet: tudo funciona, menos o fundo do mapa real.';
+  b.classList.toggle('on', off);
+  b.onclick = function () { b.classList.remove('on'); };
+  if (off) setTimeout(function () { b.classList.remove('on'); }, 6000);
+}
+window.addEventListener('online', avisoRede); window.addEventListener('offline', avisoRede); avisoRede();
+
+/* ---------- mapa-jogo: tutorial no primeiro uso e brilho no toque ---------- */
+var _mapaInit = PAGINAS.mapa.init;
+PAGINAS.mapa.init = function (pg) {
+  _mapaInit(pg);
+  var vp = $('#arqVp', pg);
+  vp.addEventListener('pointerdown', function (e) {
+    if (e.target.closest('.arq-b, .arq-mini')) return;
+    var r = vp.getBoundingClientRect(), o = document.createElement('i'); o.className = 'toque-brilho';
+    o.style.left = (e.clientX - r.left) + 'px'; o.style.top = (e.clientY - r.top) + 'px'; vp.appendChild(o);
+    setTimeout(function () { o.remove(); }, 600);
+  });
+  if (!lsGet('tutMapa', 0)) tutorialMapa(pg);
+};
+function tutorialMapa(pg) {
+  var passos = [['Arraste com um dedo', 'para passear pelo mapa. Use dois dedos ou os botões + e − para aproximar.'], ['Toque numa ilha', 'para ver os prédios e o que estudar nela.'], ['Toque em "Navegar"', 'e o seu barco viaja até a ilha. No caminho, uma pergunta de bordo vale moedas!']], n = 0;
+  var d = document.createElement('div'); d.className = 'tut'; $('#arqVp', pg).appendChild(d);
+  function mostra() {
+    d.innerHTML = '<div class="tut-b"><span class="chip ouro">' + (n + 1) + ' de 3</span><b>' + passos[n][0] + '</b><p>' + passos[n][1] + '</p><div class="sh-bts"><button class="btn sec2" id="tutPula">Pular</button><button class="btn" id="tutOk">' + (n < 2 ? 'Próximo' : 'Começar') + '</button></div></div>';
+    $('#tutOk', d).onclick = function () { n++; if (n > 2) fim(); else mostra(); };
+    $('#tutPula', d).onclick = fim;
+  }
+  function fim() { lsSet('tutMapa', 1); d.remove(); }
+  d.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+  mostra();
+}
+
+/* ---------- mapa real: agrupar pins próximos e "perto de mim" ---------- */
+var _mrInit = PAGINAS.mapareal.init;
+PAGINAS.mapareal.init = function (pg, foco) {
+  _mrInit(pg, foco);
+  if (!MR || !window.L) return;
+  var mapa = MR.mapa, grupo = L.layerGroup().addTo(mapa), escondidos = [];
+  /* em zoom afastado, pins a menos de 34 px viram um círculo com o número; tocar aproxima */
+  function agrupar() {
+    grupo.clearLayers(); escondidos.forEach(function (m) { m.setOpacity(1); m.options.interactive = true; }); escondidos = [];
+    if (mapa.getZoom() >= 13) return;
+    var ms = []; mapa.eachLayer(function (l) { if (l instanceof L.Marker && l.options.title && l.options.icon && /mr-pin/.test(l.options.icon.options.className || '')) ms.push(l); });
+    var usados = {};
+    ms.forEach(function (m, i) {
+      if (usados[i]) return;
+      var p = mapa.latLngToContainerPoint(m.getLatLng()), junto = [m];
+      ms.forEach(function (n, j) { if (j <= i || usados[j]) return; if (p.distanceTo(mapa.latLngToContainerPoint(n.getLatLng())) < 34) { junto.push(n); usados[j] = 1; } });
+      if (junto.length < 2) return;
+      usados[i] = 1;
+      junto.forEach(function (x) { x.setOpacity(0); escondidos.push(x); });
+      var b = L.latLngBounds(junto.map(function (x) { return x.getLatLng(); }));
+      L.marker(b.getCenter(), { icon: L.divIcon({ className: 'mr-grupo-w', html: '<div class="mr-grupo">' + junto.length + '</div>', iconSize: [40, 40], iconAnchor: [20, 20] }), keyboard: false, title: junto.length + ' lugares: toque para aproximar' })
+        .on('click', function () { mapa.fitBounds(b.pad(.6), { maxZoom: 14 }); }).addTo(grupo);
+    });
+  }
+  mapa.on('zoomend', agrupar); setTimeout(agrupar, 120);
+  /* perto de mim */
+  var bt = document.createElement('button'); bt.className = 'mr-perto btn'; bt.innerHTML = ic('bussola') + 'Perto de mim';
+  $('.mr-vp', pg).appendChild(bt);
+  bt.onclick = function () {
+    function listar(ll) {
+      var todos = PINS.map(function (P) { return { n: P.n, ll: P.ll, go: 'mapareal:' + P.id, s: P.k }; }).concat(PRAIAS_TODAS.filter(function (p) { return p.ll; }).map(function (p) { return { n: p.n, ll: p.ll, go: 'mapareal:praia' + PRAIAS_TODAS.indexOf(p), s: 'Praia · ' + PR_MAR[p.m] }; }));
+      todos.forEach(function (x) { x.km = distKm(ll, x.ll); });
+      todos.sort(function (a, b) { return a.km - b.km; });
+      L.circleMarker(ll, { radius: 9, color: '#fff', weight: 3, fillColor: '#2a7ac0', fillOpacity: 1 }).addTo(grupo).bindTooltip('Você está aqui');
+      abrirSheet('<h2>' + ic('bussola') + ' Perto de você</h2><div class="lst">' + todos.slice(0, 8).map(function (x) { return '<button class="item" data-perto="' + x.go + '"><div class="item-t"><b>' + esc(x.n) + '</b><span>' + esc(x.s) + '</span></div><span class="chip">' + (x.km < 1 ? Math.round(x.km * 1000) + ' m' : x.km.toFixed(1).replace('.', ',') + ' km') + '</span></button>'; }).join('') + '</div><p class="mut" style="font-size:13px">Distância em linha reta.</p>');
+      $$('[data-perto]').forEach(function (b) { b.onclick = function () { fecharSheet(); var id = b.getAttribute('data-perto').split(':')[1]; MR.focar(id); }; });
+    }
+    function manual() {
+      toast('Toque no mapa no lugar onde você está');
+      mapa.once('click', function (e) { listar([e.latlng.lat, e.latlng.lng]); });
+    }
+    if (!navigator.geolocation) return manual();
+    var feito = false, tm = setTimeout(function () { if (!feito) { feito = true; manual(); } }, 7000);
+    navigator.geolocation.getCurrentPosition(function (p) {
+      if (feito) return; feito = true; clearTimeout(tm);
+      var ll = [p.coords.latitude, p.coords.longitude];
+      if (!MR_LIMITES || !L.latLngBounds(MR_LIMITES).pad(.2).contains(ll)) { toast('Você parece estar fora de Ubatuba: toque no mapa num ponto de referência'); return manual(); }
+      mapa.setView(ll, 13); listar(ll);
+    }, function () { if (!feito) { feito = true; clearTimeout(tm); manual(); } }, { timeout: 6500, maximumAge: 60000 });
+  };
+};
+function distKm(a, b) { var R = 6371, r = Math.PI / 180, dl = (b[0] - a[0]) * r, dn = (b[1] - a[1]) * r, x = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dn / 2) * Math.sin(dn / 2); return 2 * R * Math.asin(Math.sqrt(x)); }
+
+/* ---------- atalhos nas páginas Estudar e Progresso ---------- */
+var _estHtml = PAGINAS.estudar.html;
+PAGINAS.estudar.html = function () {
+  var h = _estHtml(), add = '<button class="card" style="text-align:left;margin:0" data-go="favoritos" data-push="1">' + ic('estrela') + '<h3 style="margin-top:6px">Favoritos</h3><div class="mut">' + Object.keys(FAVS).length + ' páginas · ' + Object.keys(DESTAQUES).length + ' com destaques</div></button>' +
+    '<button class="card" style="text-align:left;margin:0" data-go="compartilhar" data-push="1">' + ic('partilha') + '<h3 style="margin-top:6px">Compartilhar</h3><div class="mut">Animações curtas</div></button>';
+  return h.replace('<button class="card" style="text-align:left;margin:0" data-go="roteiro"', add + '<button class="card" style="text-align:left;margin:0" data-go="roteiro"');
+};
+['favoritos', 'compartilhar', 'metas'].forEach(function (k) { ABA_DE[k] = k === 'metas' ? 'progresso' : 'estudar'; });
+
+/* redesenha a página atual com as versões novas */
+ir(PAG_ATUAL[0], PAG_ATUAL[1], false, true);
 
 </script>
 </body>

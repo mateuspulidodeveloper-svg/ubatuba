@@ -145,6 +145,7 @@ function initConteudo(pg, D) {
   $$('[data-som]', pg).forEach(function (x) { x.onclick = function () { SOM.fandango(x.getAttribute('data-som')); toast('Exemplo sintetizado, não é gravação'); }; });
   $$('[data-nivel]', pg).forEach(function (x) { x.onclick = function () { ST.cfg.nivel = x.getAttribute('data-nivel'); salvar('cfg'); ir(D.id, null, false); }; });
   montarTeste($('#teste', pg), D);
+  (window.POS_CONTEUDO || []).forEach(function (f) { try { f(pg, D); } catch (e) { } });
 }
 
 /* ---------- "Teste o que você leu": perguntas geradas do texto ---------- */

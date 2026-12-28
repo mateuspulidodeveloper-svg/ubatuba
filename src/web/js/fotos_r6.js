@@ -80,7 +80,7 @@ PAGINAS.album = {
     return '<div class="card alb-cab">' + anel(100 * tem / L.length) + '<div><h2 style="margin:0">' + tem + ' de ' + L.length + '</h2><div class="mut">Termine o teste de uma página (★) para colar as figurinhas dela.</div></div></div>' +
       '<div class="alb">' + L.map(function (x, i) {
         var ok = ST.pgOk[x.pg];
-        return ok ? '<figure class="foto f-alb" data-foto="' + x.k + '"><img src="' + x.k + '.jpg" alt="' + esc(FOTOS[x.k].t) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'sem\')"><figcaption>' + (i + 1) + '. ' + esc(FOTOS[x.k].t) + '</figcaption></figure>'
+        return ok ? '<figure class="foto f-alb" data-foto="' + x.k + '" style="background:' + (FOTOS[x.k].c || '') + '"><img src="' + x.k + '_m.jpg" alt="' + esc(FOTOS[x.k].t) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'sem\')"><figcaption>' + (i + 1) + '. ' + esc(FOTOS[x.k].t) + '</figcaption></figure>'
           : '<button class="alb-vazia" data-go="' + x.pg + '" data-push="1"><b>' + (i + 1) + '</b><span>' + esc(CONTEUDOS[x.pg].tit) + '</span></button>';
       }).join('') + '</div>';
   }
