@@ -429,7 +429,10 @@ PAGINAS.mapareal.init = function (pg, foco) {
       usados[i] = 1;
       junto.forEach(function (x) { x.setOpacity(0); escondidos.push(x); });
       var b = L.latLngBounds(junto.map(function (x) { return x.getLatLng(); }));
-      L.marker(b.getCenter(), { icon: L.divIcon({ className: 'mr-grupo-w', html: '<div class="mr-grupo">' + junto.length + '</div>', iconSize: [40, 40], iconAnchor: [20, 20] }), keyboard: false, title: junto.length + ' lugares: toque para aproximar' })
+      /* cor do assunto que predomina no grupo; tamanho cresce com a quantidade */
+      var cont = {}; junto.forEach(function (x) { var P = PINS.filter(function (pp) { return pp.n === x.options.title; })[0]; if (P) cont[P.c] = (cont[P.c] || 0) + 1; });
+      var cat = Object.keys(cont).sort(function (a2, b2) { return cont[b2] - cont[a2]; })[0], cor = cat && CATS[cat] ? CATS[cat].cor : '#0f4c5c', tam = Math.min(58, 34 + junto.length * 4);
+      L.marker(b.getCenter(), { icon: L.divIcon({ className: 'mr-grupo-w', html: '<div class="mr-grupo" style="--c:' + cor + ';width:' + tam + 'px;height:' + tam + 'px">' + junto.length + '</div>', iconSize: [tam, tam], iconAnchor: [tam / 2, tam / 2] }), keyboard: false, title: junto.length + ' lugares: toque para aproximar' })
         .on('click', function () { mapa.fitBounds(b.pad(.6), { maxZoom: 14 }); }).addTo(grupo);
     });
   }
